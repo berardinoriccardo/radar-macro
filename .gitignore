@@ -1,0 +1,5 @@
+# Dati scaricati: si rigenerano a ogni esecuzione
+dati/grezzi/
+dati/verificati/
+__pycache__/
+*.pyc

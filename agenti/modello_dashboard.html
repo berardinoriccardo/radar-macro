@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Radar macro globale</title>
+<meta name="claude:search" content="Dashboard macroeconomica in italiano con i dati ufficiali di BCE, Federal Reserve, OCSE, FMI e Banca Mondiale per Stati Uniti, Eurozona, Cina, Giappone e Regno Unito. Mostra l'orologio del ciclo economico, gli scenari (espansione, atterraggio morbido, recessione, stagflazione), i tassi delle banche centrali, QE e QT e un registro di verifica delle fonti. Ogni vista ha un pulsante per creare un post e un'immagine da condividere sui social.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: un desk grafico di un quotidiano finanziario — preciso, sobrio, ogni numero con la sua fonte.
+   IDEA: una scheda tecnica (datasheet) del ciclo economico mondiale, compilata da strumenti verificati.
+   PICTURE: l'orologio del ciclo OCSE — ogni economia è una traccia di 12 mesi tra quattro quadranti.
+   COLOUR and TYPE: striscia cobalto, bianco, nero, zone #eef2ff; notte #0a0d18. Space Grotesk 600 + Inter.
+   LAYOUT: striscia titolo stretta, poi griglia densa di pannelli esatti che condividono la stessa linea di base. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#e9ecf5);--mute:light-dark(#555b6b,#9aa3b8);
+ --zone:light-dark(#eef2ff,#121831);--line:light-dark(#d5dbec,#262e4a);--cobalt:#1240e0;--strip-ink:#fff;
+ --ok:light-dark(#0b7a3b,#3ccf7a);--warn:light-dark(#a15c00,#f0b04a);--bad:light-dark(#b3261e,#ff6b62);
+ --US:light-dark(#1f4fe0,#4d82ff);--EA:light-dark(#d98e04,#d28e05);--CN:light-dark(#d1323b,#ee4f58);
+ --JP:light-dark(#0f8f7e,#1fa894);--UK:light-dark(#7a4fd6,#9887ef);--G20:light-dark(#0b0d12,#e9ecf5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,4.2vw,46px)}h2{font-size:clamp(22px,2.6vw,30px)}h3{font-size:17px}
+a{color:inherit;text-underline-offset:3px}
+.strip{background:var(--cobalt);color:var(--strip-ink);display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:10px max(5vw,16px);position:sticky;top:0;z-index:5}
+.strip b{font-family:"Space Grotesk";font-size:17px;letter-spacing:.01em}.strip .sp{flex:1}
+.strip small{opacity:.85;font-size:13px}
+.badge{display:inline-flex;gap:6px;align-items:center;background:rgba(255,255,255,.14);border-radius:99px;padding:4px 10px;font-size:13px;text-decoration:none}
+.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,.eco:focus-visible{outline:3px solid #ff8a00;outline-offset:2px}
+.btn.pri{background:var(--cobalt);border-color:var(--cobalt);color:#fff}.strip .btn{background:#fff;color:#0b0d12;border-color:#fff}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.zone{background:var(--zone)}
+.lead{color:var(--mute);max-width:70ch;margin:12px 0 0}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;margin-top:24px;align-items:start}
+.panel{border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:16px}
+.phead{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:baseline;justify-content:space-between;margin-bottom:10px}
+.phead p{margin:0;color:var(--mute);font-size:14px}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.clockfig{min-height:440px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:6px;white-space:nowrap;z-index:3;opacity:0;transition:opacity .1s}
+.ecos{display:grid;gap:8px}
+.eco{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:4px 10px;align-items:center;text-align:left;width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer;min-height:44px}
+.eco[aria-pressed=true]{border-color:var(--cobalt);box-shadow:inset 0 0 0 1px var(--cobalt)}
+.eco .dot{width:12px;height:12px;border-radius:50%}
+.eco .nm{font-weight:600}.eco .meta{grid-column:2/4;color:var(--mute);font-size:13px;display:flex;flex-wrap:wrap;gap:2px 12px}
+.chip{font-size:13px;font-weight:600;padding:2px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.f-Espansione{color:var(--ok)}.f-Ripresa{color:var(--US)}.f-Rallentamento{color:var(--warn)}.f-Contrazione{color:var(--bad)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.kpi{border-top:3px solid var(--ink);padding-top:8px}.kpi .v{font:600 clamp(24px,3vw,32px)/1.1 "Space Grotesk";white-space:nowrap}
+.kpi .l{font-size:13px;color:var(--mute)}.kpi a{font-size:13px;color:var(--mute)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
+.tabs button{font:600 14px Inter;min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 48px;gap:10px;align-items:center;margin:7px 0;font-size:14px}
+.bar .tr{height:14px;background:var(--zone);border-radius:4px;overflow:hidden}.bar .fl{height:100%;background:var(--cobalt);border-radius:0 4px 4px 0}
+.bar .n{text-align:right;font-variant-numeric:tabular-nums}
+details.sc{margin:2px 0 6px 0;font-size:14px;color:var(--mute)}details.sc summary{cursor:pointer;min-height:28px}
+.sig{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.sig li{display:grid;grid-template-columns:10px minmax(0,1fr);gap:10px;font-size:15px}
+.sig li::before{content:"";width:10px;height:10px;border-radius:2px;margin-top:7px;background:var(--mute)}
+.sig li.pos::before{background:var(--ok)}.sig li.neg::before{background:var(--bad)}
+.sig small{display:block;color:var(--mute);font-size:13px}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:12px}
+.ctrl label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+select,input[type=text],textarea{font:16px Inter,sans-serif;min-height:44px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:600 14px Inter;min-height:44px;min-width:48px;border:0;background:var(--bg);color:var(--ink);cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-top:8px}.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:16px;height:3px;border-radius:2px;display:inline-block}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:13px}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.prev{color:var(--mute);font-style:italic}
+.st{font-weight:600;white-space:nowrap}.st-OK{color:var(--ok)}.st-ATTENZIONE{color:var(--warn)}.st-RESPINTO{color:var(--bad)}
+.qe{display:grid;grid-template-columns:110px minmax(0,1fr) 70px;gap:10px;align-items:center;font-size:14px;margin:8px 0}
+.qe .tr{position:relative;height:16px;background:var(--zone);border-radius:4px}.qe .tr b{position:absolute;top:0;bottom:0;border-radius:4px}
+.qe .tr::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--mute)}
+.note{font-size:14px;color:var(--mute);max-width:80ch}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+.nav{display:flex;gap:4px 18px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);font-size:14px;white-space:nowrap}
+.nav a{text-decoration:none;color:var(--mute);padding:6px 0}.nav a:hover{color:var(--ink)}
+.modal{position:fixed;inset:0;background:rgba(6,9,20,.6);display:none;z-index:20;padding:16px;overflow:auto}
+.modal.on{display:block}
+.mbox{max-width:980px;margin:3vh auto;background:var(--bg);border-radius:12px;padding:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.mbox h2{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.prevw img{width:100%;height:auto;border:1px solid var(--line);border-radius:8px;display:block}
+.mbox textarea{width:100%;min-height:220px;resize:vertical;line-height:1.45}
+.soc{display:flex;flex-wrap:wrap;gap:8px}
+.soc a{flex:1 1 120px;justify-content:center}
+.ok-msg{font-size:14px;color:var(--ok);min-height:20px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.mbox{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.bar{grid-template-columns:110px minmax(0,1fr) 40px}.clockfig{min-height:360px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<div class="strip"><b>Radar macro</b><small id="agg"></small><span class="sp"></span>
+ <a class="badge" href="#fonti" id="badge"></a>
+ <button class="btn" data-share="globale" type="button">Condividi</button></div>
+<nav class="nav scroll"><a href="#ciclo">Ciclo globale</a><a href="#paese">Scenari per economia</a><a href="#esplora">Esplora i dati</a><a href="#banche">Banche centrali</a><a href="#fmi">Previsioni FMI</a><a href="#fonti">Verifica fonti</a><a href="#metodo">Metodo</a></nav>
+
+<section class="band" id="ciclo"><div class="wrap">
+ <h1 id="titolo"></h1>
+ <p class="lead" id="sottotitolo"></p>
+ <div class="hero">
+  <div class="panel">
+   <div class="phead"><h3>Orologio del ciclo · ultimi 12 mesi</h3><p>Indicatore anticipatore OCSE: livello vs direzione</p></div>
+   <div class="fig clockfig" id="clock"></div>
+   <p class="note" style="margin:8px 0 0">Asse verticale: distanza da 100 (sopra = crescita sopra il trend). Asse orizzontale: variazione media mensile degli ultimi 3 mesi. Il punto pieno è l'ultimo mese. Scala a radice quadrata, per leggere insieme le economie vicine al centro e quelle lontane.</p>
+  </div>
+  <div>
+   <div class="phead"><h3>Le cinque economie</h3><button class="btn" data-share="globale" type="button">Crea post</button></div>
+   <div class="ecos" id="ecos"></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band zone" id="paese"><div class="wrap">
+ <div class="phead"><h2 id="p-tit"></h2><button class="btn pri" data-share="paese" type="button">Condividi questo scenario</button></div>
+ <div class="tabs" role="tablist" id="tabs"></div>
+ <div class="kpis" id="kpis"></div>
+ <div class="grid3">
+  <div class="panel"><div class="phead"><h3>Peso degli scenari</h3><p>Somma dei segnali, non una probabilità</p></div><div id="scen"></div></div>
+  <div class="panel" style="grid-column:span 2"><div class="phead"><h3>Segnali che hanno deciso</h3><p>Ogni riga è una regola sui dati verificati</p></div><ul class="sig" id="sig"></ul></div>
+ </div>
+</div></section>
+
+<section class="band" id="esplora"><div class="wrap">
+ <div class="phead"><h2>Esplora i dati</h2><button class="btn pri" data-share="grafico" type="button">Condividi questo grafico</button></div>
+ <div class="ctrl">
+  <label>Indicatore<select id="cat"></select></label>
+  <div><div style="font-size:13px;color:var(--mute);margin-bottom:4px">Periodo</div><div class="seg" id="range"></div></div>
+  <div><div style="font-size:13px;color:var(--mute);margin-bottom:4px">Economie</div><div class="seg" id="ecosel"></div></div>
+ </div>
+ <div class="panel"><div class="fig" id="chart"></div><div class="legend" id="leg"></div><p class="note" id="chartnote"></p></div>
+</div></section>
+
+<section class="band zone" id="banche"><div class="wrap">
+ <h2>Banche centrali: tassi e bilanci</h2>
+ <p class="lead">Direzione della politica monetaria negli ultimi sei mesi e variazione del bilancio in dodici mesi: sopra lo zero è QE (espansione), sotto è QT (riduzione).</p>
+ <div class="grid3" style="margin-top:16px">
+  <div class="panel" style="grid-column:span 2"><table class="stack"><thead><tr><th>Banca centrale</th><th class="n">Tasso</th><th class="n">6 mesi</th><th class="n">12 mesi</th><th class="n">Tasso reale</th><th>Orientamento</th></tr></thead><tbody id="tb-banche"></tbody></table></div>
+  <div class="panel"><h3>Bilancio, variazione a 12 mesi</h3><div id="qe" style="margin-top:10px"></div></div>
+ </div>
+</div></section>
+
+<section class="band" id="fmi"><div class="wrap">
+ <h2>Previsioni del Fondo Monetario</h2>
+ <p class="lead" id="fmi-lead"></p>
+ <div class="panel scroll" style="margin-top:16px"><table id="tb-fmi"></table></div>
+</div></section>
+
+<section class="band zone" id="fonti"><div class="wrap">
+ <h2>Verifica delle fonti</h2>
+ <p class="lead" id="ver-lead"></p>
+ <div class="panel" style="margin-top:16px"><div id="ver-alert"></div><details><summary class="btn" style="margin:8px 0">Registro completo dei controlli</summary><table class="stack"><thead><tr><th>Serie</th><th>Esito</th><th>Ultimo dato</th><th>Controlli</th><th>Fonte</th></tr></thead><tbody id="tb-fonti"></tbody></table></details></div>
+</div></section>
+
+<section class="band" id="metodo"><div class="wrap">
+ <h2>Come lavorano gli agenti</h2>
+ <div class="grid3" style="margin-top:16px">
+  <div class="panel"><h3>1 · Raccolta</h3><p class="note">Scarica le serie dalle API ufficiali di BCE, Federal Reserve (FRED), OCSE, FMI e Banca Mondiale e registra per ognuna URL, editore e ora.</p></div>
+  <div class="panel"><h3>2 · Verifica</h3><p class="note">Controlla provenienza, integrità, plausibilità, freschezza e salti anomali, e confronta i dati chiave con una seconda fonte. Le serie respinte non arrivano all'analisi.</p></div>
+  <div class="panel"><h3>3 · Analisi</h3><p class="note">Applica regole esplicite: orologio del ciclo OCSE, regola di Sahm, curva dei rendimenti, direzione dei tassi, QE/QT, inflazione rispetto al target.</p></div>
+  <div class="panel"><h3>4 · Dashboard</h3><p class="note">Impagina solo dati verificati, con la fonte accanto a ogni numero, e prepara testo e immagine per i social.</p></div>
+ </div>
+ <p class="note" style="margin-top:18px">Contenuto informativo e divulgativo, non è consulenza finanziaria né sollecitazione all'investimento. I pesi degli scenari riassumono quanti indizi puntano in una direzione: non sono probabilità.</p>
+</div></section>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-tit"><div class="mbox">
+ <h2><span id="m-tit">Condividi</span><button class="btn" id="m-close" type="button">Chiudi</button></h2>
+ <div class="prevw">
+  <div class="ctrl"><label>Formato<select id="m-fmt"><option value="1080x1350">Verticale 4:5 · Instagram, Facebook</option><option value="1080x1080">Quadrato · Instagram, LinkedIn</option><option value="1200x675">Orizzontale 16:9 · X, LinkedIn, Telegram</option><option value="1080x1920">Storia 9:16 · Instagram, TikTok</option></select></label>
+  <label>Firma<input type="text" id="m-firma" placeholder="@iltuoprofilo"></label></div>
+  <img id="m-img" alt="Anteprima dell'immagine da pubblicare">
+  <div class="soc" style="margin-top:10px"><a class="btn" id="m-dl" download="radar-macro.png" href="#">Scarica immagine</a><button class="btn" id="m-native" type="button" hidden>Condividi dal telefono</button></div>
+  <p class="note">Se il download non parte, tieni premuto o fai clic destro sull'immagine e scegli "Salva immagine".</p>
+ </div>
+ <div>
+  <label class="note" for="m-txt">Testo del post (modificabile)</label>
+  <textarea id="m-txt"></textarea>
+  <label class="note" style="display:grid;gap:4px;margin:8px 0">Link alla dashboard da allegare (facoltativo)<input type="text" id="m-url" placeholder="https://..."></label>
+  <div class="soc"><button class="btn pri" id="m-copy" type="button">Copia testo</button></div>
+  <p class="ok-msg" id="m-msg" aria-live="polite"></p>
+  <div class="soc" id="m-soc"></div>
+  <p class="note">I pulsanti aprono il social con il testo già scritto. Instagram e TikTok non accettano testo da link: copia il testo e carica l'immagine dall'app.</p>
+ </div>
+</div></div>
+
+<script>
+const D = /*__DATI__*/null;
+{
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COD=['US','EA','CN','JP','UK'];
+const LIGHT={US:'#1f4fe0',EA:'#d98e04',CN:'#d1323b',JP:'#0f8f7e',UK:'#7a4fd6',G20:'#0b0d12'};
+const col=c=>getComputedStyle(document.documentElement).getPropertyValue('--'+c).trim()||LIGHT[c];
+const nf=(v,d=1)=>v==null||isNaN(v)?'n.d.':v.toLocaleString('it-IT',{minimumFractionDigits:d,maximumFractionDigits:d});
+const sg=(v,d=2)=>v==null?'n.d.':(v>0?'+':'')+nf(v,d);
+const MESI=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
+const mese=m=>!m?'':m.length===4?'stima '+m:MESI[+m.slice(5,7)-1]+' '+m.slice(0,4);
+const giorno=s=>{const d=new Date(s);return d.toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'})};
+const E=D.economie, S=D.serie;
+const nomeEco=c=>c==='G20'?'G20':E[c].nome;
+let sel='US';
+const fonteDi=id=>id&&id.startsWith('fmi_')?`<a href="https://www.imf.org/external/datamapper/${esc(id.slice(4))}" target="_blank" rel="noopener">FMI</a>`:S[id]?`<a href="${esc(S[id].pagina)}" target="_blank" rel="noopener">${esc(S[id].editore)}</a>`:'';
+
+$('#agg').textContent='Dati verificati il '+giorno(D.verifica.verificato_il);
+$('#badge').textContent=`${D.verifica.ok+D.verifica.attenzione} serie verificate · ${D.verifica.incrociati_ok}/${D.verifica.controlli_incrociati} doppie fonti concordanti`;
+$('#titolo').textContent=D.titolo; $('#sottotitolo').textContent=D.sottotitolo;
+
+/* ---------- tooltip ---------- */
+function tipIn(box){let t=box.querySelector('.tip');if(!t){t=document.createElement('div');t.className='tip';box.appendChild(t)}return t}
+function showTip(box,html,x,y){const t=tipIn(box);t.innerHTML=html;t.style.opacity=1;const W=box.clientWidth;const w=t.offsetWidth;t.style.left=Math.max(4,Math.min(W-w-4,x+12))+'px';t.style.top=Math.max(0,y-40)+'px'}
+function hideTip(box){const t=box.querySelector('.tip');if(t)t.style.opacity=0}
+
+/* ---------- orologio del ciclo ---------- */
+const clockBox=$('#clock');const rt=v=>Math.sign(v)*Math.sqrt(Math.abs(v));
+function drawClock(){
+ const W=clockBox.clientWidth,H=clockBox.clientHeight,small=W<520;
+ const items=[...COD.filter(c=>E[c].ciclo).map(c=>({c,p:E[c].ciclo.percorso})),...(D.g20?[{c:'G20',p:D.g20.percorso}]:[])];
+ let mx=0.05,my=0.5;items.forEach(i=>i.p.forEach(q=>{mx=Math.max(mx,Math.abs(q.x));my=Math.max(my,Math.abs(q.y))}));mx=rt(mx)*1.12;my=rt(my)*1.12;
+ const pad=small?14:24,X=v=>pad+(rt(v)+mx)/(2*mx)*(W-2*pad),Y=v=>pad+(my-rt(v))/(2*my)*(H-2*pad);
+ const q=(t,x,y,a)=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${small?12:14}" font-weight="600" fill="var(--mute)">${t}</text>`;
+ let s=`<rect x="${X(0)}" y="${pad}" width="${W-pad-X(0)}" height="${Y(0)-pad}" fill="var(--zone)"/>`+
+  `<rect x="${pad}" y="${Y(0)}" width="${X(0)-pad}" height="${H-pad-Y(0)}" fill="var(--zone)" opacity=".55"/>`+
+  `<line x1="${pad}" x2="${W-pad}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--line)" stroke-width="1.5"/><line y1="${pad}" y2="${H-pad}" x1="${X(0)}" x2="${X(0)}" stroke="var(--line)" stroke-width="1.5"/>`+
+  q('Espansione',W-pad-8,pad+20,'end')+q('Rallentamento',pad+8,pad+20,'start')+q('Contrazione',pad+8,Y(0)+22,'start')+q('Ripresa',W-pad-8,Y(0)+22,'end');
+ const ends=[];
+ items.forEach(({c,p})=>{const k=col(c);
+  s+=`<polyline points="${p.map(v=>X(v.x)+','+Y(v.y)).join(' ')}" fill="none" stroke="${k}" stroke-width="2" stroke-linejoin="round" opacity=".75"/>`;
+  p.slice(0,-1).forEach(v=>s+=`<circle cx="${X(v.x)}" cy="${Y(v.y)}" r="2.5" fill="${k}" opacity=".6"/>`);
+  const l=p[p.length-1];ends.push({c,x:X(l.x),y:Y(l.y),v:l});
+  s+=`<circle cx="${X(l.x)}" cy="${Y(l.y)}" r="7" fill="${k}" stroke="var(--bg)" stroke-width="2"/>`});
+ ends.sort((a,b)=>a.y-b.y);let last=-99;ends.forEach(e=>{let ly=Math.max(e.y+4,last+16);last=ly;const right=e.x<W-90;
+  s+=`<text x="${e.x+(right?12:-12)}" y="${ly}" text-anchor="${right?'start':'end'}" font-size="13" font-weight="600" fill="var(--ink)" stroke="var(--bg)" stroke-width="3" paint-order="stroke">${esc(small?e.c:nomeEco(e.c))}</text>`});
+ clockBox.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Orologio del ciclo economico">${s}</svg>`;
+ const svg=clockBox.querySelector('svg');
+ svg.addEventListener('pointermove',ev=>{const r=svg.getBoundingClientRect(),mxp=ev.clientX-r.left,myp=ev.clientY-r.top;let best=null,bd=900;
+  items.forEach(({c,p})=>p.forEach(v=>{const d=(X(v.x)-mxp)**2+(Y(v.y)-myp)**2;if(d<bd){bd=d;best={c,v}}}));
+  if(best)showTip(clockBox,`<b>${esc(nomeEco(best.c))}</b> · ${mese(best.v.m)}<br>CLI ${nf(100+best.v.y,2)} · direzione ${sg(best.v.x,3)}`,mxp,myp);else hideTip(clockBox)});
+ svg.addEventListener('pointerleave',()=>hideTip(clockBox));
+}
+const roClock=new ResizeObserver(drawClock);roClock.observe(clockBox);
+
+/* ---------- elenco economie ---------- */
+function drawEcos(){
+ $('#ecos').innerHTML=COD.map(c=>{const e=E[c],f=e.ciclo?.fase,i=e.segnali.find(x=>S[x.serie]?.categoria==='inflazione');
+  return `<button class="eco" type="button" data-c="${c}" aria-pressed="${c===sel}"><span class="dot" style="background:var(--${c})"></span><span class="nm">${esc(e.nome)}</span>${f?`<span class="chip f-${f}">${f}</span>`:'<span></span>'}
+  <span class="meta"><span>Scenario: <b>${esc(e.prevalente)}</b></span>${e.politica?`<span>Tasso ${nf(e.politica.tasso,2)}% (${sg(e.politica.var6m)} in 6m)</span>`:''}${i?`<span>Inflazione ${nf(i.valore)}%</span>`:''}${e.bilancio?`<span>${esc(e.bilancio.stato.split(' · ')[0])}</span>`:''}</span></button>`}).join('');
+ document.querySelectorAll('.eco').forEach(b=>b.onclick=()=>{sel=b.dataset.c;drawEcos();drawPaese();location.hash='paese'});
+}
+
+/* ---------- dettaglio economia ---------- */
+function drawPaese(){
+ const e=E[sel];
+ $('#tabs').innerHTML=COD.map(c=>`<button role="tab" type="button" aria-selected="${c===sel}" data-c="${c}">${esc(E[c].nome)}</button>`).join('');
+ document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{sel=b.dataset.c;drawPaese();drawEcos()});
+ $('#p-tit').textContent=`${e.nome}: scenario prevalente ${e.prevalente.toLowerCase()}`;
+ const k=[];
+ if(e.ciclo)k.push(['Fase del ciclo',e.ciclo.fase,`CLI ${nf(e.ciclo.livello,1)} · ${mese(e.ciclo.data)}`,e.ciclo.serie]);
+ if(e.politica)k.push(['Tasso '+e.banca,nf(e.politica.tasso,2)+'%',`${sg(e.politica.var6m)} p.p. in 6 mesi · ${mese(e.politica.data)}`,e.politica.serie]);
+ e.segnali.filter(x=>['inflazione','disoccupazione'].includes(S[x.serie]?.categoria)).forEach(x=>k.push([S[x.serie].nome,nf(x.valore)+'%',mese(x.data),x.serie]));
+ if(e.bilancio)k.push(['Bilancio banca centrale',sg(e.bilancio.var12m_pct,1)+'%','in 12 mesi · '+e.bilancio.stato.split(' · ')[0],e.bilancio.serie]);
+ $('#kpis').innerHTML=k.map(([l,v,s,id])=>`<div class="kpi"><div class="l">${esc(l)}</div><div class="v">${esc(v)}</div><div class="l">${esc(s)} · ${fonteDi(id)}</div></div>`).join('');
+ $('#scen').innerHTML=e.scenari.map(s=>`<div class="bar"><span>${esc(s.nome)}</span><span class="tr"><span class="fl" style="width:${s.peso}%"></span></span><span class="n">${s.peso}%</span></div>${s.motivi.length?`<details class="sc"><summary>Perché (${s.motivi.length})</summary>${s.motivi.map(esc).join('<br>')}</details>`:''}`).join('');
+ $('#sig').innerHTML=e.segnali.map(x=>`<li class="${x.tono}"><span>${esc(x.testo)}<small>${x.data?mese(x.data)+' · ':''}${fonteDi(x.serie)}${S[x.serie]&&S[x.serie].stato!=='OK'?' · <span class="st st-ATTENZIONE">con avviso</span>':''}</small></span></li>`).join('');
+}
+
+/* ---------- esplora ---------- */
+const CATS={inflazione:'Inflazione (a/a, %)',tasso_policy:'Tassi di riferimento (%)',disoccupazione:'Disoccupazione (%)',cli:'Indicatore anticipatore OCSE',pil:'PIL reale (a/a, %)',curva:'Curva dei rendimenti 10a-2a',rendimento_10a:'Rendimento decennale (%)',inflazione_core:'Inflazione core (a/a, %)',bilancio_bc:'Bilancio banche centrali (indice, inizio periodo = 100)',attivita:'Produzione industriale USA (a/a, %)',credito:'Spread high yield USA',rischio:'Volatilità VIX',mercato:'S&P 500',moneta:'M3 Eurozona (a/a, %)',cambio:'Tassi di cambio'};
+const INDICIZZA=new Set(['bilancio_bc']);
+const cats=Object.keys(CATS).filter(k=>Object.values(S).some(s=>s.categoria===k));
+$('#cat').innerHTML=cats.map(k=>`<option value="${k}">${esc(CATS[k])}</option>`).join('');
+const RANGES=[['2a',24],['5a',60],['10a',120],['Tutto',9999]];let rng=60,cat='inflazione',ecoOn=new Set([...COD,'G20']);
+$('#range').innerHTML=RANGES.map(([l,n])=>`<button type="button" data-n="${n}" aria-pressed="${n===rng}">${l}</button>`).join('');
+$('#range').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;rng=+b.dataset.n;[...$('#range').children].forEach(x=>x.setAttribute('aria-pressed',x===b));drawChart()};
+$('#cat').onchange=()=>{cat=$('#cat').value;drawChart()};
+$('#ecosel').innerHTML=[...COD,'G20'].map(c=>`<button type="button" data-c="${c}" aria-pressed="true">${c}</button>`).join('');
+$('#ecosel').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const c=b.dataset.c;ecoOn.has(c)?ecoOn.delete(c):ecoOn.add(c);b.setAttribute('aria-pressed',ecoOn.has(c));drawChart()};
+function chartSeries(){
+ return Object.entries(S).filter(([,s])=>s.categoria===cat&&ecoOn.has(s.economia)).map(([id,s])=>{
+  let o=s.oss.slice(-rng);if(INDICIZZA.has(cat)&&o.length){const b=o[0][1];o=o.map(([m,v])=>[m,v/b*100])}
+  return {id,nome:(s.economia==='G20'?'G20':E[s.economia].nome)+(cat==='cambio'||cat==='curva'?' · '+s.nome:''),c:s.economia,oss:o,unita:INDICIZZA.has(cat)?'indice':s.unita}});
+}
+const chartBox=$('#chart');
+function drawChart(){
+ const ser=chartSeries(),W=chartBox.clientWidth,H=chartBox.clientHeight,small=W<520;
+ $('#leg').innerHTML=ser.map(s=>`<span><i style="background:${col(s.c)}"></i>${esc(s.nome)} · ultimo ${nf(s.oss.at(-1)?.[1],2)} (${s.oss.length?mese(s.oss.at(-1)[0]):'n.d.'})</span>`).join('');
+ $('#chartnote').innerHTML=ser.length?'Fonti: '+[...new Set(ser.map(s=>s.id))].map(fonteDi).join(', '):'Nessuna serie per questa selezione.';
+ if(!ser.length){chartBox.innerHTML='';return}
+ const months=[...new Set(ser.flatMap(s=>s.oss.map(o=>o[0])))].sort();
+ const ys=ser.flatMap(s=>s.oss.map(o=>o[1]));let y0=Math.min(...ys),y1=Math.max(...ys);if(cat!=='cli'&&cat!=='mercato'&&!INDICIZZA.has(cat)&&cat!=='cambio'){y0=Math.min(0,y0)}const padv=(y1-y0)*.08||1;y0-=padv;y1+=padv;
+ const L=small?36:48,R=small?10:16,T=12,B=28,X=m=>L+months.indexOf(m)/Math.max(1,months.length-1)*(W-L-R),Y=v=>T+(y1-v)/(y1-y0)*(H-T-B);
+ const ticks=5,step=(y1-y0)/ticks;let g='';
+ for(let i=0;i<=ticks;i++){const v=y0+i*step;g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${nf(v,Math.abs(step)<1?1:0)}</text>`}
+ if(y0<0&&y1>0)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--mute)"/>`;
+ const nT=small?3:6;for(let i=0;i<nT;i++){const m=months[Math.round(i*(months.length-1)/(nT-1))];g+=`<text x="${X(m)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--mute)">${mese(m)}</text>`}
+ ser.forEach(s=>{g+=`<polyline fill="none" stroke="${col(s.c)}" stroke-width="2" stroke-linejoin="round" points="${s.oss.map(([m,v])=>X(m).toFixed(1)+','+Y(v).toFixed(1)).join(' ')}"/>`});
+ g+=`<line id="xh" y1="${T}" y2="${H-B}" stroke="var(--mute)" stroke-dasharray="3 3" opacity="0"/>`;
+ chartBox.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(CATS[cat])}">${g}</svg>`;
+ const svg=chartBox.querySelector('svg'),xh=svg.querySelector('#xh');
+ svg.addEventListener('pointermove',ev=>{const r=svg.getBoundingClientRect(),px=ev.clientX-r.left;const i=Math.max(0,Math.min(months.length-1,Math.round((px-L)/(W-L-R)*(months.length-1))));const m=months[i];
+  xh.setAttribute('x1',X(m));xh.setAttribute('x2',X(m));xh.setAttribute('opacity',1);
+  const rows=ser.map(s=>{const o=s.oss.find(o=>o[0]===m);return o?`<span style="color:${col(s.c)}">■</span> ${esc(s.nome)}: <b>${nf(o[1],2)}</b>`:''}).filter(Boolean).join('<br>');
+  showTip(chartBox,`<b>${mese(m)}</b><br>${rows}`,X(m),ev.clientY-r.top)});
+ svg.addEventListener('pointerleave',()=>{hideTip(chartBox);xh.setAttribute('opacity',0)});
+}
+const roChart=new ResizeObserver(drawChart);roChart.observe(chartBox);
+
+/* ---------- banche centrali ---------- */
+$('#tb-banche').innerHTML=COD.filter(c=>E[c].politica).map(c=>{const p=E[c].politica;return `<tr><td><b>${esc(E[c].banca)}</b><br><span class="note">${esc(S[p.serie].nome)} · ${fonteDi(p.serie)}</span></td><td class="n">${nf(p.tasso,2)}%</td><td class="n">${sg(p.var6m)}</td><td class="n">${sg(p.var12m)}</td><td class="n">${p.tasso_reale==null?'n.d.':sg(p.tasso_reale)}</td><td>${esc(p.stato)}</td></tr>`}).join('');
+const bil=COD.filter(c=>E[c].bilancio);const bmax=Math.max(5,...bil.map(c=>Math.abs(E[c].bilancio.var12m_pct)));
+$('#qe').innerHTML=bil.map(c=>{const v=E[c].bilancio.var12m_pct,w=Math.abs(v)/bmax*50;return `<div class="qe"><span>${esc(E[c].banca)}</span><span class="tr"><b style="background:var(--${c});${v>=0?`left:50%`:`right:50%`};width:${w}%"></b></span><span class="n" style="text-align:right">${sg(v,1)}%</span></div>`}).join('')+'<p class="note">'+bil.map(c=>`${esc(E[c].banca)}: ${esc(E[c].bilancio.stato)}`).join(' · ')+'</p><p class="note">La PBoC non pubblica il bilancio in un formato aperto raggiungibile da qui.</p>';
+
+/* ---------- FMI ---------- */
+const F=D.fmi,an=F.anni,attuale=an[1];
+$('#fmi-lead').innerHTML=`World Economic Outlook, ${an.join(', ')}. In corsivo le stime e le previsioni (anno in corso e successivo). Fonte: <a href="${esc(F.pagina)}" target="_blank" rel="noopener">FMI DataMapper</a>.`;
+const IND=[['NGDP_RPCH','Crescita PIL %'],['PCPIPCH','Inflazione %'],['LUR','Disoccupazione %']];
+$('#tb-fmi').innerHTML=`<thead><tr><th>Paese</th>${IND.map(([,l])=>an.map(a=>`<th class="n">${l.split(' ')[0]} ${a}</th>`).join('')).join('')}</tr></thead><tbody>`+
+ F.righe.map(r=>`<tr><td><b>${esc(r.paese)}</b></td>${IND.map(([k])=>an.map(a=>`<td class="n ${a>=attuale?'prev':''}">${nf(r[k+'_'+a])}</td>`).join('')).join('')}</tr>`).join('')+'</tbody>';
+
+/* ---------- verifica fonti ---------- */
+const V=D.verifica;
+$('#ver-lead').textContent=`L'agente verificatore ha controllato ${V.totale} serie: ${V.ok} superano tutti i controlli, ${V.attenzione} sono usate con un avviso, ${V.respinte.length} sono state respinte e non entrano nell'analisi. Sui dati chiave ha confrontato ${V.controlli_incrociati} coppie di fonti indipendenti: ${V.incrociati_ok} concordano.`;
+const avv=D.registro.filter(r=>r.stato!=='OK');
+$('#ver-alert').innerHTML=avv.length?'<h3 style="margin-bottom:8px">Serie respinte o con avviso</h3><ul class="sig">'+avv.map(r=>`<li class="${r.stato==='RESPINTO'?'neg':''}"><span><b>${esc(r.nome)}</b> (${esc(r.economia)}) · <span class="st st-${r.stato}">${r.stato==='RESPINTO'?'Respinta':'Con avviso'}</span><small>${r.controlli.filter(c=>c.esito!=='ok').map(c=>esc(c.controllo+': '+c.dettaglio)).join(' · ')}</small></span></li>`).join('')+'</ul>':'<p>Tutte le serie hanno superato ogni controllo.</p>';
+$('#tb-fonti').innerHTML=D.registro.map(r=>`<tr><td><b>${esc(r.nome)}</b><br><span class="note">${esc(r.economia)} · ${esc(r.editore)}</span></td><td><span class="st st-${r.stato}">${r.stato==='OK'?'Verificata':r.stato==='ATTENZIONE'?'Con avviso':'Respinta'}</span></td><td>${r.ultimo?esc(r.ultimo):'n.d.'}</td><td class="note">${r.controlli.map(c=>`<span class="st-${c.esito==='ok'?'OK':c.esito==='respinto'?'RESPINTO':'ATTENZIONE'}">${c.esito==='ok'?'✓':'!'}</span> ${esc(c.controllo)}: ${esc(c.dettaglio)}${c.seconda_fonte?` (<a href="${esc(c.seconda_fonte)}" target="_blank" rel="noopener">seconda fonte</a>)`:''}`).join('<br>')}</td><td>${r.pagina?`<a href="${esc(r.pagina)}" target="_blank" rel="noopener">Pagina</a> · `:''}${r.api_url?`<a href="${esc(r.api_url)}" target="_blank" rel="noopener">API</a>`:''}</td></tr>`).join('');
+
+/* ---------- condivisione ---------- */
+const store={get:k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+$('#m-firma').value=store.get('rm-firma')||D.firma||'';$('#m-url').value=store.get('rm-url')||D.link_pubblico||'';
+const HASH='#macroeconomia #bancecentrali #inflazione #finanzapersonale #investimenti';
+const dataTxt=giorno(D.verifica.verificato_il);
+let ctx='globale';
+function contesto(){
+ if(ctx==='paese'){const e=E[sel];return{titolo:`${e.nome}: ${e.prevalente.toLowerCase()}`,sotto:'Peso degli scenari secondo i segnali macro',tipo:'barre',barre:e.scenari.slice(0,5).map(s=>[s.nome,s.peso]),colore:LIGHT[sel],
+  righe:e.segnali.slice(0,5).map(s=>'• '+s.testo),fonti:[...new Set(e.segnali.map(s=>s.serie?.startsWith('fmi_')?'FMI':S[s.serie]?.editore).filter(Boolean))],
+  domanda:e.politica?`Secondo te la ${e.banca} cambierà rotta sui tassi nei prossimi sei mesi? Dimmelo nei commenti.`:`Come leggi questi segnali? Dimmelo nei commenti.`}}
+ if(ctx==='grafico'){const ser=chartSeries();return{titolo:window.TITOLO_CARD||CATS[cat],sotto:(window.TITOLO_CARD?CATS[cat]+' · ':'')+ser.map(s=>`${s.nome} ${nf(s.oss.at(-1)?.[1],1)}`).join(' · '),tipo:'linee',serie:ser,
+  righe:ser.map(s=>`• ${s.nome}: ${nf(s.oss.at(-1)?.[1],2)} (${s.oss.length?mese(s.oss.at(-1)[0]):''})`),fonti:[...new Set(ser.map(s=>S[s.id].editore))],
+  domanda:'Quale di queste economie ti preoccupa di più oggi, e perché? Scrivilo nei commenti.'}}
+ return{titolo:D.titolo,sotto:"Orologio del ciclo OCSE, ultimi 12 mesi",tipo:'orologio',
+  righe:COD.map(c=>`• ${E[c].nome}: ${E[c].ciclo?E[c].ciclo.fase.toLowerCase()+', ':''}scenario ${E[c].prevalente.toLowerCase()}${E[c].politica?`, tassi ${nf(E[c].politica.tasso,2)}%`:''}`),
+  fonti:['OCSE','BCE','Federal Reserve','FMI'],domanda:'Atterraggio morbido o recessione: tu cosa vedi arrivare nel 2027? Rispondi nei commenti.'}
+}
+function testo(c){const u=$('#m-url').value.trim();return `${c.titolo}\n\n${c.righe.join('\n')}\n\n${c.domanda}\n\nFonti: ${c.fonti.join(', ')}. Dati ufficiali verificati su doppia fonte il ${dataTxt}.${u?'\nDashboard completa: '+u:''}\nContenuto informativo, non è consulenza finanziaria.\n\n${HASH}`}
+function wrap(g,t,x,y,maxW,lh,maxL=3){const w=t.split(' ');let line='',n=0;for(const p of w){const tt=line?line+' '+p:p;if(g.measureText(tt).width>maxW&&line){g.fillText(line,x,y+n*lh);line=p;n++;if(n>=maxL)return n}else line=tt}g.fillText(line,x,y+n*lh);return n+1}
+function card(c){
+ const [W,H]=$('#m-fmt').value.split('x').map(Number),cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d'),u=W/1080,pad=64*u;
+ g.fillStyle='#ffffff';g.fillRect(0,0,W,H);g.fillStyle='#1240e0';g.fillRect(0,0,W,96*u);
+ g.fillStyle='#fff';g.font=`600 ${34*u}px "Space Grotesk",Inter,sans-serif`;g.textBaseline='middle';g.fillText('Radar macro',pad,48*u);
+ g.font=`500 ${24*u}px Inter,sans-serif`;g.textAlign='right';g.fillText(dataTxt,W-pad,48*u);g.textAlign='left';g.textBaseline='alphabetic';
+ g.fillStyle='#0b0d12';const tsize=(W>H?52:62)*u;g.font=`600 ${tsize}px "Space Grotesk",Inter,sans-serif`;const nl=wrap(g,c.titolo,pad,96*u+pad+tsize*.8,W-2*pad,tsize*1.08,3);
+ let y=96*u+pad+tsize*.8+nl*tsize*1.08;g.fillStyle='#555b6b';g.font=`400 ${28*u}px Inter,sans-serif`;y+=wrap(g,c.sotto,pad,y,W-2*pad,36*u,2)*36*u+24*u;
+ const foot=150*u,bx=pad,by=y,bw=W-2*pad,bh=H-y-foot;
+ if(c.tipo==='barre'){const n=c.barre.length,rh=Math.min(110*u,bh/n);c.barre.forEach(([nm,v],i)=>{const yy=by+i*rh;g.fillStyle='#0b0d12';g.font=`600 ${30*u}px Inter`;g.fillText(nm,bx,yy+34*u);g.textAlign='right';g.fillText(v+'%',bx+bw,yy+34*u);g.textAlign='left';
+  g.fillStyle='#eef2ff';g.fillRect(bx,yy+50*u,bw,26*u);g.fillStyle=i===0?c.colore:'#8a94b3';g.fillRect(bx,yy+50*u,bw*v/100,26*u)});
+  let sy=by+n*rh+40*u;g.font=`400 ${26*u}px Inter`;for(const r of c.righe){if(sy>by+bh-40*u)break;g.fillStyle='#0b0d12';sy+=wrap(g,r,bx,sy,bw,34*u,2)*34*u+10*u}}
+ else if(c.tipo==='linee'){const ser=c.serie;const ms=[...new Set(ser.flatMap(s=>s.oss.map(o=>o[0])))].sort();const ys=ser.flatMap(s=>s.oss.map(o=>o[1]));let a=Math.min(...ys),b=Math.max(...ys);const p=(b-a)*.1||1;a-=p;b+=p;
+  const X=m=>bx+ms.indexOf(m)/Math.max(1,ms.length-1)*(bw-140*u),Y=v=>by+(b-v)/(b-a)*(bh-120*u);
+  g.strokeStyle='#d5dbec';g.lineWidth=2*u;g.fillStyle='#555b6b';g.font=`400 ${22*u}px Inter`;for(let i=0;i<=4;i++){const v=a+(b-a)*i/4;g.beginPath();g.moveTo(bx,Y(v));g.lineTo(bx+bw-140*u,Y(v));g.stroke();g.fillText(nf(v,1),bx+bw-130*u,Y(v)+8*u)}
+  g.fillText(mese(ms[0]),bx,by+bh-80*u);g.textAlign='right';g.fillText(mese(ms.at(-1)),bx+bw-140*u,by+bh-80*u);g.textAlign='left';
+  ser.forEach(s=>{g.strokeStyle=LIGHT[s.c];g.lineWidth=5*u;g.lineJoin='round';g.beginPath();s.oss.forEach(([m,v],i)=>i?g.lineTo(X(m),Y(v)):g.moveTo(X(m),Y(v)));g.stroke()});
+  let lx=bx;g.font=`600 ${24*u}px Inter`;const ly=by+bh-14*u;ser.forEach(s=>{g.fillStyle=LIGHT[s.c];g.fillRect(lx,ly-16*u,26*u,8*u);g.fillStyle='#0b0d12';const t=s.c==='G20'?'G20':s.c;g.fillText(t,lx+34*u,ly-6*u);lx+=g.measureText(t).width+80*u})}
+ else{const items=[...COD.filter(k=>E[k].ciclo).map(k=>({k,p:E[k].ciclo.percorso})),...(D.g20?[{k:'G20',p:D.g20.percorso}]:[])];let mx=.05,my=.5;items.forEach(i=>i.p.forEach(q=>{mx=Math.max(mx,Math.abs(q.x));my=Math.max(my,Math.abs(q.y))}));mx=rt(mx)*1.15;my=rt(my)*1.15;
+  const X=v=>bx+(rt(v)+mx)/(2*mx)*bw,Y=v=>by+(my-rt(v))/(2*my)*bh;g.fillStyle='#eef2ff';g.fillRect(X(0),by,bx+bw-X(0),Y(0)-by);g.strokeStyle='#c3cbe3';g.lineWidth=2*u;g.beginPath();g.moveTo(bx,Y(0));g.lineTo(bx+bw,Y(0));g.moveTo(X(0),by);g.lineTo(X(0),by+bh);g.stroke();
+  g.fillStyle='#555b6b';g.font=`600 ${24*u}px Inter`;g.fillText('Rallentamento',bx+10*u,by+32*u);g.fillText('Contrazione',bx+10*u,Y(0)+34*u);g.textAlign='right';g.fillText('Espansione',bx+bw-10*u,by+32*u);g.fillText('Ripresa',bx+bw-10*u,Y(0)+34*u);g.textAlign='left';
+  items.forEach(({k,p})=>{g.strokeStyle=LIGHT[k];g.lineWidth=4*u;g.globalAlpha=.7;g.beginPath();p.forEach((v,i)=>i?g.lineTo(X(v.x),Y(v.y)):g.moveTo(X(v.x),Y(v.y)));g.stroke();g.globalAlpha=1;const l=p.at(-1);g.fillStyle=LIGHT[k];g.beginPath();g.arc(X(l.x),Y(l.y),12*u,0,7);g.fill()});
+  const ends=items.map(({k,p})=>({k,x:X(p.at(-1).x),y:Y(p.at(-1).y)})).sort((a,b)=>a.y-b.y);let last=-1e9;
+  g.font=`600 ${26*u}px Inter`;g.lineJoin='round';ends.forEach(e=>{const ly=Math.max(e.y+9*u,last+32*u);last=ly;const nm=e.k==='G20'?'G20':E[e.k].nome,right=e.x+20*u+g.measureText(nm).width<bx+bw;
+   g.textAlign=right?'left':'right';const tx=e.x+(right?20:-20)*u;g.strokeStyle='#fff';g.lineWidth=7*u;g.strokeText(nm,tx,ly);g.fillStyle='#0b0d12';g.fillText(nm,tx,ly)});g.textAlign='left'}
+ g.fillStyle='#eef2ff';g.fillRect(0,H-foot+20*u,W,foot);g.fillStyle='#555b6b';g.font=`400 ${22*u}px Inter`;
+ wrap(g,'Fonti: '+c.fonti.join(', ')+'. Dati ufficiali verificati. Non è consulenza finanziaria.',pad,H-foot+64*u,W-2*pad-260*u,30*u,2);
+ const f=$('#m-firma').value.trim();if(f){g.fillStyle='#1240e0';g.font=`600 ${28*u}px "Space Grotesk",Inter`;g.textAlign='right';g.fillText(f,W-pad,H-foot+68*u);g.textAlign='left'}
+ return cv;
+}
+let blobFile=null;
+function aggiorna(){const c=contesto();$('#m-txt').value=testo(c);const cv=card(c);const url=cv.toDataURL('image/png');$('#m-img').src=url;$('#m-dl').href=url;
+ cv.toBlob(b=>{blobFile=b?new File([b],'radar-macro.png',{type:'image/png'}):null;$('#m-native').hidden=!(navigator.canShare&&blobFile&&navigator.canShare({files:[blobFile]}))});socials()}
+function socials(){const t=$('#m-txt').value,u=$('#m-url').value.trim(),e=encodeURIComponent;
+ const L=[['X',`https://twitter.com/intent/tweet?text=${e(t.slice(0,270))}`],['LinkedIn',`https://www.linkedin.com/feed/?shareActive=true&text=${e(t)}`],['Threads',`https://www.threads.net/intent/post?text=${e(t.slice(0,490))}`],['WhatsApp',`https://wa.me/?text=${e(t)}`],['Telegram',`https://t.me/share/url?url=${e(u||' ')}&text=${e(t)}`]];
+ if(u){L.push(['Facebook',`https://www.facebook.com/sharer/sharer.php?u=${e(u)}`]);L.push(['Reddit',`https://www.reddit.com/submit?url=${e(u)}&title=${e(contesto().titolo)}`])}
+ $('#m-soc').innerHTML=L.map(([n,h])=>`<a class="btn" href="${esc(h)}" target="_blank" rel="noopener">${n}</a>`).join('')}
+function apri(k){ctx=k;$('#m-tit').textContent=k==='paese'?'Condividi lo scenario: '+E[sel].nome:k==='grafico'?'Condividi il grafico':'Condividi il quadro globale';$('#modal').classList.add('on');$('#m-msg').textContent='';aggiorna();$('#m-close').focus()}
+document.querySelectorAll('[data-share]').forEach(b=>b.addEventListener('click',()=>apri(b.dataset.share)));
+const chiudi=()=>$('#modal').classList.remove('on');$('#m-close').onclick=chiudi;$('#modal').onclick=ev=>{if(ev.target.id==='modal')chiudi()};
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape')chiudi()});
+$('#m-fmt').onchange=aggiorna;$('#m-firma').oninput=()=>{store.set('rm-firma',$('#m-firma').value);aggiorna()};$('#m-url').oninput=()=>{store.set('rm-url',$('#m-url').value);aggiorna()};$('#m-txt').oninput=socials;
+$('#m-copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#m-txt').value);$('#m-msg').textContent='Testo copiato.'}catch(e){$('#m-txt').select();$('#m-msg').textContent='Testo selezionato: premi Ctrl+C (o Copia) per copiarlo.'}};
+let dlApi=null;try{window.claude?.use?.('downloads').then(x=>{dlApi=x}).catch(()=>{})}catch(e){}
+$('#m-dl').addEventListener('click',async ev=>{if(!dlApi||!blobFile)return;ev.preventDefault();try{await dlApi.save({filename:'radar-macro.png',data:blobFile});$('#m-msg').textContent='Immagine salvata.'}catch(e){$('#m-msg').textContent='Download non riuscito: tieni premuto o fai clic destro sull\'immagine e scegli "Salva immagine".'}});
+$('#m-native').onclick=async()=>{try{await navigator.share({files:[blobFile],text:$('#m-txt').value})}catch(e){$('#m-msg').textContent='Condivisione annullata o non disponibile qui: usa Scarica immagine e Copia testo.'}};
+
+drawEcos();drawPaese();
+if(location.hash==='#esplora')chartBox.scrollIntoView();
+}
+</script>
+</body>
+</html>
