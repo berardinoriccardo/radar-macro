@@ -1,6 +1,6 @@
 # Bozze da approvare · 10 dicembre 2026 · @greghoweinforma
 
-Stato: IN ATTESA DI APPROVAZIONE. Nessuna bozza è stata pubblicata.
+Stato: APPROVATA dall'utente il 10 dicembre 2026 (testo pulito in approvati.md).
 Ogni numero viene dai dati verificati dalla pipeline (fonte tra parentesi quadre, da togliere prima di pubblicare).
 
 Rispetto a ieri sono cambiati solo i dati di mercato giornalieri (curva, spread, VIX, S&P 500, cambio): nessun nuovo dato su inflazione, tassi ufficiali o indicatori OCSE. Per questo oggi c'è una sola bozza, di taglio educativo.
