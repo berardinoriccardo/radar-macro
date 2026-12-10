@@ -365,6 +365,8 @@ function card(c){
   const X=m=>bx+ms.indexOf(m)/Math.max(1,ms.length-1)*(bw-140*u),Y=v=>by+(b-v)/(b-a)*(bh-120*u);
   g.strokeStyle='#d5dbec';g.lineWidth=2*u;g.fillStyle='#555b6b';g.font=`400 ${22*u}px Inter`;for(let i=0;i<=4;i++){const v=a+(b-a)*i/4;g.beginPath();g.moveTo(bx,Y(v));g.lineTo(bx+bw-140*u,Y(v));g.stroke();g.fillText(nf(v,1),bx+bw-130*u,Y(v)+8*u)}
   g.fillText(mese(ms[0]),bx,by+bh-80*u);g.textAlign='right';g.fillText(mese(ms.at(-1)),bx+bw-140*u,by+bh-80*u);g.textAlign='left';
+  if(a<0&&b>0){const z=Y(0),w=bw-140*u;g.fillStyle='rgba(209,50,59,.07)';g.fillRect(bx,z,w,Y(a)-z);g.strokeStyle='#0b0d12';g.lineWidth=2.5*u;g.beginPath();g.moveTo(bx,z);g.lineTo(bx+w,z);g.stroke();
+   g.fillStyle='#0b0d12';g.font=`600 ${22*u}px Inter`;g.fillText('0',bx+bw-130*u,z+8*u);if(cat==='curva'){g.fillStyle='#b3261e';g.font=`600 ${22*u}px Inter`;g.fillText('sotto 0: curva invertita',bx+10*u,Y(a)-14*u)}}
   ser.forEach(s=>{g.strokeStyle=LIGHT[s.c];g.lineWidth=5*u;g.lineJoin='round';g.beginPath();s.oss.forEach(([m,v],i)=>i?g.lineTo(X(m),Y(v)):g.moveTo(X(m),Y(v)));g.stroke()});
   let lx=bx;g.font=`600 ${24*u}px Inter`;const ly=by+bh-14*u;ser.forEach(s=>{g.fillStyle=LIGHT[s.c];g.fillRect(lx,ly-16*u,26*u,8*u);g.fillStyle='#0b0d12';const t=s.c==='G20'?'G20':s.c;g.fillText(t,lx+34*u,ly-6*u);lx+=g.measureText(t).width+80*u})}
  else{const items=[...COD.filter(k=>E[k].ciclo).map(k=>({k,p:E[k].ciclo.percorso})),...(D.g20?[{k:'G20',p:D.g20.percorso}]:[])];let mx=.05,my=.5;items.forEach(i=>i.p.forEach(q=>{mx=Math.max(mx,Math.abs(q.x));my=Math.max(my,Math.abs(q.y))}));mx=rt(mx)*1.15;my=rt(my)*1.15;
