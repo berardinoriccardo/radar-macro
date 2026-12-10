@@ -1,5 +1,5 @@
 {
- "generato_il": "2026-12-09T14:22:14+00:00",
+ "generato_il": "2026-12-10T06:39:04+00:00",
  "economie": {
   "US": {
    "codice": "US",
@@ -116,9 +116,9 @@
      "tono": "pos"
     },
     {
-     "testo": "Curva positiva (+0,21 p.p.), nessuna inversione recente",
+     "testo": "Curva positiva (+0,20 p.p.), nessuna inversione recente",
      "serie": "us_curva",
-     "valore": 0.2117,
+     "valore": 0.2014,
      "data": "2026-12",
      "tono": "pos"
     },
@@ -130,9 +130,9 @@
      "tono": "pos"
     },
     {
-     "testo": "Spread high yield a 3,53 p.p.: credito senza stress",
+     "testo": "Spread high yield a 3,54 p.p.: credito senza stress",
      "serie": "us_hy",
-     "valore": 3.53,
+     "valore": 3.5417,
      "data": "2026-12",
      "tono": "pos"
     },
@@ -160,9 +160,9 @@
       "Indicatore anticipatore OCSE a 100,9 (sopra 100) e in salita: fase di espansione",
       "Inflazione al 4,1%, sopra il target del 2% e stabile",
       "Disoccupazione al 4,0%, stabile (-0,03 p.p. sul minimo annuo)",
-      "Curva positiva (+0,21 p.p.), nessuna inversione recente",
+      "Curva positiva (+0,20 p.p.), nessuna inversione recente",
       "PIL in crescita del 2,3% a/a",
-      "Spread high yield a 3,53 p.p.: credito senza stress"
+      "Spread high yield a 3,54 p.p.: credito senza stress"
      ]
     },
     {
@@ -173,7 +173,7 @@
       "Indicatore anticipatore OCSE a 100,9 (sopra 100) e in salita: fase di espansione",
       "Disoccupazione al 4,0%, stabile (-0,03 p.p. sul minimo annuo)",
       "PIL in crescita del 2,3% a/a",
-      "Spread high yield a 3,53 p.p.: credito senza stress"
+      "Spread high yield a 3,54 p.p.: credito senza stress"
      ]
     },
     {
@@ -198,7 +198,7 @@
      "punteggio": 0.5,
      "peso": 4,
      "motivi": [
-      "Curva positiva (+0,21 p.p.), nessuna inversione recente"
+      "Curva positiva (+0,20 p.p.), nessuna inversione recente"
      ]
     },
     {

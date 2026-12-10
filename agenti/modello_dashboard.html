@@ -199,7 +199,7 @@ const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=
 const COD=['US','EA','CN','JP','UK'];
 const LIGHT={US:'#1f4fe0',EA:'#d98e04',CN:'#d1323b',JP:'#0f8f7e',UK:'#7a4fd6',G20:'#0b0d12'};
 const col=c=>getComputedStyle(document.documentElement).getPropertyValue('--'+c).trim()||LIGHT[c];
-const nf=(v,d=1)=>v==null||isNaN(v)?'n.d.':v.toLocaleString('it-IT',{minimumFractionDigits:d,maximumFractionDigits:d});
+const nf=(v,d=1)=>v==null||isNaN(v)?'n.d.':((+v.toFixed(d))||0).toLocaleString('it-IT',{minimumFractionDigits:d,maximumFractionDigits:d});
 const sg=(v,d=2)=>v==null?'n.d.':(v>0?'+':'')+nf(v,d);
 const MESI=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
 const mese=m=>!m?'':m.length===4?'stima '+m:MESI[+m.slice(5,7)-1]+' '+m.slice(0,4);
