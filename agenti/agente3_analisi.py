@@ -30,10 +30,16 @@ SCENARI = ["Espansione", "Atterraggio morbido", "Rallentamento", "Recessione", "
 
 
 def val(rec, mesi_fa=0):
-    if not rec or len(rec["osservazioni"]) <= mesi_fa:
+    """Ultimo valore, o quello di 'mesi_fa' mesi di calendario prima (cercato per data, non per posizione)."""
+    if not rec or not rec["osservazioni"]:
         return None, None
-    m, v = rec["osservazioni"][-1 - mesi_fa]
-    return v, m
+    m0, v0 = rec["osservazioni"][-1]
+    if mesi_fa == 0:
+        return v0, m0
+    t = int(m0[:4]) * 12 + int(m0[5:7]) - 1 - mesi_fa
+    m = f"{t // 12:04d}-{t % 12 + 1:02d}"
+    v = dict(rec["osservazioni"]).get(m)
+    return (v, m) if v is not None else (None, None)
 
 
 def fase_cli(rec):

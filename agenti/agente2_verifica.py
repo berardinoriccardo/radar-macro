@@ -78,7 +78,7 @@ def controlla_serie(r: dict) -> list[dict]:
             for _ in range(passo):
                 atteso = _succ(atteso)
     esito("Continuità", not buchi, "nessun periodo mancante negli ultimi 3 anni" if not buchi
-          else f"periodi mancanti nella fonte: {', '.join(buchi)} (le variazioni annue su quei mesi non sono calcolate)")
+          else f"periodi senza dato: {', '.join(buchi)} (mancanti nella fonte, o variazione annua non calcolabile perché manca il mese di confronto)")
 
     lo, hi = PLAUSIBILE.get(r["categoria"], (-1e12, 1e12))
     fuori = [(m, v) for m, v in oss[-36:] if not lo <= v <= hi]

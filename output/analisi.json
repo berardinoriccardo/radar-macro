@@ -1,5 +1,5 @@
 {
- "generato_il": "2026-12-10T11:13:19+00:00",
+ "generato_il": "2026-12-11T06:46:14+00:00",
  "economie": {
   "US": {
    "codice": "US",
@@ -81,16 +81,16 @@
     "data": "2026-11",
     "var6m": 0.25,
     "var12m": 0.0,
-    "tasso_reale": -0.2,
+    "tasso_reale": 0.15,
     "serie": "us_tasso"
    },
    "bilancio": {
     "stato": "Bilancio stabile",
-    "var6m_pct": 0.03,
-    "var12m_pct": 1.46,
+    "var6m_pct": 0.11,
+    "var12m_pct": 1.54,
     "data": "2026-12",
     "serie": "us_bilancio",
-    "valore": 6737773.0
+    "valore": 6743107.0
    },
    "sahm": -0.03,
    "segnali": [
@@ -102,10 +102,10 @@
      "tono": "pos"
     },
     {
-     "testo": "Inflazione al 4,1%, sopra il target del 2% e stabile",
+     "testo": "Inflazione al 3,7%, ancora sopra il target del 2% (in calo)",
      "serie": "us_cpi",
-     "valore": 4.0806,
-     "data": "2026-10",
+     "valore": 3.7325,
+     "data": "2026-11",
      "tono": "neg"
     },
     {
@@ -118,7 +118,7 @@
     {
      "testo": "Curva positiva (+0,20 p.p.), nessuna inversione recente",
      "serie": "us_curva",
-     "valore": 0.2014,
+     "valore": 0.195,
      "data": "2026-12",
      "tono": "pos"
     },
@@ -130,9 +130,9 @@
      "tono": "pos"
     },
     {
-     "testo": "Spread high yield a 3,54 p.p.: credito senza stress",
+     "testo": "Spread high yield a 3,56 p.p.: credito senza stress",
      "serie": "us_hy",
-     "valore": 3.5417,
+     "valore": 3.5571,
      "data": "2026-12",
      "tono": "pos"
     },
@@ -146,7 +146,7 @@
     {
      "testo": "Bilancio Federal Reserve: +1,5% in 12 mesi (Bilancio stabile)",
      "serie": "us_bilancio",
-     "valore": 1.46,
+     "valore": 1.54,
      "data": "2026-12",
      "tono": "neu"
     }
@@ -154,49 +154,49 @@
    "scenari": [
     {
      "nome": "Espansione",
-     "punteggio": 6.0,
-     "peso": 48,
+     "punteggio": 5.5,
+     "peso": 52,
      "motivi": [
       "Indicatore anticipatore OCSE a 100,9 (sopra 100) e in salita: fase di espansione",
-      "Inflazione al 4,1%, sopra il target del 2% e stabile",
       "Disoccupazione al 4,0%, stabile (-0,03 p.p. sul minimo annuo)",
       "Curva positiva (+0,20 p.p.), nessuna inversione recente",
       "PIL in crescita del 2,3% a/a",
-      "Spread high yield a 3,54 p.p.: credito senza stress"
+      "Spread high yield a 3,56 p.p.: credito senza stress"
      ]
     },
     {
      "nome": "Atterraggio morbido",
-     "punteggio": 2.5,
-     "peso": 20,
+     "punteggio": 3.0,
+     "peso": 29,
      "motivi": [
       "Indicatore anticipatore OCSE a 100,9 (sopra 100) e in salita: fase di espansione",
+      "Inflazione al 3,7%, ancora sopra il target del 2% (in calo)",
       "Disoccupazione al 4,0%, stabile (-0,03 p.p. sul minimo annuo)",
       "PIL in crescita del 2,3% a/a",
-      "Spread high yield a 3,54 p.p.: credito senza stress"
-     ]
-    },
-    {
-     "nome": "Stagflazione",
-     "punteggio": 2.5,
-     "peso": 20,
-     "motivi": [
-      "Inflazione al 4,1%, sopra il target del 2% e stabile",
-      "Federal Reserve: tassi su di 0,25 p.p. in 6 mesi (ora 3,88%)"
+      "Spread high yield a 3,56 p.p.: credito senza stress"
      ]
     },
     {
      "nome": "Rallentamento",
      "punteggio": 1.0,
-     "peso": 8,
+     "peso": 10,
      "motivi": [
+      "Federal Reserve: tassi su di 0,25 p.p. in 6 mesi (ora 3,88%)"
+     ]
+    },
+    {
+     "nome": "Stagflazione",
+     "punteggio": 0.5,
+     "peso": 5,
+     "motivi": [
+      "Inflazione al 3,7%, ancora sopra il target del 2% (in calo)",
       "Federal Reserve: tassi su di 0,25 p.p. in 6 mesi (ora 3,88%)"
      ]
     },
     {
      "nome": "Ripresa",
      "punteggio": 0.5,
-     "peso": 4,
+     "peso": 5,
      "motivi": [
       "Curva positiva (+0,20 p.p.), nessuna inversione recente"
      ]
@@ -327,7 +327,7 @@
     {
      "testo": "Curva positiva (+0,26 p.p.), nessuna inversione recente",
      "serie": "ea_curva",
-     "valore": 0.257,
+     "valore": 0.2565,
      "data": "2026-12",
      "tono": "pos"
     },
@@ -490,7 +490,7 @@
     "data": "2026-10",
     "var6m": -0.14,
     "var12m": -0.19,
-    "tasso_reale": 0.8,
+    "tasso_reale": 0.9,
     "serie": "cn_tasso"
    },
    "bilancio": null,
@@ -504,10 +504,10 @@
      "tono": "neg"
     },
     {
-     "testo": "Inflazione al 0,7%, ben sotto l'obiettivo del 3% (in calo): domanda debole",
+     "testo": "Inflazione al 0,6%, ben sotto l'obiettivo del 3% (in calo): domanda debole",
      "serie": "cn_cpi",
-     "valore": 0.7,
-     "data": "2026-10",
+     "valore": 0.6,
+     "data": "2026-11",
      "tono": "neg"
     },
     {
@@ -532,7 +532,7 @@
      "peso": 36,
      "motivi": [
       "Indicatore anticipatore OCSE a 96,5 (sotto 100) e in discesa: fase di contrazione",
-      "Inflazione al 0,7%, ben sotto l'obiettivo del 3% (in calo): domanda debole"
+      "Inflazione al 0,6%, ben sotto l'obiettivo del 3% (in calo): domanda debole"
      ]
     },
     {
@@ -541,7 +541,7 @@
      "peso": 36,
      "motivi": [
       "Indicatore anticipatore OCSE a 96,5 (sotto 100) e in discesa: fase di contrazione",
-      "Inflazione al 0,7%, ben sotto l'obiettivo del 3% (in calo): domanda debole"
+      "Inflazione al 0,6%, ben sotto l'obiettivo del 3% (in calo): domanda debole"
      ]
     },
     {
@@ -1176,8 +1176,8 @@
   "inflazione_alta": [
    {
     "nome": "Stati Uniti",
-    "valore": 4.0806,
-    "data": "2026-10"
+    "valore": 3.7325,
+    "data": "2026-11"
    },
    {
     "nome": "Eurozona",

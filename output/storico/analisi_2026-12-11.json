@@ -1,0 +1,1195 @@
+{
+ "generato_il": "2026-12-11T06:46:14+00:00",
+ "economie": {
+  "US": {
+   "codice": "US",
+   "nome": "Stati Uniti",
+   "banca": "Federal Reserve",
+   "target_inflazione": 2.0,
+   "ciclo": {
+    "fase": "Espansione",
+    "livello": 100.94,
+    "momentum": 0.025,
+    "data": "2026-11",
+    "percorso": [
+     {
+      "m": "2025-12",
+      "x": 0.121,
+      "y": -0.059
+     },
+     {
+      "m": "2026-01",
+      "x": 0.149,
+      "y": 0.109
+     },
+     {
+      "m": "2026-02",
+      "x": 0.157,
+      "y": 0.258
+     },
+     {
+      "m": "2026-03",
+      "x": 0.146,
+      "y": 0.379
+     },
+     {
+      "m": "2026-04",
+      "x": 0.126,
+      "y": 0.486
+     },
+     {
+      "m": "2026-05",
+      "x": 0.109,
+      "y": 0.586
+     },
+     {
+      "m": "2026-06",
+      "x": 0.105,
+      "y": 0.694
+     },
+     {
+      "m": "2026-07",
+      "x": 0.103,
+      "y": 0.794
+     },
+     {
+      "m": "2026-08",
+      "x": 0.093,
+      "y": 0.864
+     },
+     {
+      "m": "2026-09",
+      "x": 0.071,
+      "y": 0.907
+     },
+     {
+      "m": "2026-10",
+      "x": 0.045,
+      "y": 0.929
+     },
+     {
+      "m": "2026-11",
+      "x": 0.025,
+      "y": 0.938
+     }
+    ],
+    "serie": "us_cli"
+   },
+   "politica": {
+    "stato": "Restrizione (rialzi)",
+    "tasso": 3.88,
+    "data": "2026-11",
+    "var6m": 0.25,
+    "var12m": 0.0,
+    "tasso_reale": 0.15,
+    "serie": "us_tasso"
+   },
+   "bilancio": {
+    "stato": "Bilancio stabile",
+    "var6m_pct": 0.11,
+    "var12m_pct": 1.54,
+    "data": "2026-12",
+    "serie": "us_bilancio",
+    "valore": 6743107.0
+   },
+   "sahm": -0.03,
+   "segnali": [
+    {
+     "testo": "Indicatore anticipatore OCSE a 100,9 (sopra 100) e in salita: fase di espansione",
+     "serie": "us_cli",
+     "valore": 100.94,
+     "data": "2026-11",
+     "tono": "pos"
+    },
+    {
+     "testo": "Inflazione al 3,7%, ancora sopra il target del 2% (in calo)",
+     "serie": "us_cpi",
+     "valore": 3.7325,
+     "data": "2026-11",
+     "tono": "neg"
+    },
+    {
+     "testo": "Disoccupazione al 4,0%, stabile (-0,03 p.p. sul minimo annuo)",
+     "serie": "us_disocc",
+     "valore": 4.0,
+     "data": "2026-11",
+     "tono": "pos"
+    },
+    {
+     "testo": "Curva positiva (+0,20 p.p.), nessuna inversione recente",
+     "serie": "us_curva",
+     "valore": 0.195,
+     "data": "2026-12",
+     "tono": "pos"
+    },
+    {
+     "testo": "PIL in crescita del 2,3% a/a",
+     "serie": "us_pil",
+     "valore": 2.2902,
+     "data": "2026-07",
+     "tono": "pos"
+    },
+    {
+     "testo": "Spread high yield a 3,56 p.p.: credito senza stress",
+     "serie": "us_hy",
+     "valore": 3.5571,
+     "data": "2026-12",
+     "tono": "pos"
+    },
+    {
+     "testo": "Federal Reserve: tassi su di 0,25 p.p. in 6 mesi (ora 3,88%)",
+     "serie": "us_tasso",
+     "valore": 3.88,
+     "data": "2026-11",
+     "tono": "neg"
+    },
+    {
+     "testo": "Bilancio Federal Reserve: +1,5% in 12 mesi (Bilancio stabile)",
+     "serie": "us_bilancio",
+     "valore": 1.54,
+     "data": "2026-12",
+     "tono": "neu"
+    }
+   ],
+   "scenari": [
+    {
+     "nome": "Espansione",
+     "punteggio": 5.5,
+     "peso": 52,
+     "motivi": [
+      "Indicatore anticipatore OCSE a 100,9 (sopra 100) e in salita: fase di espansione",
+      "Disoccupazione al 4,0%, stabile (-0,03 p.p. sul minimo annuo)",
+      "Curva positiva (+0,20 p.p.), nessuna inversione recente",
+      "PIL in crescita del 2,3% a/a",
+      "Spread high yield a 3,56 p.p.: credito senza stress"
+     ]
+    },
+    {
+     "nome": "Atterraggio morbido",
+     "punteggio": 3.0,
+     "peso": 29,
+     "motivi": [
+      "Indicatore anticipatore OCSE a 100,9 (sopra 100) e in salita: fase di espansione",
+      "Inflazione al 3,7%, ancora sopra il target del 2% (in calo)",
+      "Disoccupazione al 4,0%, stabile (-0,03 p.p. sul minimo annuo)",
+      "PIL in crescita del 2,3% a/a",
+      "Spread high yield a 3,56 p.p.: credito senza stress"
+     ]
+    },
+    {
+     "nome": "Rallentamento",
+     "punteggio": 1.0,
+     "peso": 10,
+     "motivi": [
+      "Federal Reserve: tassi su di 0,25 p.p. in 6 mesi (ora 3,88%)"
+     ]
+    },
+    {
+     "nome": "Stagflazione",
+     "punteggio": 0.5,
+     "peso": 5,
+     "motivi": [
+      "Inflazione al 3,7%, ancora sopra il target del 2% (in calo)",
+      "Federal Reserve: tassi su di 0,25 p.p. in 6 mesi (ora 3,88%)"
+     ]
+    },
+    {
+     "nome": "Ripresa",
+     "punteggio": 0.5,
+     "peso": 5,
+     "motivi": [
+      "Curva positiva (+0,20 p.p.), nessuna inversione recente"
+     ]
+    },
+    {
+     "nome": "Recessione",
+     "punteggio": 0.0,
+     "peso": 0,
+     "motivi": []
+    }
+   ],
+   "prevalente": "Espansione"
+  },
+  "EA": {
+   "codice": "EA",
+   "nome": "Eurozona",
+   "banca": "BCE",
+   "target_inflazione": 2.0,
+   "ciclo": {
+    "fase": "Espansione",
+    "livello": 101.05,
+    "momentum": 0.075,
+    "data": "2026-11",
+    "percorso": [
+     {
+      "m": "2025-12",
+      "x": 0.055,
+      "y": 0.547
+     },
+     {
+      "m": "2026-01",
+      "x": 0.028,
+      "y": 0.547
+     },
+     {
+      "m": "2026-02",
+      "x": 0.004,
+      "y": 0.533
+     },
+     {
+      "m": "2026-03",
+      "x": -0.013,
+      "y": 0.508
+     },
+     {
+      "m": "2026-04",
+      "x": -0.019,
+      "y": 0.492
+     },
+     {
+      "m": "2026-05",
+      "x": -0.005,
+      "y": 0.517
+     },
+     {
+      "m": "2026-06",
+      "x": 0.029,
+      "y": 0.594
+     },
+     {
+      "m": "2026-07",
+      "x": 0.072,
+      "y": 0.709
+     },
+     {
+      "m": "2026-08",
+      "x": 0.103,
+      "y": 0.827
+     },
+     {
+      "m": "2026-09",
+      "x": 0.112,
+      "y": 0.931
+     },
+     {
+      "m": "2026-10",
+      "x": 0.1,
+      "y": 1.008
+     },
+     {
+      "m": "2026-11",
+      "x": 0.075,
+      "y": 1.052
+     }
+    ],
+    "serie": "ea_cli"
+   },
+   "politica": {
+    "stato": "Restrizione (rialzi)",
+    "tasso": 2.5,
+    "data": "2026-12",
+    "var6m": 0.25,
+    "var12m": 0.5,
+    "tasso_reale": -1.51,
+    "serie": "ea_tasso"
+   },
+   "bilancio": {
+    "stato": "QT · bilancio in riduzione",
+    "var6m_pct": -3.69,
+    "var12m_pct": -4.41,
+    "data": "2026-12",
+    "serie": "ea_bilancio",
+    "valore": 5891667.0
+   },
+   "sahm": 0.23,
+   "segnali": [
+    {
+     "testo": "Indicatore anticipatore OCSE a 101,0 (sopra 100) e in salita: fase di espansione",
+     "serie": "ea_cli",
+     "valore": 101.05,
+     "data": "2026-11",
+     "tono": "pos"
+    },
+    {
+     "testo": "Inflazione al 4,0%, sopra il target del 2% e in aumento",
+     "serie": "ea_hicp",
+     "valore": 4.0107,
+     "data": "2026-10",
+     "tono": "neg"
+    },
+    {
+     "testo": "Disoccupazione al 6,6%, stabile (+0,23 p.p. sul minimo annuo)",
+     "serie": "ea_disocc",
+     "valore": 6.6,
+     "data": "2026-10",
+     "tono": "pos"
+    },
+    {
+     "testo": "Curva positiva (+0,26 p.p.), nessuna inversione recente",
+     "serie": "ea_curva",
+     "valore": 0.2565,
+     "data": "2026-12",
+     "tono": "pos"
+    },
+    {
+     "testo": "Crescita debole: PIL +0,5% a/a",
+     "serie": "ea_pil",
+     "valore": 0.4889,
+     "data": "2026-01",
+     "tono": "neg"
+    },
+    {
+     "testo": "BCE: tassi su di 0,25 p.p. in 6 mesi (ora 2,50%)",
+     "serie": "ea_tasso",
+     "valore": 2.5,
+     "data": "2026-12",
+     "tono": "neg"
+    },
+    {
+     "testo": "Bilancio BCE: -4,4% in 12 mesi (QT)",
+     "serie": "ea_bilancio",
+     "valore": -4.41,
+     "data": "2026-12",
+     "tono": "neu"
+    }
+   ],
+   "scenari": [
+    {
+     "nome": "Espansione",
+     "punteggio": 4.5,
+     "peso": 39,
+     "motivi": [
+      "Indicatore anticipatore OCSE a 101,0 (sopra 100) e in salita: fase di espansione",
+      "Inflazione al 4,0%, sopra il target del 2% e in aumento",
+      "Disoccupazione al 6,6%, stabile (+0,23 p.p. sul minimo annuo)",
+      "Curva positiva (+0,26 p.p.), nessuna inversione recente"
+     ]
+    },
+    {
+     "nome": "Stagflazione",
+     "punteggio": 3.0,
+     "peso": 26,
+     "motivi": [
+      "Inflazione al 4,0%, sopra il target del 2% e in aumento",
+      "Crescita debole: PIL +0,5% a/a",
+      "BCE: tassi su di 0,25 p.p. in 6 mesi (ora 2,50%)"
+     ]
+    },
+    {
+     "nome": "Rallentamento",
+     "punteggio": 2.0,
+     "peso": 17,
+     "motivi": [
+      "Crescita debole: PIL +0,5% a/a",
+      "BCE: tassi su di 0,25 p.p. in 6 mesi (ora 2,50%)"
+     ]
+    },
+    {
+     "nome": "Atterraggio morbido",
+     "punteggio": 1.5,
+     "peso": 13,
+     "motivi": [
+      "Indicatore anticipatore OCSE a 101,0 (sopra 100) e in salita: fase di espansione",
+      "Disoccupazione al 6,6%, stabile (+0,23 p.p. sul minimo annuo)"
+     ]
+    },
+    {
+     "nome": "Ripresa",
+     "punteggio": 0.5,
+     "peso": 4,
+     "motivi": [
+      "Curva positiva (+0,26 p.p.), nessuna inversione recente"
+     ]
+    },
+    {
+     "nome": "Recessione",
+     "punteggio": 0.0,
+     "peso": 0,
+     "motivi": []
+    }
+   ],
+   "prevalente": "Espansione"
+  },
+  "CN": {
+   "codice": "CN",
+   "nome": "Cina",
+   "banca": "PBoC",
+   "target_inflazione": 3.0,
+   "ciclo": {
+    "fase": "Contrazione",
+    "livello": 96.49,
+    "momentum": -0.408,
+    "data": "2026-11",
+    "percorso": [
+     {
+      "m": "2025-12",
+      "x": -0.214,
+      "y": 0.31
+     },
+     {
+      "m": "2026-01",
+      "x": -0.217,
+      "y": 0.089
+     },
+     {
+      "m": "2026-02",
+      "x": -0.222,
+      "y": -0.14
+     },
+     {
+      "m": "2026-03",
+      "x": -0.236,
+      "y": -0.399
+     },
+     {
+      "m": "2026-04",
+      "x": -0.265,
+      "y": -0.706
+     },
+     {
+      "m": "2026-05",
+      "x": -0.306,
+      "y": -1.059
+     },
+     {
+      "m": "2026-06",
+      "x": -0.35,
+      "y": -1.448
+     },
+     {
+      "m": "2026-07",
+      "x": -0.386,
+      "y": -1.864
+     },
+     {
+      "m": "2026-08",
+      "x": -0.409,
+      "y": -2.286
+     },
+     {
+      "m": "2026-09",
+      "x": -0.416,
+      "y": -2.696
+     },
+     {
+      "m": "2026-10",
+      "x": -0.407,
+      "y": -3.086
+     },
+     {
+      "m": "2026-11",
+      "x": -0.408,
+      "y": -3.509
+     }
+    ],
+    "serie": "cn_cli"
+   },
+   "politica": {
+    "stato": "Pausa",
+    "tasso": 1.5,
+    "data": "2026-10",
+    "var6m": -0.14,
+    "var12m": -0.19,
+    "tasso_reale": 0.9,
+    "serie": "cn_tasso"
+   },
+   "bilancio": null,
+   "sahm": null,
+   "segnali": [
+    {
+     "testo": "Indicatore anticipatore OCSE a 96,5 (sotto 100) e in discesa: fase di contrazione",
+     "serie": "cn_cli",
+     "valore": 96.49,
+     "data": "2026-11",
+     "tono": "neg"
+    },
+    {
+     "testo": "Inflazione al 0,6%, ben sotto l'obiettivo del 3% (in calo): domanda debole",
+     "serie": "cn_cpi",
+     "valore": 0.6,
+     "data": "2026-11",
+     "tono": "neg"
+    },
+    {
+     "testo": "Crescita del PIL stimata dall'FMI per il 2026: +4,5%",
+     "serie": "fmi_NGDP_RPCH",
+     "valore": 4.5,
+     "data": "2026",
+     "tono": "pos"
+    },
+    {
+     "testo": "PBoC: tassi fermi al 1,50% negli ultimi 6 mesi",
+     "serie": "cn_tasso",
+     "valore": 1.5,
+     "data": "2026-10",
+     "tono": "neu"
+    }
+   ],
+   "scenari": [
+    {
+     "nome": "Rallentamento",
+     "punteggio": 2.0,
+     "peso": 36,
+     "motivi": [
+      "Indicatore anticipatore OCSE a 96,5 (sotto 100) e in discesa: fase di contrazione",
+      "Inflazione al 0,6%, ben sotto l'obiettivo del 3% (in calo): domanda debole"
+     ]
+    },
+    {
+     "nome": "Recessione",
+     "punteggio": 2.0,
+     "peso": 36,
+     "motivi": [
+      "Indicatore anticipatore OCSE a 96,5 (sotto 100) e in discesa: fase di contrazione",
+      "Inflazione al 0,6%, ben sotto l'obiettivo del 3% (in calo): domanda debole"
+     ]
+    },
+    {
+     "nome": "Espansione",
+     "punteggio": 1.0,
+     "peso": 18,
+     "motivi": [
+      "Crescita del PIL stimata dall'FMI per il 2026: +4,5%"
+     ]
+    },
+    {
+     "nome": "Atterraggio morbido",
+     "punteggio": 0.5,
+     "peso": 9,
+     "motivi": [
+      "Crescita del PIL stimata dall'FMI per il 2026: +4,5%"
+     ]
+    },
+    {
+     "nome": "Stagflazione",
+     "punteggio": 0.0,
+     "peso": 0,
+     "motivi": []
+    },
+    {
+     "nome": "Ripresa",
+     "punteggio": 0.0,
+     "peso": 0,
+     "motivi": []
+    }
+   ],
+   "prevalente": "Rallentamento"
+  },
+  "JP": {
+   "codice": "JP",
+   "nome": "Giappone",
+   "banca": "Bank of Japan",
+   "target_inflazione": 2.0,
+   "ciclo": {
+    "fase": "Rallentamento",
+    "livello": 100.1,
+    "momentum": -0.05,
+    "data": "2026-11",
+    "percorso": [
+     {
+      "m": "2025-12",
+      "x": 0.077,
+      "y": -0.066
+     },
+     {
+      "m": "2026-01",
+      "x": 0.066,
+      "y": -0.007
+     },
+     {
+      "m": "2026-02",
+      "x": 0.059,
+      "y": 0.05
+     },
+     {
+      "m": "2026-03",
+      "x": 0.054,
+      "y": 0.097
+     },
+     {
+      "m": "2026-04",
+      "x": 0.051,
+      "y": 0.146
+     },
+     {
+      "m": "2026-05",
+      "x": 0.049,
+      "y": 0.198
+     },
+     {
+      "m": "2026-06",
+      "x": 0.049,
+      "y": 0.244
+     },
+     {
+      "m": "2026-07",
+      "x": 0.039,
+      "y": 0.262
+     },
+     {
+      "m": "2026-08",
+      "x": 0.018,
+      "y": 0.25
+     },
+     {
+      "m": "2026-09",
+      "x": -0.011,
+      "y": 0.212
+     },
+     {
+      "m": "2026-10",
+      "x": -0.034,
+      "y": 0.159
+     },
+     {
+      "m": "2026-11",
+      "x": -0.05,
+      "y": 0.101
+     }
+    ],
+    "serie": "jp_cli"
+   },
+   "politica": {
+    "stato": "Restrizione (rialzi)",
+    "tasso": 1.23,
+    "data": "2026-10",
+    "var6m": 0.5,
+    "var12m": 0.75,
+    "tasso_reale": null,
+    "serie": "jp_tasso"
+   },
+   "bilancio": {
+    "stato": "QT · bilancio in riduzione",
+    "var6m_pct": -5.55,
+    "var12m_pct": -10.1,
+    "data": "2026-11",
+    "serie": "jp_bilancio",
+    "valore": 6274633.0
+   },
+   "sahm": -0.03,
+   "segnali": [
+    {
+     "testo": "Indicatore anticipatore OCSE a 100,1 (sopra 100) e in discesa: fase di rallentamento",
+     "serie": "jp_cli",
+     "valore": 100.1,
+     "data": "2026-11",
+     "tono": "neg"
+    },
+    {
+     "testo": "Inflazione media stimata dall'FMI per il 2026: 2,0% (manca un dato mensile verificato)",
+     "serie": "fmi_PCPIPCH",
+     "valore": 2,
+     "data": "2026",
+     "tono": "pos"
+    },
+    {
+     "testo": "Disoccupazione al 2,4%, stabile (-0,03 p.p. sul minimo annuo)",
+     "serie": "jp_disocc",
+     "valore": 2.4,
+     "data": "2026-09",
+     "tono": "pos"
+    },
+    {
+     "testo": "Crescita del PIL stimata dall'FMI per il 2026: +0,7%",
+     "serie": "fmi_NGDP_RPCH",
+     "valore": 0.7,
+     "data": "2026",
+     "tono": "neg"
+    },
+    {
+     "testo": "Bank of Japan: tassi su di 0,50 p.p. in 6 mesi (ora 1,23%)",
+     "serie": "jp_tasso",
+     "valore": 1.227,
+     "data": "2026-10",
+     "tono": "neg"
+    },
+    {
+     "testo": "Bilancio Bank of Japan: -10,1% in 12 mesi (QT)",
+     "serie": "jp_bilancio",
+     "valore": -10.1,
+     "data": "2026-11",
+     "tono": "neu"
+    }
+   ],
+   "scenari": [
+    {
+     "nome": "Rallentamento",
+     "punteggio": 3.5,
+     "peso": 50,
+     "motivi": [
+      "Indicatore anticipatore OCSE a 100,1 (sopra 100) e in discesa: fase di rallentamento",
+      "Crescita del PIL stimata dall'FMI per il 2026: +0,7%",
+      "Bank of Japan: tassi su di 0,50 p.p. in 6 mesi (ora 1,23%)"
+     ]
+    },
+    {
+     "nome": "Atterraggio morbido",
+     "punteggio": 2.5,
+     "peso": 36,
+     "motivi": [
+      "Indicatore anticipatore OCSE a 100,1 (sopra 100) e in discesa: fase di rallentamento",
+      "Inflazione media stimata dall'FMI per il 2026: 2,0% (manca un dato mensile verificato)",
+      "Disoccupazione al 2,4%, stabile (-0,03 p.p. sul minimo annuo)"
+     ]
+    },
+    {
+     "nome": "Espansione",
+     "punteggio": 1.0,
+     "peso": 14,
+     "motivi": [
+      "Disoccupazione al 2,4%, stabile (-0,03 p.p. sul minimo annuo)"
+     ]
+    },
+    {
+     "nome": "Recessione",
+     "punteggio": 0.0,
+     "peso": 0,
+     "motivi": []
+    },
+    {
+     "nome": "Stagflazione",
+     "punteggio": 0.0,
+     "peso": 0,
+     "motivi": [
+      "Bank of Japan: tassi su di 0,50 p.p. in 6 mesi (ora 1,23%)"
+     ]
+    },
+    {
+     "nome": "Ripresa",
+     "punteggio": 0.0,
+     "peso": 0,
+     "motivi": []
+    }
+   ],
+   "prevalente": "Rallentamento"
+  },
+  "UK": {
+   "codice": "UK",
+   "nome": "Regno Unito",
+   "banca": "Bank of England",
+   "target_inflazione": 2.0,
+   "ciclo": {
+    "fase": "Espansione",
+    "livello": 101.19,
+    "momentum": 0.01,
+    "data": "2026-11",
+    "percorso": [
+     {
+      "m": "2025-12",
+      "x": -0.063,
+      "y": 0.572
+     },
+     {
+      "m": "2026-01",
+      "x": -0.068,
+      "y": 0.504
+     },
+     {
+      "m": "2026-02",
+      "x": -0.068,
+      "y": 0.434
+     },
+     {
+      "m": "2026-03",
+      "x": -0.063,
+      "y": 0.383
+     },
+     {
+      "m": "2026-04",
+      "x": -0.036,
+      "y": 0.395
+     },
+     {
+      "m": "2026-05",
+      "x": 0.024,
+      "y": 0.505
+     },
+     {
+      "m": "2026-06",
+      "x": 0.106,
+      "y": 0.702
+     },
+     {
+      "m": "2026-07",
+      "x": 0.184,
+      "y": 0.946
+     },
+     {
+      "m": "2026-08",
+      "x": 0.217,
+      "y": 1.157
+     },
+     {
+      "m": "2026-09",
+      "x": 0.186,
+      "y": 1.259
+     },
+     {
+      "m": "2026-10",
+      "x": 0.1,
+      "y": 1.248
+     },
+     {
+      "m": "2026-11",
+      "x": 0.01,
+      "y": 1.186
+     }
+    ],
+    "serie": "uk_cli"
+   },
+   "politica": {
+    "stato": "Restrizione (rialzi)",
+    "tasso": 3.95,
+    "data": "2026-11",
+    "var6m": 0.22,
+    "var12m": -0.02,
+    "tasso_reale": 0.25,
+    "serie": "uk_tasso"
+   },
+   "bilancio": null,
+   "sahm": 0.1,
+   "segnali": [
+    {
+     "testo": "Indicatore anticipatore OCSE a 101,2 (sopra 100) e in salita: fase di espansione",
+     "serie": "uk_cli",
+     "valore": 101.19,
+     "data": "2026-11",
+     "tono": "pos"
+    },
+    {
+     "testo": "Inflazione al 3,7%, sopra il target del 2% e in aumento",
+     "serie": "uk_cpi",
+     "valore": 3.7,
+     "data": "2026-10",
+     "tono": "neg"
+    },
+    {
+     "testo": "Disoccupazione al 4,7%, stabile (+0,10 p.p. sul minimo annuo)",
+     "serie": "uk_disocc",
+     "valore": 4.7,
+     "data": "2026-07",
+     "tono": "pos"
+    },
+    {
+     "testo": "Crescita del PIL stimata dall'FMI per il 2026: +1,3%",
+     "serie": "fmi_NGDP_RPCH",
+     "valore": 1.3,
+     "data": "2026",
+     "tono": "pos"
+    },
+    {
+     "testo": "Bank of England: tassi su di 0,22 p.p. in 6 mesi (ora 3,95%)",
+     "serie": "uk_tasso",
+     "valore": 3.9487,
+     "data": "2026-11",
+     "tono": "neg"
+    }
+   ],
+   "scenari": [
+    {
+     "nome": "Espansione",
+     "punteggio": 4.5,
+     "peso": 45,
+     "motivi": [
+      "Indicatore anticipatore OCSE a 101,2 (sopra 100) e in salita: fase di espansione",
+      "Inflazione al 3,7%, sopra il target del 2% e in aumento",
+      "Disoccupazione al 4,7%, stabile (+0,10 p.p. sul minimo annuo)",
+      "Crescita del PIL stimata dall'FMI per il 2026: +1,3%"
+     ]
+    },
+    {
+     "nome": "Stagflazione",
+     "punteggio": 2.5,
+     "peso": 25,
+     "motivi": [
+      "Inflazione al 3,7%, sopra il target del 2% e in aumento",
+      "Bank of England: tassi su di 0,22 p.p. in 6 mesi (ora 3,95%)"
+     ]
+    },
+    {
+     "nome": "Atterraggio morbido",
+     "punteggio": 2.0,
+     "peso": 20,
+     "motivi": [
+      "Indicatore anticipatore OCSE a 101,2 (sopra 100) e in salita: fase di espansione",
+      "Disoccupazione al 4,7%, stabile (+0,10 p.p. sul minimo annuo)",
+      "Crescita del PIL stimata dall'FMI per il 2026: +1,3%"
+     ]
+    },
+    {
+     "nome": "Rallentamento",
+     "punteggio": 1.0,
+     "peso": 10,
+     "motivi": [
+      "Bank of England: tassi su di 0,22 p.p. in 6 mesi (ora 3,95%)"
+     ]
+    },
+    {
+     "nome": "Recessione",
+     "punteggio": 0.0,
+     "peso": 0,
+     "motivi": []
+    },
+    {
+     "nome": "Ripresa",
+     "punteggio": 0.0,
+     "peso": 0,
+     "motivi": []
+    }
+   ],
+   "prevalente": "Espansione"
+  }
+ },
+ "g20": {
+  "fase": "Contrazione",
+  "livello": 99.81,
+  "momentum": -0.095,
+  "data": "2026-11",
+  "percorso": [
+   {
+    "m": "2025-12",
+    "x": 0.051,
+    "y": 0.434
+   },
+   {
+    "m": "2026-01",
+    "x": 0.048,
+    "y": 0.474
+   },
+   {
+    "m": "2026-02",
+    "x": 0.033,
+    "y": 0.483
+   },
+   {
+    "m": "2026-03",
+    "x": 0.007,
+    "y": 0.455
+   },
+   {
+    "m": "2026-04",
+    "x": -0.025,
+    "y": 0.398
+   },
+   {
+    "m": "2026-05",
+    "x": -0.052,
+    "y": 0.327
+   },
+   {
+    "m": "2026-06",
+    "x": -0.067,
+    "y": 0.253
+   },
+   {
+    "m": "2026-07",
+    "x": -0.074,
+    "y": 0.175
+   },
+   {
+    "m": "2026-08",
+    "x": -0.079,
+    "y": 0.091
+   },
+   {
+    "m": "2026-09",
+    "x": -0.083,
+    "y": 0.002
+   },
+   {
+    "m": "2026-10",
+    "x": -0.088,
+    "y": -0.089
+   },
+   {
+    "m": "2026-11",
+    "x": -0.095,
+    "y": -0.193
+   }
+  ],
+  "serie": "g20_cli"
+ },
+ "fmi": {
+  "anni": [
+   2025,
+   2026,
+   2027
+  ],
+  "righe": [
+   {
+    "codice": "WEOWORLD",
+    "paese": "Mondo",
+    "NGDP_RPCH_2025": 3.5,
+    "NGDP_RPCH_2026": 3.1,
+    "NGDP_RPCH_2027": 3.4,
+    "PCPIPCH_2025": 4.1,
+    "PCPIPCH_2026": 4.7,
+    "PCPIPCH_2027": 4.1,
+    "LUR_2025": null,
+    "LUR_2026": null,
+    "LUR_2027": null
+   },
+   {
+    "codice": "USA",
+    "paese": "Stati Uniti",
+    "NGDP_RPCH_2025": 2.3,
+    "NGDP_RPCH_2026": 2.3,
+    "NGDP_RPCH_2027": 2.3,
+    "PCPIPCH_2025": 2.7,
+    "PCPIPCH_2026": 3.6,
+    "PCPIPCH_2027": 2.8,
+    "LUR_2025": 4.3,
+    "LUR_2026": 4.2,
+    "LUR_2027": 4
+   },
+   {
+    "codice": "EURO",
+    "paese": "Eurozona",
+    "NGDP_RPCH_2025": 1.2,
+    "NGDP_RPCH_2026": 1.1,
+    "NGDP_RPCH_2027": 1.2,
+    "PCPIPCH_2025": 2.1,
+    "PCPIPCH_2026": 3.1,
+    "PCPIPCH_2027": 2.8,
+    "LUR_2025": 6.3,
+    "LUR_2026": 6.3,
+    "LUR_2027": 6.3
+   },
+   {
+    "codice": "CHN",
+    "paese": "Cina",
+    "NGDP_RPCH_2025": 5,
+    "NGDP_RPCH_2026": 4.5,
+    "NGDP_RPCH_2027": 4,
+    "PCPIPCH_2025": 0,
+    "PCPIPCH_2026": 1,
+    "PCPIPCH_2027": 1.4,
+    "LUR_2025": 5.1,
+    "LUR_2026": 5.1,
+    "LUR_2027": 5.1
+   },
+   {
+    "codice": "JPN",
+    "paese": "Giappone",
+    "NGDP_RPCH_2025": 1.2,
+    "NGDP_RPCH_2026": 0.7,
+    "NGDP_RPCH_2027": 0.7,
+    "PCPIPCH_2025": 3.2,
+    "PCPIPCH_2026": 2,
+    "PCPIPCH_2027": 2.6,
+    "LUR_2025": 2.5,
+    "LUR_2026": 2.5,
+    "LUR_2027": 2.5
+   },
+   {
+    "codice": "GBR",
+    "paese": "Regno Unito",
+    "NGDP_RPCH_2025": 1.2,
+    "NGDP_RPCH_2026": 1.3,
+    "NGDP_RPCH_2027": 1.2,
+    "PCPIPCH_2025": 3.4,
+    "PCPIPCH_2026": 3.3,
+    "PCPIPCH_2027": 2.8,
+    "LUR_2025": 4.9,
+    "LUR_2026": 5.3,
+    "LUR_2027": 5.3
+   },
+   {
+    "codice": "DEU",
+    "paese": "Germania",
+    "NGDP_RPCH_2025": 0.2,
+    "NGDP_RPCH_2026": 1.3,
+    "NGDP_RPCH_2027": 1.1,
+    "PCPIPCH_2025": 2.3,
+    "PCPIPCH_2026": 2.7,
+    "PCPIPCH_2027": 3.1,
+    "LUR_2025": 3.8,
+    "LUR_2026": 4,
+    "LUR_2027": 3.7
+   },
+   {
+    "codice": "ITA",
+    "paese": "Italia",
+    "NGDP_RPCH_2025": 0.5,
+    "NGDP_RPCH_2026": 0.8,
+    "NGDP_RPCH_2027": 0.6,
+    "PCPIPCH_2025": 1.6,
+    "PCPIPCH_2026": 3.3,
+    "PCPIPCH_2027": 2.8,
+    "LUR_2025": 6.1,
+    "LUR_2026": 5.6,
+    "LUR_2027": 5.8
+   },
+   {
+    "codice": "FRA",
+    "paese": "Francia",
+    "NGDP_RPCH_2025": 0.9,
+    "NGDP_RPCH_2026": 0.4,
+    "NGDP_RPCH_2027": 0.7,
+    "PCPIPCH_2025": 0.9,
+    "PCPIPCH_2026": 2.4,
+    "PCPIPCH_2027": 2.2,
+    "LUR_2025": 7.7,
+    "LUR_2026": 8.4,
+    "LUR_2027": 8.3
+   },
+   {
+    "codice": "IND",
+    "paese": "India",
+    "NGDP_RPCH_2025": 7.8,
+    "NGDP_RPCH_2026": 7,
+    "NGDP_RPCH_2027": 7,
+    "PCPIPCH_2025": 2,
+    "PCPIPCH_2026": 5,
+    "PCPIPCH_2027": 4.4,
+    "LUR_2025": 5,
+    "LUR_2026": 5,
+    "LUR_2027": 5
+   },
+   {
+    "codice": "BRA",
+    "paese": "Brasile",
+    "NGDP_RPCH_2025": 2.3,
+    "NGDP_RPCH_2026": 2.2,
+    "NGDP_RPCH_2027": 1.9,
+    "PCPIPCH_2025": 5,
+    "PCPIPCH_2026": 4.4,
+    "PCPIPCH_2027": 4.1,
+    "LUR_2025": 6,
+    "LUR_2026": 6.2,
+    "LUR_2027": 6.8
+   }
+  ],
+  "fonte": "FMI, World Economic Outlook (DataMapper)",
+  "pagina": "https://www.imf.org/external/datamapper/"
+ },
+ "sintesi": {
+  "scenari_prevalenti": {
+   "Espansione": 3,
+   "Rallentamento": 2
+  },
+  "economie_in_espansione": [
+   "Stati Uniti",
+   "Eurozona",
+   "Regno Unito"
+  ],
+  "inflazione_alta": [
+   {
+    "nome": "Stati Uniti",
+    "valore": 3.7325,
+    "data": "2026-11"
+   },
+   {
+    "nome": "Eurozona",
+    "valore": 4.0107,
+    "data": "2026-10"
+   },
+   {
+    "nome": "Regno Unito",
+    "valore": 3.7,
+    "data": "2026-10"
+   }
+  ]
+ },
+ "metodo": "AGENTE 3 — Analisi: cicli economici e scenari.\n\nLavora SOLO sui dati approvati dall'agente verificatore. Non inventa testo:\nogni conclusione è prodotta da una regola esplicita e porta con sé la serie,\nil valore e la data che l'hanno fatta scattare.\n\nStrumenti usati:\n  · Orologio del ciclo OCSE: livello dell'indicatore anticipatore (CLI) rispetto a 100\n    e sua direzione -> Espansione / Rallentamento / Contrazione / Ripresa.\n  · Regola di Sahm (disoccupazione): media 3 mesi meno il minimo dei 12 mesi precedenti.\n  · Curva dei rendimenti: inversione attuale o recente (segnale storico di recessione).\n  · Politica monetaria: variazione del tasso a 6 e 12 mesi, tasso reale.\n  · Bilancio della banca centrale: QE (espansione) o QT (riduzione).\n  · Inflazione rispetto al target e sua tendenza.\n\nGli scenari ricevono un punteggio dalla somma dei segnali: è un PESO RELATIVO\ndegli indizi, non una probabilità statistica.\n"
+}
