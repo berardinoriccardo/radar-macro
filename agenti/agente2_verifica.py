@@ -62,6 +62,24 @@ def controlla_serie(r: dict) -> list[dict]:
     esito("Integrità", finiti and ordinati, f"{len(oss)} osservazioni mensili, dal {oss[0][0]} al {oss[-1][0]}",
           grave=not finiti)
 
+    # mesi mancanti negli ultimi 3 anni: i buchi falsano variazioni e medie
+    def _succ(m):
+        a, mm = int(m[:4]), int(m[5:7]) + 1
+        return f"{a + (mm > 12):04d}-{(mm - 1) % 12 + 1:02d}"
+    passo = 3 if r["freq_nativa"] == "Q" else 1
+    mesi = [m for m, _ in oss[-36 // passo:]]
+    buchi = []
+    for x, y in zip(mesi, mesi[1:]):
+        atteso = x
+        for _ in range(passo):
+            atteso = _succ(atteso)
+        while atteso < y:
+            buchi.append(atteso)
+            for _ in range(passo):
+                atteso = _succ(atteso)
+    esito("Continuità", not buchi, "nessun periodo mancante negli ultimi 3 anni" if not buchi
+          else f"periodi mancanti nella fonte: {', '.join(buchi)} (le variazioni annue su quei mesi non sono calcolate)")
+
     lo, hi = PLAUSIBILE.get(r["categoria"], (-1e12, 1e12))
     fuori = [(m, v) for m, v in oss[-36:] if not lo <= v <= hi]
     esito("Plausibilità", not fuori,

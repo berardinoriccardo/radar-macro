@@ -79,13 +79,19 @@ def mensile(osservazioni: list[tuple[date, float]], metodo: str) -> list[tuple[s
     return out
 
 
-def var_annua(serie: list[tuple[str, float]], passi: int) -> list[tuple[str, float]]:
-    """Variazione % rispetto a 'passi' osservazioni prima (12 mesi, 4 trimestri)."""
+def var_annua(serie: list[tuple[str, float]], passi: int = 12) -> list[tuple[str, float]]:
+    """Variazione % rispetto allo STESSO mese dell'anno prima, cercato per data.
+
+    Non conta le righe: se un mese manca nella fonte (es. ottobre 2025 nel CPI USA),
+    i mesi che dovrebbero confrontarsi con quello restano senza variazione invece di
+    confrontarsi per errore con un periodo di 13 mesi. 'passi' è tenuto per compatibilità.
+    """
+    valori = dict(serie)
     out = []
-    for i in range(passi, len(serie)):
-        prec = serie[i - passi][1]
+    for m, v in serie:
+        prec = valori.get(f"{int(m[:4]) - 1:04d}{m[4:]}")
         if prec:
-            out.append((serie[i][0], (serie[i][1] / prec - 1) * 100))
+            out.append((m, (v / prec - 1) * 100))
     return out
 
 
