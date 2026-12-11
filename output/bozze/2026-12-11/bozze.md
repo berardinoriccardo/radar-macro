@@ -1,6 +1,6 @@
 # Bozze da approvare · 11 dicembre 2026 · @greghoweinforma
 
-Stato: IN ATTESA DI APPROVAZIONE. Nessuna bozza è stata pubblicata.
+Stato: APPROVATE dall'utente l'11 dicembre 2026 (testo pulito in approvati.md).
 Ogni numero viene dai dati verificati dalla pipeline (fonte tra parentesi quadre, da togliere prima di pubblicare).
 
 Novità di oggi: è uscito il dato sull'inflazione USA di novembre. Controllandolo ho trovato e corretto un errore

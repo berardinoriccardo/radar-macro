@@ -2,6 +2,10 @@
 
 Stato: APPROVATE il 9 dicembre 2026. Testi definitivi, pronti da copiare (le fonti dei singoli numeri sono in bozze.md).
 
+
+> RETTIFICA dell'11/12/2026: il dato USA "4,1% a ottobre" era sbagliato (nella serie ufficiale manca ottobre 2025 e il calcolo copriva 13 mesi). Corretto in 3,7% (settembre e novembre 2026). Vedi la bozza di rettifica in output/bozze/2026-12-11.
+> Immagine corretta: 1-inflazione-corretta.png (la vecchia 1-inflazione.png riporta USA 4,1 e la linea USA spostata: non usarla).
+
 ---
 
 ## Bozza 1 · L'inflazione è tornata (immagine: 1-inflazione.png)
@@ -10,7 +14,7 @@ Stato: APPROVATE il 9 dicembre 2026. Testi definitivi, pronti da copiare (le fon
 
 L'inflazione è tornata, e i tuoi risparmi se ne accorgono prima di te.
 
-In un anno l'inflazione dell'Eurozona è passata dal 2,1% al 4,0%. Negli Stati Uniti è al 4,1%, nel Regno Unito al 3,7%.
+In un anno l'inflazione dell'Eurozona è passata dal 2,1% al 4,0%. Negli Stati Uniti è al 3,7%, nel Regno Unito al 3,7%.
 
 La BCE ha alzato i tassi al 2,50%, ma resta 1,5 punti sotto l'inflazione: il tasso reale è negativo.
 
@@ -28,7 +32,7 @@ Contenuto informativo, non è consulenza finanziaria.
 
 **Versione breve (X)**
 
-In un anno l'inflazione dell'Eurozona è salita dal 2,1% al 4,0%. USA al 4,1%.
+In un anno l'inflazione dell'Eurozona è salita dal 2,1% al 4,0%. USA al 3,7%.
 La BCE è al 2,50%: tasso reale negativo di 1,5 punti.
 Un conto deposito al 4% lordo rende ~2,96% netto: sotto l'inflazione.
 Tu come ti proteggi?

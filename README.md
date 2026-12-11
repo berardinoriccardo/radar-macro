@@ -73,3 +73,9 @@ Ogni sezione ha un pulsante "Condividi" che prepara:
 - link diretti a X, LinkedIn, Threads, WhatsApp, Telegram (e Facebook/Reddit se si indica un link).
 
 Instagram e TikTok non accettano testo tramite link: si copia il testo e si carica l'immagine dall'app.
+
+## Aggiornamento del mattino
+
+- `richieste_in_sospeso.md`: richieste extra per un giorno preciso (es. una bozza su un tema).
+- `lezioni_lampo.md`: calendario delle lezioni lampo educative, una per mattina, in ordine. Puoi aggiungere o riordinare gli argomenti.
+- `output/bozze/AAAA-MM-GG/`: bozze del giorno (`bozze.md`, con le fonti) e, dopo l'approvazione, `approvati.md` (testo pulito).
