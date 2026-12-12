@@ -1,6 +1,6 @@
 # Recap settimanale · 7-11 dicembre 2026 · @greghoweinforma
 
-Stato: IN ATTESA DI APPROVAZIONE. Non pubblicato.
+Stato: APPROVATA dall'utente il 12 dicembre 2026, senza la riga sulla correzione (testo pulito in approvati.md).
 Ogni numero viene dai dati ufficiali (fonte tra parentesi quadre, da togliere prima di pubblicare: il testo già pulito è in fondo).
 Dati raccolti sabato 12/12 con la pipeline (34 serie OK, nessun cambio di ciclo o di scenario rispetto a venerdì).
 I valori giornalieri di venerdì 4 dicembre sono stati scaricati dalle stesse fonti (FRED, BCE) e coincidono con quelli della pipeline per gli ultimi giorni.
@@ -22,8 +22,6 @@ La settimana dei mercati in 6 numeri (7-11 dicembre) 📊
 6️⃣ Euro/dollaro: da 1,080 a 1,082 [BCE, 4 → 11 dic], quasi fermo.
 
 Il quadro di fondo non è cambiato: Stati Uniti, Eurozona e Regno Unito restano in espansione secondo l'indicatore anticipatore OCSE, mentre il G20 nel complesso è in contrazione [OCSE].
-
-E una nota di trasparenza: questa settimana ho corretto un mio errore sull'inflazione USA di ottobre. Preferisco dirvelo che nasconderlo 🙏
 
 I dati dicono cosa è successo, non perché. Secondo te cosa ha spinto giù Wall Street questa settimana? Scrivilo nei commenti 👇
 
@@ -57,8 +55,6 @@ La settimana dei mercati in 6 numeri (7-11 dicembre) 📊
 6️⃣ Euro/dollaro: da 1,080 a 1,082, quasi fermo.
 
 Il quadro di fondo non è cambiato: Stati Uniti, Eurozona e Regno Unito restano in espansione secondo l'indicatore anticipatore OCSE, mentre il G20 nel complesso è in contrazione.
-
-E una nota di trasparenza: questa settimana ho corretto un mio errore sull'inflazione USA di ottobre. Preferisco dirvelo che nasconderlo 🙏
 
 I dati dicono cosa è successo, non perché. Secondo te cosa ha spinto giù Wall Street questa settimana? Scrivilo nei commenti 👇
 
