@@ -1,6 +1,6 @@
 # Bozze da approvare · 15 dicembre 2026 · @greghoweinforma
 
-Stato: IN ATTESA DI APPROVAZIONE. Nessuna bozza è stata pubblicata.
+Stato: APPROVATE dall'utente il 15 dicembre 2026 (testo pulito in approvati.md).
 Ogni numero viene dai dati verificati dalla pipeline o dalle stesse fonti ufficiali (fonte tra parentesi quadre, da togliere prima di pubblicare).
 
 Novità di oggi: l'euro/dollaro di lunedì 14 dicembre (BCE) e VIX e spread high yield di venerdì 11 dicembre (FRED).
