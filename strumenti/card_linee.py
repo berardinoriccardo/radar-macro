@@ -3,7 +3,7 @@
 Uso: python3 strumenti/card_linee.py spec.json uscita.png
 
 La specifica contiene: testata, data, titolo, sottotitolo, fonti, e "pannelli": una lista di
-{"titolo", "unita", "decimali", "zero" (bool), "etichette": "anno"|"mese", "serie": [{"nome", "colore", "dati": [[data, valore], ...]}]}.
+{"titolo", "unita", "decimali", "zero" (bool), "etichette": "anno"|"mese", "riferimenti": [{"valore", "testo"}], "serie": [{"nome", "colore", "dati": [[data, valore], ...]}]}.
 I dati devono venire dai dati verificati o dalle stesse fonti ufficiali: lo script non calcola nulla, disegna e basta.
 """
 import json, sys, html, subprocess, os, tempfile
@@ -13,7 +13,12 @@ MESI = 'gen feb mar apr mag giu lug ago set ott nov dic'.split()
 
 def num(v, dec, segno=False):
     s = f"{v:+.{dec}f}" if segno else f"{v:.{dec}f}"
-    s = s.replace('.', ',').replace('-', '−')
+    if dec == 0 and abs(v) >= 1000:
+        s = f"{v:+,.0f}" if segno else f"{v:,.0f}"
+        s = s.replace(',', '.')
+    else:
+        s = s.replace('.', ',')
+    s = s.replace('-', '−')
     return '0' if s.strip('+−0,') == '' else s
 
 
@@ -25,8 +30,12 @@ def etichetta(data):
 def pannello(pn, larg, alt):
     X0, X1, Y0, Y1 = 8, larg - 96, 20, alt - 44
     date = sorted({d for s in pn['serie'] for d, _ in s['dati']})
+    if all(len(d) == 7 for d in date):       # dati mensili: asse sul calendario vero, i mesi mancanti lasciano un vuoto
+        n0 = int(date[0][:4]) * 12 + int(date[0][5:7]) - 1
+        n1 = int(date[-1][:4]) * 12 + int(date[-1][5:7]) - 1
+        date = [f"{k // 12:04d}-{k % 12 + 1:02d}" for k in range(n0, n1 + 1)]
     idx = {d: i for i, d in enumerate(date)}
-    valori = [v for s in pn['serie'] for _, v in s['dati']]
+    valori = [v for s in pn['serie'] for _, v in s['dati']] + [r['valore'] for r in pn.get('riferimenti', [])]
     lo, hi = min(valori), max(valori)
     if pn.get('zero'):
         lo, hi = min(lo, 0), max(hi, 0)
@@ -36,7 +45,10 @@ def pannello(pn, larg, alt):
     y = lambda v: Y0 + (Y1 - Y0) * (hi - v) / (hi - lo)
     dec = pn.get('decimali', 1)
     g = []
-    passo = [p for p in (0.05, 0.1, 0.25, 0.5, 1, 2, 2.5, 5, 10) if (hi - lo) / p <= 6][0]
+    import math
+    base = 10 ** math.floor(math.log10((hi - lo) / 6))    # passo "tondo" (1, 2, 2,5 o 5 × potenza di 10) per qualsiasi scala
+    passo = [base * k for k in (1, 2, 2.5, 5, 10) if (hi - lo) / (base * k) <= 6][0]
+    passo = float(f'{passo:.6g}')
     dec_tick = 0 if passo >= 1 and passo == int(passo) else len(f'{passo:g}'.split('.')[1])
     t = (int(lo / passo) - 1) * passo
     while t <= hi:
@@ -47,6 +59,10 @@ def pannello(pn, larg, alt):
     if pn.get('zero') and lo < 0 < hi:
         g.append(f'<rect x="{X0}" y="{y(0):.1f}" width="{X1 - X0}" height="{Y1 - y(0):.1f}" fill="#fbeeee"/>')
         g.append(f'<line x1="{X0}" x2="{X1}" y1="{y(0):.1f}" y2="{y(0):.1f}" stroke="#11151c" stroke-width="2"/>')
+    for rif in pn.get('riferimenti', []):     # linee orizzontali di riferimento, es. soglia di correzione
+        yr = y(rif['valore'])
+        g.append(f'<line x1="{X0}" x2="{X1}" y1="{yr:.1f}" y2="{yr:.1f}" stroke="#5b6472" stroke-width="2" stroke-dasharray="8 7"/>')
+        g.append(f'<text x="{X0 + 6}" y="{yr - 10:.1f}" font-size="20" fill="#3a4250">{html.escape(rif["testo"])}</text>')
     visti = set()
     for d in date:
         chiave = d[:4] if pn.get('etichette', 'anno') == 'anno' else d[:7]

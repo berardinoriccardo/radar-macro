@@ -1,5 +1,5 @@
 {
- "generato_il": "2026-12-15T06:41:10+00:00",
+ "generato_il": "2026-12-16T06:44:14+00:00",
  "economie": {
   "US": {
    "codice": "US",
@@ -118,7 +118,7 @@
     {
      "testo": "Curva positiva (+0,18 p.p.), nessuna inversione recente",
      "serie": "us_curva",
-     "valore": 0.184,
+     "valore": 0.1827,
      "data": "2026-12",
      "tono": "pos"
     },
@@ -130,9 +130,9 @@
      "tono": "pos"
     },
     {
-     "testo": "Spread high yield a 3,61 p.p.: credito senza stress",
+     "testo": "Spread high yield a 3,63 p.p.: credito senza stress",
      "serie": "us_hy",
-     "valore": 3.6067,
+     "valore": 3.631,
      "data": "2026-12",
      "tono": "pos"
     },
@@ -161,7 +161,7 @@
       "Disoccupazione al 4,0%, stabile (-0,03 p.p. sul minimo annuo)",
       "Curva positiva (+0,18 p.p.), nessuna inversione recente",
       "PIL in crescita del 2,3% a/a",
-      "Spread high yield a 3,61 p.p.: credito senza stress"
+      "Spread high yield a 3,63 p.p.: credito senza stress"
      ]
     },
     {
@@ -173,7 +173,7 @@
       "Inflazione al 3,7%, ancora sopra il target del 2% (in calo)",
       "Disoccupazione al 4,0%, stabile (-0,03 p.p. sul minimo annuo)",
       "PIL in crescita del 2,3% a/a",
-      "Spread high yield a 3,61 p.p.: credito senza stress"
+      "Spread high yield a 3,63 p.p.: credito senza stress"
      ]
     },
     {
@@ -295,11 +295,11 @@
    },
    "bilancio": {
     "stato": "QT · bilancio in riduzione",
-    "var6m_pct": -3.69,
-    "var12m_pct": -4.41,
+    "var6m_pct": -3.57,
+    "var12m_pct": -4.3,
     "data": "2026-12",
     "serie": "ea_bilancio",
-    "valore": 5891667.0
+    "valore": 5898671.0
    },
    "sahm": 0.23,
    "segnali": [
@@ -327,7 +327,7 @@
     {
      "testo": "Curva positiva (+0,25 p.p.), nessuna inversione recente",
      "serie": "ea_curva",
-     "valore": 0.2517,
+     "valore": 0.2483,
      "data": "2026-12",
      "tono": "pos"
     },
@@ -346,9 +346,9 @@
      "tono": "neg"
     },
     {
-     "testo": "Bilancio BCE: -4,4% in 12 mesi (QT)",
+     "testo": "Bilancio BCE: -4,3% in 12 mesi (QT)",
      "serie": "ea_bilancio",
-     "valore": -4.41,
+     "valore": -4.3,
      "data": "2026-12",
      "tono": "neu"
     }
@@ -652,7 +652,7 @@
    "politica": {
     "stato": "Restrizione (rialzi)",
     "tasso": 1.23,
-    "data": "2026-10",
+    "data": "2026-11",
     "var6m": 0.5,
     "var12m": 0.75,
     "tasso_reale": null,
@@ -666,7 +666,7 @@
     "serie": "jp_bilancio",
     "valore": 6274633.0
    },
-   "sahm": -0.03,
+   "sahm": 0.0,
    "segnali": [
     {
      "testo": "Indicatore anticipatore OCSE a 100,1 (sopra 100) e in discesa: fase di rallentamento",
@@ -683,10 +683,10 @@
      "tono": "pos"
     },
     {
-     "testo": "Disoccupazione al 2,4%, stabile (-0,03 p.p. sul minimo annuo)",
+     "testo": "Disoccupazione al 2,4%, stabile (+0,00 p.p. sul minimo annuo)",
      "serie": "jp_disocc",
      "valore": 2.4,
-     "data": "2026-09",
+     "data": "2026-10",
      "tono": "pos"
     },
     {
@@ -699,8 +699,8 @@
     {
      "testo": "Bank of Japan: tassi su di 0,50 p.p. in 6 mesi (ora 1,23%)",
      "serie": "jp_tasso",
-     "valore": 1.227,
-     "data": "2026-10",
+     "valore": 1.228,
+     "data": "2026-11",
      "tono": "neg"
     },
     {
@@ -729,7 +729,7 @@
      "motivi": [
       "Indicatore anticipatore OCSE a 100,1 (sopra 100) e in discesa: fase di rallentamento",
       "Inflazione media stimata dall'FMI per il 2026: 2,0% (manca un dato mensile verificato)",
-      "Disoccupazione al 2,4%, stabile (-0,03 p.p. sul minimo annuo)"
+      "Disoccupazione al 2,4%, stabile (+0,00 p.p. sul minimo annuo)"
      ]
     },
     {
@@ -737,7 +737,7 @@
      "punteggio": 1.0,
      "peso": 14,
      "motivi": [
-      "Disoccupazione al 2,4%, stabile (-0,03 p.p. sul minimo annuo)"
+      "Disoccupazione al 2,4%, stabile (+0,00 p.p. sul minimo annuo)"
      ]
     },
     {
@@ -847,7 +847,7 @@
     "serie": "uk_tasso"
    },
    "bilancio": null,
-   "sahm": 0.1,
+   "sahm": -0.1,
    "segnali": [
     {
      "testo": "Indicatore anticipatore OCSE a 101,2 (sopra 100) e in salita: fase di espansione",
@@ -864,10 +864,10 @@
      "tono": "neg"
     },
     {
-     "testo": "Disoccupazione al 4,7%, stabile (+0,10 p.p. sul minimo annuo)",
+     "testo": "Disoccupazione al 4,6%, stabile (-0,10 p.p. sul minimo annuo)",
      "serie": "uk_disocc",
-     "valore": 4.7,
-     "data": "2026-07",
+     "valore": 4.6,
+     "data": "2026-08",
      "tono": "pos"
     },
     {
@@ -893,7 +893,7 @@
      "motivi": [
       "Indicatore anticipatore OCSE a 101,2 (sopra 100) e in salita: fase di espansione",
       "Inflazione al 3,7%, sopra il target del 2% e in aumento",
-      "Disoccupazione al 4,7%, stabile (+0,10 p.p. sul minimo annuo)",
+      "Disoccupazione al 4,6%, stabile (-0,10 p.p. sul minimo annuo)",
       "Crescita del PIL stimata dall'FMI per il 2026: +1,3%"
      ]
     },
@@ -912,7 +912,7 @@
      "peso": 20,
      "motivi": [
       "Indicatore anticipatore OCSE a 101,2 (sopra 100) e in salita: fase di espansione",
-      "Disoccupazione al 4,7%, stabile (+0,10 p.p. sul minimo annuo)",
+      "Disoccupazione al 4,6%, stabile (-0,10 p.p. sul minimo annuo)",
       "Crescita del PIL stimata dall'FMI per il 2026: +1,3%"
      ]
     },
