@@ -1,6 +1,6 @@
 # Bozze da approvare · 16 dicembre 2026 · @greghoweinforma
 
-Stato: IN ATTESA DI APPROVAZIONE. Nessuna bozza è stata pubblicata.
+Stato: APPROVATE dall'utente il 16 dicembre 2026 (testo pulito in approvati.md).
 Ogni numero viene dai dati verificati dalla pipeline o dalle stesse fonti ufficiali (fonte tra parentesi quadre, da togliere prima di pubblicare).
 
 Novità di oggi: S&P 500 di lunedì 14 e martedì 15 dicembre, VIX e spread high yield di lunedì 14, euro/dollaro di martedì 15.
