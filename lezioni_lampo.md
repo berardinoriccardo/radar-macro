@@ -17,22 +17,21 @@ Regole:
 
 ## Da fare
 
-1. **La regola di Sahm: l'allarme recessione dal mercato del lavoro.** Grafico: disoccupazione.
-2. **QE e QT: quando la banca centrale stampa o ritira moneta.** Bilancio di Fed, BCE e BoJ. Grafico: bilancio_bc.
-3. **Le 4 fasi del ciclo economico.** Ripresa, espansione, rallentamento, contrazione, con l'orologio del ciclo OCSE.
+1. **QE e QT: quando la banca centrale stampa o ritira moneta.** Bilancio di Fed, BCE e BoJ. Grafico: bilancio_bc.
+2. **Le 4 fasi del ciclo economico.** Ripresa, espansione, rallentamento, contrazione, con l'orologio del ciclo OCSE.
    Immagine: vista globale.
-4. **L'indicatore anticipatore OCSE (CLI): leggere il ciclo in anticipo.** Grafico: cli.
-5. **Soft landing, hard landing, stagflazione: i 3 scenari di cui parlano tutti.** Immagine: paese US.
-6. **Lo spread high yield: il termometro della paura sul credito.** Grafico: credito.
-7. **Il VIX, "indice della paura": cosa misura e cosa no.** Grafico: rischio.
-8. **Come i tassi della banca centrale arrivano al tuo mutuo.** Grafico: tasso_policy. Pilastro: debiti.
-9. **Il PIL: cosa misura e come si legge la crescita.** Grafico: pil.
-10. **Euro/dollaro: cosa muove il cambio e cosa cambia per chi investe in USA.** Grafico: cambio. Pilastro: investimenti.
-11. **Perché la Cina ha un'inflazione così bassa.** Deflazione e i suoi rischi. Grafico: inflazione.
-12. **La massa monetaria M3: quanta moneta gira nell'Eurozona.** Grafico: moneta.
-13. **Curva a 10 anni meno 3 mesi: la "sorella" della curva 10-2.** Grafico: curva_3m.
-14. **Inflazione e potere d'acquisto: quanto vale 1.000 € tra 10 anni.** Pilastro: pianificazione. Grafico: inflazione.
-15. **Disoccupazione e salari: perché il lavoro decide i tassi.** Grafico: disoccupazione.
+3. **L'indicatore anticipatore OCSE (CLI): leggere il ciclo in anticipo.** Grafico: cli.
+4. **Soft landing, hard landing, stagflazione: i 3 scenari di cui parlano tutti.** Immagine: paese US.
+5. **Lo spread high yield: il termometro della paura sul credito.** Grafico: credito.
+6. **Il VIX, "indice della paura": cosa misura e cosa no.** Grafico: rischio.
+7. **Come i tassi della banca centrale arrivano al tuo mutuo.** Grafico: tasso_policy. Pilastro: debiti.
+8. **Il PIL: cosa misura e come si legge la crescita.** Grafico: pil.
+9. **Euro/dollaro: cosa muove il cambio e cosa cambia per chi investe in USA.** Grafico: cambio. Pilastro: investimenti.
+10. **Perché la Cina ha un'inflazione così bassa.** Deflazione e i suoi rischi. Grafico: inflazione.
+11. **La massa monetaria M3: quanta moneta gira nell'Eurozona.** Grafico: moneta.
+12. **Curva a 10 anni meno 3 mesi: la "sorella" della curva 10-2.** Grafico: curva_3m.
+13. **Inflazione e potere d'acquisto: quanto vale 1.000 € tra 10 anni.** Pilastro: pianificazione. Grafico: inflazione.
+14. **Disoccupazione e salari: perché il lavoro decide i tassi.** Grafico: disoccupazione.
 
 ## Fatte
 
@@ -40,3 +39,4 @@ Regole:
 - 14/12/2026 · **Il tasso reale: perché conta per i tuoi risparmi** (output/bozze/2026-12-14, bozza 1).
 - 15/12/2026 · **Inflazione "headline" e "core": perché la Fed guarda la seconda** (output/bozze/2026-12-15, bozza 2).
 - 16/12/2026 · **Effetto base e variazione annua** (output/bozze/2026-12-16, bozza 2).
+- 17/12/2026 · **La regola di Sahm: l'allarme recessione dal mercato del lavoro** (output/bozze/2026-12-17, bozza 2).

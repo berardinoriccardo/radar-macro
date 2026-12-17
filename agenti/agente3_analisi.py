@@ -62,9 +62,23 @@ def fase_cli(rec):
 def sahm(rec):
     if not rec or len(rec["osservazioni"]) < 16:
         return None
-    v = [x for _, x in rec["osservazioni"]]
-    m3 = [sum(v[i - 2:i + 1]) / 3 for i in range(2, len(v))]
-    return round(m3[-1] - min(m3[-13:-1]), 2)
+    # Per data, non per posizione: se manca un mese (es. ottobre 2025 USA), le medie che lo includono non si calcolano.
+    u = dict(rec["osservazioni"])
+
+    def mese(m, n):
+        t = int(m[:4]) * 12 + int(m[5:7]) - 1 - n
+        return f"{t // 12:04d}-{t % 12 + 1:02d}"
+
+    def media3(m):
+        w = [mese(m, i) for i in range(3)]
+        return sum(u[x] for x in w) / 3 if all(x in u for x in w) else None
+
+    ultimo = max(u)
+    ora = media3(ultimo)
+    prima = [p for p in (media3(mese(ultimo, i)) for i in range(1, 13)) if p is not None]
+    if ora is None or len(prima) < 9:
+        return None
+    return round(ora - min(prima), 2)
 
 
 FMI_CODICE = {"US": "USA", "EA": "EURO", "CN": "CHN", "JP": "JPN", "UK": "GBR"}

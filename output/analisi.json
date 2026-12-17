@@ -1,5 +1,5 @@
 {
- "generato_il": "2026-12-16T06:44:14+00:00",
+ "generato_il": "2026-12-17T06:45:26+00:00",
  "economie": {
   "US": {
    "codice": "US",
@@ -118,7 +118,7 @@
     {
      "testo": "Curva positiva (+0,18 p.p.), nessuna inversione recente",
      "serie": "us_curva",
-     "valore": 0.1827,
+     "valore": 0.1833,
      "data": "2026-12",
      "tono": "pos"
     },
@@ -130,9 +130,9 @@
      "tono": "pos"
     },
     {
-     "testo": "Spread high yield a 3,63 p.p.: credito senza stress",
+     "testo": "Spread high yield a 3,66 p.p.: credito senza stress",
      "serie": "us_hy",
-     "valore": 3.631,
+     "valore": 3.6564,
      "data": "2026-12",
      "tono": "pos"
     },
@@ -161,7 +161,7 @@
       "Disoccupazione al 4,0%, stabile (-0,03 p.p. sul minimo annuo)",
       "Curva positiva (+0,18 p.p.), nessuna inversione recente",
       "PIL in crescita del 2,3% a/a",
-      "Spread high yield a 3,63 p.p.: credito senza stress"
+      "Spread high yield a 3,66 p.p.: credito senza stress"
      ]
     },
     {
@@ -173,7 +173,7 @@
       "Inflazione al 3,7%, ancora sopra il target del 2% (in calo)",
       "Disoccupazione al 4,0%, stabile (-0,03 p.p. sul minimo annuo)",
       "PIL in crescita del 2,3% a/a",
-      "Spread high yield a 3,63 p.p.: credito senza stress"
+      "Spread high yield a 3,66 p.p.: credito senza stress"
      ]
     },
     {
@@ -327,7 +327,7 @@
     {
      "testo": "Curva positiva (+0,25 p.p.), nessuna inversione recente",
      "serie": "ea_curva",
-     "valore": 0.2483,
+     "valore": 0.2473,
      "data": "2026-12",
      "tono": "pos"
     },

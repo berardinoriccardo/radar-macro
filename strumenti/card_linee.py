@@ -3,7 +3,7 @@
 Uso: python3 strumenti/card_linee.py spec.json uscita.png
 
 La specifica contiene: testata, data, titolo, sottotitolo, fonti, e "pannelli": una lista di
-{"titolo", "unita", "decimali", "zero" (bool), "etichette": "anno"|"mese", "riferimenti": [{"valore", "testo"}], "serie": [{"nome", "colore", "dati": [[data, valore], ...]}]}.
+{"titolo", "unita", "decimali", "zero" (bool), "etichette": "anno"|"mese", "riferimenti": [{"valore", "testo"}], "ymax" (tetto facoltativo), "serie": [{"nome", "colore", "dati": [[data, valore], ...]}]}.
 I dati devono venire dai dati verificati o dalle stesse fonti ufficiali: lo script non calcola nulla, disegna e basta.
 """
 import json, sys, html, subprocess, os, tempfile
@@ -29,6 +29,8 @@ def etichetta(data):
 
 def pannello(pn, larg, alt):
     X0, X1, Y0, Y1 = 8, larg - 96, 20, alt - 44
+    if pn.get('ymax') is not None:            # tetto dell'asse: i valori più alti si disegnano tagliati (dirlo nel titolo)
+        pn = dict(pn, serie=[dict(s, dati=[[d, min(v, pn['ymax'])] for d, v in s['dati']]) for s in pn['serie']])
     date = sorted({d for s in pn['serie'] for d, _ in s['dati']})
     if all(len(d) == 7 for d in date):       # dati mensili: asse sul calendario vero, i mesi mancanti lasciano un vuoto
         n0 = int(date[0][:4]) * 12 + int(date[0][5:7]) - 1
@@ -62,15 +64,18 @@ def pannello(pn, larg, alt):
     for rif in pn.get('riferimenti', []):     # linee orizzontali di riferimento, es. soglia di correzione
         yr = y(rif['valore'])
         g.append(f'<line x1="{X0}" x2="{X1}" y1="{yr:.1f}" y2="{yr:.1f}" stroke="#5b6472" stroke-width="2" stroke-dasharray="8 7"/>')
-        g.append(f'<text x="{X0 + 6}" y="{yr - 10:.1f}" font-size="20" fill="#3a4250">{html.escape(rif["testo"])}</text>')
-    visti = set()
+        xt = X0 + 6 + (X1 - X0) * rif.get('x', 0)     # 'x': posizione del testo da 0 (sinistra) a 1
+        g.append(f'<text x="{xt:.1f}" y="{yr - 10:.1f}" font-size="20" fill="#3a4250">{html.escape(rif["testo"])}</text>')
+    visti, ultimo_x = set(), -1e9
     for d in date:
         chiave = d[:4] if pn.get('etichette', 'anno') == 'anno' else d[:7]
         if chiave not in visti and (pn.get('etichette', 'anno') == 'anno' or int(d[5:7]) in (1, 4, 7, 10)):
             visti.add(chiave)
             testo = d[:4] if pn.get('etichette', 'anno') == 'anno' else etichetta(d[:7])
-            if idx[d] > 0:
+            larghezza = 12 * len(testo)        # stima della larghezza del testo: le etichette troppo vicine si saltano
+            if idx[d] > 0 and x(d) - larghezza / 2 >= X0 - 8 and x(d) - larghezza / 2 > ultimo_x + 18 and x(d) + larghezza / 2 < X1 + 40:
                 g.append(f'<text x="{x(d):.1f}" y="{Y1 + 34}" font-size="21" fill="#5b6472" text-anchor="middle">{testo}</text>')
+                ultimo_x = x(d) + larghezza / 2
     for s in pn['serie']:
         pezzi, prec = [[]], None
         for d, v in s['dati']:             # dati mensili: la linea si interrompe dove manca un mese
