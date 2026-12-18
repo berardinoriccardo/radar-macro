@@ -1,5 +1,5 @@
 {
- "generato_il": "2026-12-17T06:45:26+00:00",
+ "generato_il": "2026-12-18T06:41:17+00:00",
  "economie": {
   "US": {
    "codice": "US",
@@ -86,11 +86,11 @@
    },
    "bilancio": {
     "stato": "Bilancio stabile",
-    "var6m_pct": 0.11,
-    "var12m_pct": 1.54,
+    "var6m_pct": 0.21,
+    "var12m_pct": 1.64,
     "data": "2026-12",
     "serie": "us_bilancio",
-    "valore": 6743107.0
+    "valore": 6749679.0
    },
    "sahm": -0.03,
    "segnali": [
@@ -118,7 +118,7 @@
     {
      "testo": "Curva positiva (+0,18 p.p.), nessuna inversione recente",
      "serie": "us_curva",
-     "valore": 0.1833,
+     "valore": 0.1831,
      "data": "2026-12",
      "tono": "pos"
     },
@@ -130,9 +130,9 @@
      "tono": "pos"
     },
     {
-     "testo": "Spread high yield a 3,66 p.p.: credito senza stress",
+     "testo": "Spread high yield a 3,68 p.p.: credito senza stress",
      "serie": "us_hy",
-     "valore": 3.6564,
+     "valore": 3.6758,
      "data": "2026-12",
      "tono": "pos"
     },
@@ -144,9 +144,9 @@
      "tono": "neg"
     },
     {
-     "testo": "Bilancio Federal Reserve: +1,5% in 12 mesi (Bilancio stabile)",
+     "testo": "Bilancio Federal Reserve: +1,6% in 12 mesi (Bilancio stabile)",
      "serie": "us_bilancio",
-     "valore": 1.54,
+     "valore": 1.64,
      "data": "2026-12",
      "tono": "neu"
     }
@@ -161,7 +161,7 @@
       "Disoccupazione al 4,0%, stabile (-0,03 p.p. sul minimo annuo)",
       "Curva positiva (+0,18 p.p.), nessuna inversione recente",
       "PIL in crescita del 2,3% a/a",
-      "Spread high yield a 3,66 p.p.: credito senza stress"
+      "Spread high yield a 3,68 p.p.: credito senza stress"
      ]
     },
     {
@@ -173,7 +173,7 @@
       "Inflazione al 3,7%, ancora sopra il target del 2% (in calo)",
       "Disoccupazione al 4,0%, stabile (-0,03 p.p. sul minimo annuo)",
       "PIL in crescita del 2,3% a/a",
-      "Spread high yield a 3,66 p.p.: credito senza stress"
+      "Spread high yield a 3,68 p.p.: credito senza stress"
      ]
     },
     {
@@ -290,7 +290,7 @@
     "data": "2026-12",
     "var6m": 0.25,
     "var12m": 0.5,
-    "tasso_reale": -1.51,
+    "tasso_reale": -1.13,
     "serie": "ea_tasso"
    },
    "bilancio": {
@@ -311,10 +311,10 @@
      "tono": "pos"
     },
     {
-     "testo": "Inflazione al 4,0%, sopra il target del 2% e in aumento",
+     "testo": "Inflazione al 3,6%, sopra il target del 2% e in aumento",
      "serie": "ea_hicp",
-     "valore": 4.0107,
-     "data": "2026-10",
+     "valore": 3.634,
+     "data": "2026-11",
      "tono": "neg"
     },
     {
@@ -327,7 +327,7 @@
     {
      "testo": "Curva positiva (+0,25 p.p.), nessuna inversione recente",
      "serie": "ea_curva",
-     "valore": 0.2473,
+     "valore": 0.2505,
      "data": "2026-12",
      "tono": "pos"
     },
@@ -360,7 +360,7 @@
      "peso": 39,
      "motivi": [
       "Indicatore anticipatore OCSE a 101,0 (sopra 100) e in salita: fase di espansione",
-      "Inflazione al 4,0%, sopra il target del 2% e in aumento",
+      "Inflazione al 3,6%, sopra il target del 2% e in aumento",
       "Disoccupazione al 6,6%, stabile (+0,23 p.p. sul minimo annuo)",
       "Curva positiva (+0,25 p.p.), nessuna inversione recente"
      ]
@@ -370,7 +370,7 @@
      "punteggio": 3.0,
      "peso": 26,
      "motivi": [
-      "Inflazione al 4,0%, sopra il target del 2% e in aumento",
+      "Inflazione al 3,6%, sopra il target del 2% e in aumento",
       "Crescita debole: PIL +0,5% a/a",
       "BCE: tassi su di 0,25 p.p. in 6 mesi (ora 2,50%)"
      ]
@@ -1181,8 +1181,8 @@
    },
    {
     "nome": "Eurozona",
-    "valore": 4.0107,
-    "data": "2026-10"
+    "valore": 3.634,
+    "data": "2026-11"
    },
    {
     "nome": "Regno Unito",
