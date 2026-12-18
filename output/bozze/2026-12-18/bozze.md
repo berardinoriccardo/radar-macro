@@ -1,6 +1,6 @@
 # Bozze da approvare · 18 dicembre 2026 · @greghoweinforma
 
-Stato: IN ATTESA DI APPROVAZIONE. Nessuna bozza è stata pubblicata.
+Stato: APPROVATE dall'utente il 18 dicembre 2026 (testo pulito in approvati.md).
 Ogni numero viene dai dati verificati dalla pipeline o dalle stesse fonti ufficiali (fonte tra parentesi quadre, da togliere prima di pubblicare).
 
 Novità di oggi: inflazione dell'Eurozona di novembre (3,6%, da 4,0%). Mercati: spread high yield 3,89 e VIX 23,8 (16 dic),
