@@ -1,6 +1,6 @@
 # Recap settimanale · 14-18 dicembre 2026 · @greghoweinforma
 
-Stato: IN ATTESA DI APPROVAZIONE.
+Stato: APPROVATA dall'utente il 19 dicembre 2026 (testo pulito in approvati.md).
 Ogni numero viene dai dati ufficiali. La fonte è tra parentesi quadre, da togliere prima di pubblicare; il testo già pulito è in fondo.
 Nota interna: oggi FRED rifiuta i download (errore 403 del sito), quindi per Borsa USA, VIX e spread high yield valgono i dati della pipeline di venerdì 18, aggiornati fino a mercoledì 16 dicembre. Euro/dollaro e curva dei tassi dell'Eurozona sono stati scaricati oggi dalla BCE, fino a venerdì 18.
 
