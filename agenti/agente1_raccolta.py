@@ -110,6 +110,34 @@ def raccogli_controlli() -> dict:
             # per FMI il verificatore usa il file fmi.json già scaricato
         except Exception as e:  # noqa: BLE001
             out[c["serie"]] = {"errore": f"{type(e).__name__}: {e}"[:300]}
+    try:  # come per le serie: se una seconda fonte non risponde, si tiene l'ultimo download riuscito
+        prima = json.loads((GREZZI / "controlli.json").read_text())
+        for k, v in out.items():
+            if "errore" in v and k in prima and "errore" not in prima[k]:
+                out[k] = dict(prima[k], copia_precedente={"motivo": v["errore"]})
+    except Exception:  # noqa: BLE001
+        pass
+    return out
+
+
+def _ripiega_su_copia(risultati: list[dict]) -> list[dict]:
+    """Se una fonte oggi non risponde, si tiene l'ultimo download riuscito (non si inventa nulla):
+    i numeri restano quelli ufficiali già scaricati, con la data del download originale,
+    e il verificatore lo segnala. Il controllo di freschezza giudica comunque la data dei dati."""
+    try:
+        prima = {r["id"]: r for r in json.loads((GREZZI / "serie.json").read_text()) if r.get("osservazioni")}
+    except Exception:  # noqa: BLE001
+        return risultati
+    out = []
+    for r in risultati:
+        vecchio = prima.get(r["id"])
+        if r.get("errore") and vecchio:
+            vecchio = dict(vecchio)
+            vecchio["copia_precedente"] = {"motivo": r["errore"], "tentato_il": r["raccolto_il"],
+                                           "scaricato_il": vecchio.get("copia_precedente", {}).get("scaricato_il") or vecchio["raccolto_il"]}
+            out.append(vecchio)
+        else:
+            out.append(r)
     return out
 
 
@@ -117,8 +145,11 @@ def esegui() -> dict:
     print("[Agente 1 · Raccolta] avvio:", len(config.SERIE), "serie")
     with ThreadPoolExecutor(max_workers=6) as ex:
         risultati = list(ex.map(raccogli_serie, config.SERIE))
+    risultati = _ripiega_su_copia(risultati)
     for r in risultati:
         stato = f"{len(r['osservazioni'])} mesi, ultimo {r['ultimo_nativo']['data']}" if r["osservazioni"] else f"ERRORE {r['errore']}"
+        if r.get("copia_precedente"):
+            stato += f"  (fonte non raggiungibile: copia del {r['copia_precedente']['scaricato_il'][:10]})"
         print(f"  · {r['id']:<13} {stato}")
     salva_json(GREZZI / "serie.json", risultati)
     try:

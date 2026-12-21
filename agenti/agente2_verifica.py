@@ -52,6 +52,11 @@ def controlla_serie(r: dict) -> list[dict]:
     esito("Provenienza", host in config.HOST_UFFICIALI,
           f"host {host}" + ("" if host in config.HOST_UFFICIALI else " non in whitelist"), grave=True)
 
+    if r.get("copia_precedente"):
+        cp = r["copia_precedente"]
+        esito("Aggiornamento", False, f"fonte non raggiungibile oggi ({cp['motivo'][:80]}): "
+              f"dati del download del {cp['scaricato_il'][:10]}")
+
     oss = r.get("osservazioni") or []
     if r.get("errore") or not oss:
         esito("Integrità", False, r.get("errore") or "nessun dato", grave=True)

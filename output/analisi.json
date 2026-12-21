@@ -1,5 +1,5 @@
 {
- "generato_il": "2026-12-18T06:41:17+00:00",
+ "generato_il": "2026-12-21T06:55:18+00:00",
  "economie": {
   "US": {
    "codice": "US",
@@ -327,7 +327,7 @@
     {
      "testo": "Curva positiva (+0,25 p.p.), nessuna inversione recente",
      "serie": "ea_curva",
-     "valore": 0.2505,
+     "valore": 0.25,
      "data": "2026-12",
      "tono": "pos"
     },
