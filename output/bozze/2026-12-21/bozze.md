@@ -1,6 +1,6 @@
 # Bozze da approvare · 21 dicembre 2026 · @greghoweinforma
 
-Stato: IN ATTESA DI APPROVAZIONE.
+Stato: APPROVATE dall'utente il 22 dicembre 2026 (testo pulito in approvati.md).
 Ogni numero viene dai dati verificati dalla pipeline (fonte tra parentesi quadre, da togliere prima di pubblicare).
 
 Novità di oggi: nessuna variazione rilevante rispetto a venerdì 18 (cicli, scenari, tassi e inflazione invariati), quindi nessuna bozza-notizia.

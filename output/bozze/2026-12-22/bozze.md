@@ -1,6 +1,6 @@
 # Bozze da approvare · 22 dicembre 2026 · @greghoweinforma
 
-Stato: IN ATTESA DI APPROVAZIONE.
+Stato: APPROVATE dall'utente il 22 dicembre 2026 (testo pulito in approvati.md).
 Ogni numero viene dai dati verificati dalla pipeline o dalle stesse fonti ufficiali (fonte tra parentesi quadre, da togliere prima di pubblicare).
 
 Novità di oggi: FRED risponde di nuovo, quindi tutte le 40 serie sono aggiornate (OK 34, attenzione 4, respinte 2, come di consueto).
