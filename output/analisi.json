@@ -1,5 +1,5 @@
 {
- "generato_il": "2026-12-21T06:55:18+00:00",
+ "generato_il": "2026-12-22T06:50:46+00:00",
  "economie": {
   "US": {
    "codice": "US",
@@ -118,7 +118,7 @@
     {
      "testo": "Curva positiva (+0,18 p.p.), nessuna inversione recente",
      "serie": "us_curva",
-     "valore": 0.1831,
+     "valore": 0.1807,
      "data": "2026-12",
      "tono": "pos"
     },
@@ -132,7 +132,7 @@
     {
      "testo": "Spread high yield a 3,68 p.p.: credito senza stress",
      "serie": "us_hy",
-     "valore": 3.6758,
+     "valore": 3.6764,
      "data": "2026-12",
      "tono": "pos"
     },
@@ -327,7 +327,7 @@
     {
      "testo": "Curva positiva (+0,25 p.p.), nessuna inversione recente",
      "serie": "ea_curva",
-     "valore": 0.25,
+     "valore": 0.2512,
      "data": "2026-12",
      "tono": "pos"
     },

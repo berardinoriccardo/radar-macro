@@ -3,7 +3,7 @@
 Uso: python3 strumenti/card_linee.py spec.json uscita.png
 
 La specifica contiene: testata, data, titolo, sottotitolo, fonti, e "pannelli": una lista di
-{"titolo", "unita", "decimali", "zero" (bool), "etichette": "anno"|"mese", "riferimenti": [{"valore", "testo"}], "ymax" (tetto facoltativo), "serie": [{"nome", "colore", "dati": [[data, valore], ...]}]}.
+{"titolo", "unita", "decimali", "zero" (bool), "etichette": "anno"|"mese" (trimestri)|"ogni_mese", "riferimenti": [{"valore", "testo"}], "ymax" (tetto facoltativo), "serie": [{"nome", "colore", "dati": [[data, valore], ...]}]}.
 I dati devono venire dai dati verificati o dalle stesse fonti ufficiali: lo script non calcola nulla, disegna e basta.
 """
 import json, sys, html, subprocess, os, tempfile
@@ -69,7 +69,7 @@ def pannello(pn, larg, alt):
     visti, ultimo_x = set(), -1e9
     for d in date:
         chiave = d[:4] if pn.get('etichette', 'anno') == 'anno' else d[:7]
-        if chiave not in visti and (pn.get('etichette', 'anno') == 'anno' or int(d[5:7]) in (1, 4, 7, 10)):
+        if chiave not in visti and (pn.get('etichette', 'anno') == 'anno' or int(d[5:7]) in ((1, 4, 7, 10) if pn.get('etichette') == 'mese' else range(1, 13))):
             visti.add(chiave)
             testo = d[:4] if pn.get('etichette', 'anno') == 'anno' else etichetta(d[:7])
             larghezza = 12 * len(testo)        # stima della larghezza del testo: le etichette troppo vicine si saltano
