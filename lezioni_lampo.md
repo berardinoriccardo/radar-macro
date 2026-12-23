@@ -9,9 +9,9 @@ Regole:
 - Formato: definizione semplice in 2 righe, 3 punti chiave, un esempio con i numeri attuali o storici dei dati
   verificati (con mese di riferimento), un collegamento ai 4 pilastri della finanza personale quando ha senso,
   domanda finale per i commenti, "non è consulenza finanziaria", firma. Versione lunga + versione X sotto i 270 caratteri.
-- Immagine: il grafico indicato, generato con strumenti/render_immagini.js e riletto prima di proporlo.
-  Se il grafico standard non mostra il concetto, si può fare una card dedicata nello stesso stile
-  (strumenti/card_tasso_reale.py per il tasso reale; strumenti/card_linee.py per qualsiasi grafico a linee da una specifica JSON).
+- Immagine: segue guida_stile_immagini.md (titolo che spiega, colori verde/rosso, fumetti sui momenti chiave,
+  riquadro "In parole semplici"). Di norma una card dedicata con strumenti/card_linee.py o strumenti/card_numeri.py;
+  il "Grafico:" indicato per ogni argomento dice quali dati mostrare. Rileggerla sempre prima di proporla.
 - Solo numeri presenti nei dati verificati. Le spiegazioni di concetto non devono inventare cifre.
 - Dopo l'uso, l'argomento passa in "Fatte" con la data. L'utente può aggiungere, togliere o riordinare gli argomenti.
 

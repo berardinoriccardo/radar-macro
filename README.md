@@ -63,6 +63,7 @@ stagflazione, ripresa) pesano gli indizi: **non sono probabilità**. Le regole s
 - `config.py`: serie, paesi, controlli incrociati, `FIRMA_SOCIAL` (es. `@iltuoprofilo`) e
   `LINK_PUBBLICO` (l'indirizzo della dashboard da mettere nei post).
 - `agenti/modello_dashboard.html`: aspetto della pagina e delle immagini social.
+- `guida_stile_immagini.md`: lo stile delle immagini dei post (titolo che spiega, verde/rosso, fumetti, "In parole semplici"); `strumenti/card_linee.py` e `strumenti/card_numeri.py` le generano.
 
 ## Condivisione
 
