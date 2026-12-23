@@ -48,7 +48,7 @@ Non è consulenza finanziaria. #BCE
 
 ---
 
-## Bozza 2 · Lezione lampo n.8: atterraggio morbido, atterraggio duro, stagflazione (immagine: 2-lezione-scenari.png)
+## Bozza 2 · Lezione lampo n.8: atterraggio morbido, atterraggio duro, stagflazione (immagine: 2-lezione-scenari-v2.png)
 
 **Versione lunga (Instagram, LinkedIn, Facebook)**
 

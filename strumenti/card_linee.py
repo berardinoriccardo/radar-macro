@@ -138,7 +138,7 @@ def main():
     alt = {1: 720, 2: 300}[n]
     sp = spec.get('spiegazione')
     if sp:                                   # il riquadro "in parole semplici" ruba spazio al grafico
-        alt -= 170 if n == 1 else 90
+        alt -= 170 if n == 1 else 50
     corpo = ''.join(pannello(p, 952, alt) for p in spec['pannelli'])
     if sp:
         corpo += (f'<div class="sp"><div class="spt">{html.escape(sp.get("titolo", "In parole semplici"))}</div>'
