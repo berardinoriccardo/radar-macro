@@ -1,0 +1,39 @@
+{
+ "testata": "Lezione lampo",
+ "data": "23 dicembre 2026",
+ "titolo": "Stagflazione: l’Eurozona ci è vicina?",
+ "sottotitolo": "Stagflazione = economia ferma + prezzi che salgono. Ecco gli ingredienti, oggi",
+ "fonti": "Eurostat, BCE, OCSE, FMI (World Economic Outlook)",
+ "riquadri": [
+  {
+   "etichetta": "🔥 Prezzi: inflazione",
+   "valore": "3,6%",
+   "nota": "novembre; 2,7% a giugno. Obiettivo: 2%"
+  },
+  {
+   "etichetta": "🐢 Crescita: PIL su un anno",
+   "valore": "+0,5%",
+   "nota": "1° trimestre 2026, ultimo dato Eurostat"
+  },
+  {
+   "etichetta": "🐢 Crescita stimata dall'FMI",
+   "valore": "+1,1%",
+   "nota": "per il 2026, contro +3,1% del mondo"
+  },
+  {
+   "etichetta": "🏦 Tasso BCE",
+   "valore": "2,75%",
+   "nota": "terzo rialzo del 2026 per frenare i prezzi"
+  },
+  {
+   "etichetta": "✅ Lavoro: disoccupazione",
+   "valore": "6,6%",
+   "nota": "ottobre, stabile: ancora nessuna crisi"
+  },
+  {
+   "etichetta": "✅ Indicatore anticipatore OCSE",
+   "valore": "101,0",
+   "nota": "novembre: sopra 100 e in salita"
+  }
+ ]
+}
