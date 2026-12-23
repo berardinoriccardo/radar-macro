@@ -99,17 +99,17 @@ def raccogli_controlli() -> dict:
         try:
             if c["fonte"] in CONNETTORI:
                 oss, url, pagina = CONNETTORI[c["fonte"]](c["chiave"])
-                out[c["serie"]] = {"api_url": url, "pagina": pagina,
+                out[c.get("id", c["serie"])] = {"api_url": url, "pagina": pagina,
                                    "osservazioni": mensile(oss, "ultimo" if c["tipo"].startswith("ultimo") else "media"),
                                    "ultimo_nativo": {"data": max(oss)[0].isoformat(), "valore": max(oss)[1]}}
             elif c["fonte"] == "BM":
                 ind, paese = c["chiave"].split("/")
                 valori, url = banca_mondiale(ind, paese)
-                out[c["serie"]] = {"api_url": url, "pagina": f"https://data.worldbank.org/indicator/{ind}?locations={paese[:2]}",
+                out[c.get("id", c["serie"])] = {"api_url": url, "pagina": f"https://data.worldbank.org/indicator/{ind}?locations={paese[:2]}",
                                    "annuali": valori}
             # per FMI il verificatore usa il file fmi.json già scaricato
         except Exception as e:  # noqa: BLE001
-            out[c["serie"]] = {"errore": f"{type(e).__name__}: {e}"[:300]}
+            out[c.get("id", c["serie"])] = {"errore": f"{type(e).__name__}: {e}"[:300]}
     try:  # come per le serie: se una seconda fonte non risponde, si tiene l'ultimo download riuscito
         prima = json.loads((GREZZI / "controlli.json").read_text())
         for k, v in out.items():

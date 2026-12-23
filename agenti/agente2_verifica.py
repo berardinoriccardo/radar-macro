@@ -116,8 +116,9 @@ def _media_anno(oss, anno):
 def controlli_incrociati(serie: dict, controlli: dict, fmi: dict) -> dict[str, dict]:
     out = {}
     for c in config.CONTROLLI_INCROCIATI:
+        chiave = c.get("id", c["serie"])  # una serie può avere più controlli: ognuno ha la sua chiave
         r = serie.get(c["serie"])
-        alt = controlli.get(c["serie"], {})
+        alt = controlli.get(chiave, {})
         base = {"controllo": "Doppia fonte", "descrizione": c["descr"]}
         if not r or not r.get("osservazioni"):
             continue
@@ -141,6 +142,21 @@ def controlli_incrociati(serie: dict, controlli: dict, fmi: dict) -> dict[str, d
                 diff = max(abs(v - w) for _, v, w in comuni)
                 ok = diff <= c["tolleranza"]
                 dett = f"{len(comuni)} mesi in comune fino al {comuni[-1][0]}, scarto massimo {diff:.2f} p.p."
+            elif c["tipo"] == "direzione":
+                # stessa direzione mese per mese negli ultimi 6 mesi in comune; variazioni sotto la tolleranza contano come "ferma"
+                d2 = dict(alt["osservazioni"])
+                comuni = [(m, v, d2[m]) for m, v in r["osservazioni"] if m in d2][-7:]
+                if len(comuni) < 4:
+                    raise ValueError("troppo pochi mesi in comune")
+                def segno(x):
+                    return 0 if abs(x) < c["tolleranza"] else (1 if x > 0 else -1)
+                coppie = [(segno(comuni[i][1] - comuni[i - 1][1]), segno(comuni[i][2] - comuni[i - 1][2])) for i in range(1, len(comuni))]
+                accordi = sum(1 for a, b in coppie if a == b or 0 in (a, b))
+                ultimo_ok = coppie[-1][0] == coppie[-1][1] or 0 in coppie[-1]
+                ok = ultimo_ok and accordi >= len(coppie) - 1
+                (m0, v0, w0), (m1, v1, w1) = comuni[-2], comuni[-1]
+                dett = (f"{m1}: Eurozona {v0:.2f} → {v1:.2f}, Germania {w0:.2f} → {w1:.2f}; "
+                        f"stessa direzione in {accordi} mesi su {len(coppie)}")
             else:  # media_annua: confronto con dato annuale FMI o Banca Mondiale
                 anno = date.today().year - 1
                 media = _media_anno(r["osservazioni"], anno)
@@ -160,10 +176,10 @@ def controlli_incrociati(serie: dict, controlli: dict, fmi: dict) -> dict[str, d
                 ok = diff <= c["tolleranza"]
                 dett = f"media {anno}: {media:.2f} vs {rif:.2f} della seconda fonte, scarto {diff:.2f}"
                 alt = {"pagina": fonte_alt}
-            out[c["serie"]] = {**base, "esito": "ok" if ok else "attenzione", "dettaglio": dett,
-                               "seconda_fonte": alt.get("pagina")}
+            out[chiave] = {**base, "serie": c["serie"], "esito": "ok" if ok else "attenzione", "dettaglio": dett,
+                           "seconda_fonte": alt.get("pagina")}
         except Exception as e:  # noqa: BLE001
-            out[c["serie"]] = {**base, "esito": "attenzione", "dettaglio": f"confronto non eseguibile: {e}"}
+            out[chiave] = {**base, "serie": c["serie"], "esito": "attenzione", "dettaglio": f"confronto non eseguibile: {e}"}
     return out
 
 
@@ -178,8 +194,7 @@ def esegui() -> dict:
     verificate, rapporto = [], []
     for r in grezzi:
         esiti = controlla_serie(r)
-        if r["id"] in incrociati:
-            esiti.append(incrociati[r["id"]])
+        esiti += [{k: v for k, v in x.items() if k != "serie"} for x in incrociati.values() if x["serie"] == r["id"]]
         stato = "RESPINTO" if any(e["esito"] == "respinto" for e in esiti) else \
             "ATTENZIONE" if any(e["esito"] == "attenzione" for e in esiti) else "OK"
         r["verifica"] = {"stato": stato, "controlli": esiti, "verificato_il": adesso_iso()}

@@ -108,6 +108,11 @@ CONTROLLI_INCROCIATI = [
          descr="Disoccupazione USA media annua: BLS vs FMI"),
     dict(serie="ea_disocc", fonte="FMI", chiave="LUR/EURO", tipo="media_annua", tolleranza=0.4,
          descr="Disoccupazione Eurozona media annua: Eurostat vs FMI"),
+    # La BCE non pubblica ancora il 2026 per l'HICP: per i mesi recenti l'inflazione dell'Eurozona ha una sola fonte.
+    # Controllo fisso: la Germania (circa un quarto dell'Eurozona) deve muoversi nella stessa direzione.
+    # Non si confrontano i livelli, che sono diversi per natura, ma il segno delle variazioni mensili.
+    dict(id="ea_hicp_deu", serie="ea_hicp", fonte="OCSE", chiave=OCSE_CPI.format(a="DEU"), tipo="direzione", tolleranza=0.1,
+         descr="Inflazione Eurozona: direzione confermata dal CPI Germania (OCSE)"),
 ]
 
 # Personalizzazione per i social (modificabili anche dalla dashboard).

@@ -42,7 +42,7 @@ La Banca Popolare Cinese non pubblica un'API aperta: per la Cina si usano i dati
 3. **Plausibilità**: valori entro intervalli sensati per categoria.
 4. **Freschezza**: dato oltre il limite = avviso; oltre 3 volte il limite = serie interrotta e **respinta**.
 5. **Salti anomali**: ultima variazione oltre 6 deviazioni standard.
-6. **Doppia fonte**: 9 confronti tra fonti indipendenti (es. tasso BCE da BCE e da FRED,
+6. **Doppia fonte**: 10 confronti tra fonti indipendenti (es. tasso BCE da BCE e da FRED,
    inflazione USA da BLS e da FMI, inflazione cinese da OCSE e Banca Mondiale).
 
 Le serie respinte non arrivano all'analisi. Nella prima esecuzione sono state respinte
