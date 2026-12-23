@@ -2,8 +2,8 @@
  "testata": "Lezione lampo",
  "data": "23 dicembre 2026",
  "titolo": "Come “atterra” l’economia",
- "sottotitolo": "Quando i prezzi corrono la banca centrale alza i tassi. Se frena troppo, si perdono posti di lavoro: due storie vere dagli Stati Uniti",
- "fonti": "U.S. BLS (inflazione CPI e disoccupazione, Stati Uniti, dati mensili)",
+ "sottotitolo": "Due storie vere dagli Stati Uniti, e cosa dice il radar oggi",
+ "fonti": "U.S. BLS, OCSE, BCE, Eurostat, FMI (World Economic Outlook)",
  "pannelli": [
   {
    "titolo": "2007-2010 · Atterraggio DURO: la frenata costa il lavoro",
@@ -803,7 +803,8 @@
   }
  ],
  "spiegazione": {
-  "titolo": "E la stagflazione?",
-  "testo": "È il terzo scenario, il peggiore: economia ferma e prezzi alti insieme. Nel nostro radar oggi pesa il 5% negli Stati Uniti, ma il 26% nell’Eurozona."
+  "titolo": "E adesso? Il radar a fine 2026",
+  "extra": 0,
+  "testo": "🇺🇸 USA: espansione 52%, atterraggio morbido 29%, stagflazione 5%\n🇪🇺 Eurozona: espansione 39%, ma stagflazione al 26%\nStagflazione = economia ferma + prezzi alti, insieme\nFMI per il 2027: PIL USA +2,3%, Eurozona +1,2%"
  }
 }

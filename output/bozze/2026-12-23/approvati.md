@@ -56,6 +56,7 @@ E oggi? Il nostro radar pesa gli scenari con i dati macro:
 🇪🇺 Eurozona: espansione 39%, ma stagflazione al 26%, con l'inflazione al 3,6%.
 🇬🇧 Regno Unito: espansione 45%, stagflazione 25%.
 Sono pesi costruiti sui segnali di oggi, non probabilità o previsioni.
+E per il 2027? L'FMI stima una crescita del PIL del 2,3% negli Stati Uniti e dell'1,2% nell'Eurozona, con l'inflazione al 2,8% in entrambe. Se le stime sono giuste, gli USA restano in espansione, mentre l'Europa cresce poco con prezzi ancora sopra il 2%: per questo il rischio stagflazione lì va tenuto d'occhio.
 
 💡 Pilastro investimenti: ogni scenario premia investimenti diversi, e nessuno sa con certezza quale arriverà. Per questo un portafoglio diversificato aiuta a non dipendere da una sola previsione.
 

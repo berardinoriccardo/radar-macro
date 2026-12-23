@@ -138,7 +138,7 @@ def main():
     alt = {1: 720, 2: 300}[n]
     sp = spec.get('spiegazione')
     if sp:                                   # il riquadro "in parole semplici" ruba spazio al grafico
-        alt -= 170 if n == 1 else 50
+        alt -= (170 if n == 1 else 50) + sp.get('extra', 0) // n   # 'extra': pixel in più per un testo lungo
     corpo = ''.join(pannello(p, 952, alt) for p in spec['pannelli'])
     if sp:
         corpo += (f'<div class="sp"><div class="spt">{html.escape(sp.get("titolo", "In parole semplici"))}</div>'
@@ -153,7 +153,7 @@ h1{{font-family:'Space Grotesk';font-weight:600;font-size:56px;line-height:1.1;l
 .leg{{display:flex;gap:34px;margin:10px 0 4px;font-size:24px}}.k i{{display:inline-block;width:30px;height:7px;border-radius:4px;vertical-align:middle;margin-right:10px}}
 .k small{{color:#5b6472;font-size:20px}}
 .sp{{background:#fff7e6;border-left:8px solid #d98e04;border-radius:12px;padding:18px 24px;margin-top:10px}}
-.spt{{font-family:'Space Grotesk';font-weight:600;font-size:25px;color:#9a6300}}.spx{{font-size:23px;line-height:1.4;margin-top:6px}}
+.spt{{font-family:'Space Grotesk';font-weight:600;font-size:25px;color:#9a6300}}.spx{{font-size:23px;line-height:1.4;margin-top:6px;white-space:pre-line}}
 footer{{background:#eef1fb;height:130px;padding:0 64px;display:flex;align-items:center;justify-content:space-between;gap:24px}}
 footer .f{{font-size:20px;color:#5b6472;line-height:1.45;max-width:690px}}footer .h{{font-family:'Space Grotesk';font-weight:600;font-size:30px;color:#1240e0}}</style></head><body>
 <header><span class="b">{html.escape(spec["testata"])}</span><span class="d">{html.escape(spec["data"])}</span></header>
