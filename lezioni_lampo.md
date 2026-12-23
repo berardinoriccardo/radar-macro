@@ -17,17 +17,16 @@ Regole:
 
 ## Da fare
 
-1. **Soft landing e hard landing: come "atterra" l'economia quando la banca centrale alza i tassi.** Esempi USA 2022-2025 (morbido) e 2008-2009 (duro). Immagine: paese US.
-2. **Lo spread high yield: il termometro della paura sul credito.** Grafico: credito.
-3. **Il VIX, "indice della paura": cosa misura e cosa no.** Grafico: rischio.
-4. **Come i tassi della banca centrale arrivano al tuo mutuo.** Grafico: tasso_policy. Pilastro: debiti.
-5. **Il PIL: cosa misura e come si legge la crescita.** Grafico: pil.
-6. **Euro/dollaro: cosa muove il cambio e cosa cambia per chi investe in USA.** Grafico: cambio. Pilastro: investimenti.
-7. **Perché la Cina ha un'inflazione così bassa.** Deflazione e i suoi rischi. Grafico: inflazione.
-8. **La massa monetaria M3: quanta moneta gira nell'Eurozona.** Grafico: moneta.
-9. **Curva a 10 anni meno 3 mesi: la "sorella" della curva 10-2.** Grafico: curva_3m.
-10. **Inflazione e potere d'acquisto: quanto vale 1.000 € tra 10 anni.** Pilastro: pianificazione. Grafico: inflazione.
-11. **Disoccupazione e salari: perché il lavoro decide i tassi.** Grafico: disoccupazione.
+1. **Lo spread high yield: il termometro della paura sul credito.** Grafico: credito.
+2. **Il VIX, "indice della paura": cosa misura e cosa no.** Grafico: rischio.
+3. **Come i tassi della banca centrale arrivano al tuo mutuo.** Grafico: tasso_policy. Pilastro: debiti.
+4. **Il PIL: cosa misura e come si legge la crescita.** Grafico: pil.
+5. **Euro/dollaro: cosa muove il cambio e cosa cambia per chi investe in USA.** Grafico: cambio. Pilastro: investimenti.
+6. **Perché la Cina ha un'inflazione così bassa.** Deflazione e i suoi rischi. Grafico: inflazione.
+7. **La massa monetaria M3: quanta moneta gira nell'Eurozona.** Grafico: moneta.
+8. **Curva a 10 anni meno 3 mesi: la "sorella" della curva 10-2.** Grafico: curva_3m.
+9. **Inflazione e potere d'acquisto: quanto vale 1.000 € tra 10 anni.** Pilastro: pianificazione. Grafico: inflazione.
+10. **Disoccupazione e salari: perché il lavoro decide i tassi.** Grafico: disoccupazione.
 
 ## Fatte
 
@@ -39,4 +38,4 @@ Regole:
 - 18/12/2026 · **QE e QT: quando la banca centrale stampa o ritira moneta** (output/bozze/2026-12-18, bozza 2).
 - 21/12/2026 · **Le 4 fasi del ciclo economico** (output/bozze/2026-12-21, bozza 1; card con strumenti/card_linee.py, CLI USA dal 2019).
 - 22/12/2026 · **L'indicatore anticipatore OCSE (CLI)** (output/bozze/2026-12-22, bozza 2; card a due pannelli CLI e produzione industriale USA 2006-2010).
-- 23/12/2026 · **Stagflazione, spiegata semplice, e come si innesta nello scenario attuale** (output/bozze/2026-12-23, bozza 2; su richiesta dell'utente, al posto del confronto soft/hard landing; card con strumenti/card_numeri.py). Soft e hard landing restano da trattare: vedi "Da fare".
+- 23/12/2026 · **Soft landing, hard landing, stagflazione** (output/bozze/2026-12-23, bozza 2).
