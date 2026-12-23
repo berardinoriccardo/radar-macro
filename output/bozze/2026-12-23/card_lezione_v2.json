@@ -3,7 +3,7 @@
  "data": "23 dicembre 2026",
  "titolo": "Come “atterra” l’economia",
  "sottotitolo": "Quando i prezzi corrono la banca centrale alza i tassi. Se frena troppo, si perdono posti di lavoro: due storie vere dagli Stati Uniti",
- "fonti": "U.S. BLS (inflazione CPI e disoccupazione, Stati Uniti, dati mensili fino a novembre 2026)",
+ "fonti": "U.S. BLS (inflazione CPI e disoccupazione, Stati Uniti, dati mensili)",
  "pannelli": [
   {
    "titolo": "2007-2010 · Atterraggio DURO: la frenata costa il lavoro",
@@ -423,7 +423,7 @@
    ]
   },
   {
-   "titolo": "2021-2026 · Atterraggio MORBIDO: i prezzi scendono, il lavoro tiene",
+   "titolo": "2022-2025 · Atterraggio MORBIDO: i prezzi scendono, il lavoro tiene",
    "unita": "%",
    "decimali": 1,
    "zero": false,
@@ -433,34 +433,6 @@
      "nome": "Disoccupazione",
      "colore": "#7a4fd6",
      "dati": [
-      [
-       "2021-06",
-       5.9
-      ],
-      [
-       "2021-07",
-       5.4
-      ],
-      [
-       "2021-08",
-       5.1
-      ],
-      [
-       "2021-09",
-       4.7
-      ],
-      [
-       "2021-10",
-       4.5
-      ],
-      [
-       "2021-11",
-       4.1
-      ],
-      [
-       "2021-12",
-       3.9
-      ],
       [
        "2022-01",
        4.0
@@ -628,70 +600,6 @@
       [
        "2025-06",
        4.1
-      ],
-      [
-       "2025-07",
-       4.3
-      ],
-      [
-       "2025-08",
-       4.3
-      ],
-      [
-       "2025-09",
-       4.4
-      ],
-      [
-       "2025-11",
-       4.5
-      ],
-      [
-       "2025-12",
-       4.4
-      ],
-      [
-       "2026-01",
-       4.3
-      ],
-      [
-       "2026-02",
-       4.4
-      ],
-      [
-       "2026-03",
-       4.3
-      ],
-      [
-       "2026-04",
-       4.3
-      ],
-      [
-       "2026-05",
-       4.3
-      ],
-      [
-       "2026-06",
-       4.2
-      ],
-      [
-       "2026-07",
-       4.1
-      ],
-      [
-       "2026-08",
-       4.1
-      ],
-      [
-       "2026-09",
-       4.2
-      ],
-      [
-       "2026-10",
-       4.1
-      ],
-      [
-       "2026-11",
-       4.0
       ]
      ]
     },
@@ -699,34 +607,6 @@
      "nome": "Inflazione",
      "colore": "#d1323b",
      "dati": [
-      [
-       "2021-06",
-       5.3
-      ],
-      [
-       "2021-07",
-       5.25
-      ],
-      [
-       "2021-08",
-       5.15
-      ],
-      [
-       "2021-09",
-       5.35
-      ],
-      [
-       "2021-10",
-       6.24
-      ],
-      [
-       "2021-11",
-       6.9
-      ],
-      [
-       "2021-12",
-       7.17
-      ],
       [
        "2022-01",
        7.56
@@ -894,66 +774,6 @@
       [
        "2025-06",
        2.68
-      ],
-      [
-       "2025-07",
-       2.74
-      ],
-      [
-       "2025-08",
-       2.94
-      ],
-      [
-       "2025-09",
-       3.02
-      ],
-      [
-       "2025-11",
-       2.7
-      ],
-      [
-       "2025-12",
-       2.65
-      ],
-      [
-       "2026-01",
-       2.39
-      ],
-      [
-       "2026-02",
-       2.43
-      ],
-      [
-       "2026-03",
-       3.29
-      ],
-      [
-       "2026-04",
-       3.78
-      ],
-      [
-       "2026-05",
-       4.17
-      ],
-      [
-       "2026-06",
-       3.46
-      ],
-      [
-       "2026-07",
-       3.3
-      ],
-      [
-       "2026-08",
-       3.35
-      ],
-      [
-       "2026-09",
-       3.72
-      ],
-      [
-       "2026-11",
-       3.73
       ]
      ]
     }
@@ -962,7 +782,17 @@
     {
      "data": "2022-06",
      "valore": 8.98,
-     "testo": "Prezzi: dal 9,0% (giu 2022) al 2,3% (apr 2025)\nDisoccupazione: mai sopra il 4,5%",
+     "testo": "Giugno 2022: prezzi +9,0%",
+     "colore": "#d1323b",
+     "pos": [
+      0.22,
+      0.0
+     ]
+    },
+    {
+     "data": "2025-04",
+     "valore": 2.33,
+     "testo": "Aprile 2025: prezzi +2,3%\nlavoro: sempre tra 3,4% e 4,3%",
      "colore": "#0f8f7e",
      "pos": [
       1.0,
