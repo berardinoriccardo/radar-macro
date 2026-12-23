@@ -4,6 +4,12 @@ Uso: python3 strumenti/card_linee.py spec.json uscita.png
 
 La specifica contiene: testata, data, titolo, sottotitolo, fonti, e "pannelli": una lista di
 {"titolo", "unita", "decimali", "zero" (bool), "etichette": "anno"|"mese" (trimestri)|"ogni_mese", "riferimenti": [{"valore", "testo"}], "ymax" (tetto facoltativo), "serie": [{"nome", "colore", "dati": [[data, valore], ...]}]}.
+Facoltativi, per rendere la card più esplicativa:
+- nel pannello "riempi_tra": {"serie": [i, j], "sopra": colore, "sotto": colore, "etichetta_sopra", "etichetta_sotto"}
+  colora lo spazio tra due linee (es. tasso BCE e inflazione: verde se il tasso è sopra, rosso se è sotto);
+- nel pannello "annotazioni": [{"data", "valore", "testo" (righe separate da \n), "dx", "dy" oppure "pos": [x, y] da 0 a 1, "colore"}]
+  un punto sul grafico con un fumetto di spiegazione spostato di dx, dy pixel;
+- nella specifica "spiegazione": {"titolo", "testo"}: un riquadro "in parole semplici" sotto il grafico.
 I dati devono venire dai dati verificati o dalle stesse fonti ufficiali: lo script non calcola nulla, disegna e basta.
 """
 import json, sys, html, subprocess, os, tempfile
@@ -28,7 +34,7 @@ def etichetta(data):
 
 
 def pannello(pn, larg, alt):
-    X0, X1, Y0, Y1 = 8, larg - 96, 20, alt - 44
+    X0, X1, Y0, Y1 = 8, larg - 96, 20, alt - (88 if (pn.get('riempi_tra') or {}).get('etichetta_sopra') else 44)
     if pn.get('ymax') is not None:            # tetto dell'asse: i valori più alti si disegnano tagliati (dirlo nel titolo)
         pn = dict(pn, serie=[dict(s, dati=[[d, min(v, pn['ymax'])] for d, v in s['dati']]) for s in pn['serie']])
     date = sorted({d for s in pn['serie'] for d, _ in s['dati']})
@@ -76,6 +82,16 @@ def pannello(pn, larg, alt):
             if idx[d] > 0 and x(d) - larghezza / 2 >= X0 - 8 and x(d) - larghezza / 2 > ultimo_x + 18 and x(d) + larghezza / 2 < X1 + 40:
                 g.append(f'<text x="{x(d):.1f}" y="{Y1 + 34}" font-size="21" fill="#5b6472" text-anchor="middle">{testo}</text>')
                 ultimo_x = x(d) + larghezza / 2
+    rt = pn.get('riempi_tra')
+    if rt:                                  # area tra due linee, colorata a seconda di quale sta sopra
+        a, b = (dict(pn['serie'][i]['dati']) for i in rt['serie'])
+        comuni = [d for d in date if d in a and d in b]
+        for d0, d1 in zip(comuni, comuni[1:]):
+            if idx[d1] - idx[d0] > 1:
+                continue
+            col = rt['sopra'] if (a[d0] + a[d1]) >= (b[d0] + b[d1]) else rt['sotto']
+            pts = f"{x(d0):.1f},{y(a[d0]):.1f} {x(d1):.1f},{y(a[d1]):.1f} {x(d1):.1f},{y(b[d1]):.1f} {x(d0):.1f},{y(b[d0]):.1f}"
+            g.append(f'<polygon points="{pts}" fill="{col}" fill-opacity="0.28" stroke="none"/>')
     for s in pn['serie']:
         pezzi, prec = [[]], None
         for d, v in s['dati']:             # dati mensili: la linea si interrompe dove manca un mese
@@ -86,6 +102,29 @@ def pannello(pn, larg, alt):
             g.append(f'<polyline points="{" ".join(pz)}" fill="none" stroke="{s["colore"]}" stroke-width="4" stroke-linejoin="round"/>')
         d, v = s['dati'][-1]
         g.append(f'<circle cx="{x(d):.1f}" cy="{y(v):.1f}" r="7" fill="{s["colore"]}"/>')
+    for an in pn.get('annotazioni', []):  # fumetti di spiegazione
+        px, py = x(an['data']), y(an['valore'])
+        righe = an['testo'].split('\n')
+        bw = max(len(r) for r in righe) * 11.2 + 28
+        bh = len(righe) * 27 + 18
+        if 'pos' in an:                      # posizione assoluta del fumetto: frazioni [x, y] dell'area del grafico
+            bx, by = X0 + (X1 - X0 - bw) * an['pos'][0], Y0 + (Y1 - Y0 - bh) * an['pos'][1]
+        else:
+            bx = min(max(px + an.get('dx', 20), X0), X1 - bw)
+            by = min(max(py + an.get('dy', -bh - 20), 0), alt - bh)
+        col = an.get('colore', '#11151c')
+        cx, cy = min(max(px, bx), bx + bw), min(max(py, by), by + bh)
+        g.append(f'<line x1="{px:.1f}" y1="{py:.1f}" x2="{cx:.1f}" y2="{cy:.1f}" stroke="{col}" stroke-width="2"/>')
+        g.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="8" fill="#fff" stroke="{col}" stroke-width="3"/>')
+        g.append(f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bw:.1f}" height="{bh}" rx="10" fill="#fff" stroke="{col}" stroke-width="2"/>')
+        for k, r in enumerate(righe):
+            peso = '600' if k == 0 else '400'
+            g.append(f'<text x="{bx + 14:.1f}" y="{by + 32 + k * 27:.1f}" font-size="20" font-weight="{peso}" fill="{col if k == 0 else "#11151c"}">{html.escape(r)}</text>')
+    if rt and rt.get('etichetta_sopra'):
+        g.append(f'<rect x="{X0}" y="{Y1 + 52}" width="22" height="22" rx="4" fill="{rt["sopra"]}" fill-opacity="0.45"/>'
+                 f'<text x="{X0 + 32}" y="{Y1 + 70}" font-size="21" fill="#3a4250">{html.escape(rt["etichetta_sopra"])}</text>'
+                 f'<rect x="{X0 + 470}" y="{Y1 + 52}" width="22" height="22" rx="4" fill="{rt["sotto"]}" fill-opacity="0.45"/>'
+                 f'<text x="{X0 + 502}" y="{Y1 + 70}" font-size="21" fill="#3a4250">{html.escape(rt["etichetta_sotto"])}</text>')
     leg = ''.join(f'<span class="k"><i style="background:{s["colore"]}"></i>{html.escape(s["nome"])}: '
                   f'<b>{num(s["dati"][-1][1], dec)}{html.escape(pn.get("unita", ""))}</b> '
                   f'<small>({etichetta(s["dati"][-1][0])})</small></span>' for s in pn['serie'])
@@ -97,7 +136,13 @@ def main():
     spec = json.load(open(sys.argv[1]))
     n = len(spec['pannelli'])
     alt = {1: 720, 2: 300}[n]
+    sp = spec.get('spiegazione')
+    if sp:                                   # il riquadro "in parole semplici" ruba spazio al grafico
+        alt -= 170 if n == 1 else 90
     corpo = ''.join(pannello(p, 952, alt) for p in spec['pannelli'])
+    if sp:
+        corpo += (f'<div class="sp"><div class="spt">{html.escape(sp.get("titolo", "In parole semplici"))}</div>'
+                  f'<div class="spx">{html.escape(sp["testo"])}</div></div>')
     pagina = f'''<!DOCTYPE html><html lang="it"><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
 <style>*{{box-sizing:border-box;margin:0}}body{{width:1080px;height:1350px;font-family:Inter,sans-serif;color:#11151c;display:flex;flex-direction:column}}
@@ -107,6 +152,8 @@ h1{{font-family:'Space Grotesk';font-weight:600;font-size:56px;line-height:1.1;l
 .sub{{color:#5b6472;font-size:25px;margin-top:16px;line-height:1.35}}.pt{{font-weight:600;font-size:25px;margin-top:26px;color:#3a4250}}
 .leg{{display:flex;gap:34px;margin:10px 0 4px;font-size:24px}}.k i{{display:inline-block;width:30px;height:7px;border-radius:4px;vertical-align:middle;margin-right:10px}}
 .k small{{color:#5b6472;font-size:20px}}
+.sp{{background:#fff7e6;border-left:8px solid #d98e04;border-radius:12px;padding:18px 24px;margin-top:10px}}
+.spt{{font-family:'Space Grotesk';font-weight:600;font-size:25px;color:#9a6300}}.spx{{font-size:23px;line-height:1.4;margin-top:6px}}
 footer{{background:#eef1fb;height:130px;padding:0 64px;display:flex;align-items:center;justify-content:space-between;gap:24px}}
 footer .f{{font-size:20px;color:#5b6472;line-height:1.45;max-width:690px}}footer .h{{font-family:'Space Grotesk';font-weight:600;font-size:30px;color:#1240e0}}</style></head><body>
 <header><span class="b">{html.escape(spec["testata"])}</span><span class="d">{html.escape(spec["data"])}</span></header>
