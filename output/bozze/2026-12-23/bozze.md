@@ -1,6 +1,6 @@
 # Bozze da approvare · 23 dicembre 2026 · @greghoweinforma
 
-Stato: IN ATTESA DI APPROVAZIONE.
+Stato: APPROVATE dall'utente il 23 dicembre 2026 (testo pulito in approvati.md).
 Ogni numero viene dai dati verificati dalla pipeline o dalle stesse fonti ufficiali (fonte tra parentesi quadre, da togliere prima di pubblicare).
 
 Novità di oggi: da oggi, mercoledì 23 dicembre, il tasso sui depositi BCE è al 2,75%, dal 2,50% [API BCE]. Salgono di 0,25 punti anche
