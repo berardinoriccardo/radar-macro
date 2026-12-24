@@ -3,7 +3,7 @@
 Uso: python3 strumenti/card_linee.py spec.json uscita.png
 
 La specifica contiene: testata, data, titolo, sottotitolo, fonti, e "pannelli": una lista di
-{"titolo", "unita", "decimali", "zero" (bool), "etichette": "anno"|"mese" (trimestri)|"ogni_mese", "riferimenti": [{"valore", "testo"}], "ymax" (tetto facoltativo), "serie": [{"nome", "colore", "dati": [[data, valore], ...]}]}.
+{"titolo", "unita", "decimali", "zero" (bool), "etichette": "anno"|"mese" (trimestri)|"ogni_mese", "riferimenti": [{"valore", "testo"}], "ymax" (tetto facoltativo), "ytop" (asse più alto, per fare spazio ai fumetti), "serie": [{"nome", "colore", "dati": [[data, valore], ...]}]}.
 Facoltativi, per rendere la card più esplicativa:
 - nel pannello "riempi_tra": {"serie": [i, j], "sopra": colore, "sotto": colore, "etichetta_sopra", "etichetta_sotto"}
   colora lo spazio tra due linee (es. tasso BCE e inflazione: verde se il tasso è sopra, rosso se è sotto);
@@ -44,6 +44,8 @@ def pannello(pn, larg, alt):
         date = [f"{k // 12:04d}-{k % 12 + 1:02d}" for k in range(n0, n1 + 1)]
     idx = {d: i for i, d in enumerate(date)}
     valori = [v for s in pn['serie'] for _, v in s['dati']] + [r['valore'] for r in pn.get('riferimenti', [])]
+    if pn.get('ytop') is not None:            # spazio in più sopra le linee, per i fumetti
+        valori.append(pn['ytop'])
     lo, hi = min(valori), max(valori)
     if pn.get('zero'):
         lo, hi = min(lo, 0), max(hi, 0)
