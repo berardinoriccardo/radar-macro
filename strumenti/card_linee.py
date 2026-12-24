@@ -3,7 +3,7 @@
 Uso: python3 strumenti/card_linee.py spec.json uscita.png
 
 La specifica contiene: testata, data, titolo, sottotitolo, fonti, e "pannelli": una lista di
-{"titolo", "unita", "decimali", "zero" (bool), "etichette": "anno"|"mese" (trimestri)|"ogni_mese", "riferimenti": [{"valore", "testo"}], "ymax" (tetto facoltativo), "ytop" (asse più alto, per fare spazio ai fumetti), "tema" nella specifica (es. "natale"), "serie": [{"nome", "colore", "dati": [[data, valore], ...]}]}.
+{"titolo", "unita", "decimali", "zero" (bool), "etichette": "anno"|"mese" (trimestri)|"ogni_mese", "riferimenti": [{"valore", "testo"}], "ymax" (tetto facoltativo), "ytop" (asse più alto, per fare spazio ai fumetti), "tema" e "decorazioni" nella specifica (es. "natale": colori, cappello di Babbo Natale e alberello), "serie": [{"nome", "colore", "dati": [[data, valore], ...]}]}.
 Facoltativi, per rendere la card più esplicativa:
 - nel pannello "riempi_tra": {"serie": [i, j], "sopra": colore, "sotto": colore, "etichetta_sopra", "etichetta_sotto"}
   colora lo spazio tra due linee (es. tasso BCE e inflazione: verde se il tasso è sopra, rosso se è sotto);
@@ -42,6 +42,22 @@ body{background:#fffdf8}
 .sp{background:#fdecee;border-left-color:#c8102e}.spt{color:#a10d25}
 footer{background:#eaf4ee;border-top:6px solid #c8102e}footer .h{color:#0f5132}
 """,
+}
+
+
+# Decorazioni facoltative ("decorazioni" nella specifica): disegni piccoli sopra la card, mai sui dati.
+CAPPELLO = ('<svg class="cap" viewBox="0 0 120 100" width="96" height="80"><path d="M14 78 C30 30 62 8 104 26 C86 34 80 52 84 76 Z" fill="#d1323b"/>'
+            '<rect x="4" y="70" width="88" height="20" rx="10" fill="#fff" stroke="#e5e7eb" stroke-width="2"/>'
+            '<circle cx="106" cy="28" r="11" fill="#fff" stroke="#e5e7eb" stroke-width="2"/></svg>')
+ALBERELLO = ('<svg class="alb" viewBox="0 0 60 76" width="60" height="76"><polygon points="30,4 34,13 44,13 36,19 39,28 30,22 21,28 24,19 16,13 26,13" fill="#f2b705"/>'
+             '<polygon points="30,16 50,42 10,42" fill="#0f8f5e"/><polygon points="30,30 56,62 4,62" fill="#0b7a4f"/>'
+             '<rect x="25" y="62" width="10" height="12" fill="#8a5a2b"/><circle cx="22" cy="50" r="3" fill="#d1323b"/>'
+             '<circle cx="38" cy="38" r="3" fill="#d1323b"/><circle cx="40" cy="56" r="3" fill="#f2b705"/></svg>')
+DECORAZIONI = {
+    'natale': {'h1': CAPPELLO, 'footer': ALBERELLO,
+               'css': "h1{position:relative}.cap{position:absolute;left:-34px;top:-66px;transform:rotate(-14deg)}"
+                      "footer .h{display:flex;align-items:center;gap:12px}"
+                      "header{position:relative}header:after{content:'❄  ✦  ❄  ✦  ❄';position:absolute;right:330px;font-size:24px;color:#ffffff66;letter-spacing:6px}"},
 }
 
 
@@ -169,10 +185,10 @@ h1{{font-family:'Space Grotesk';font-weight:600;font-size:56px;line-height:1.1;l
 .sp{{background:#fff7e6;border-left:8px solid #d98e04;border-radius:12px;padding:18px 24px;margin-top:10px}}
 .spt{{font-family:'Space Grotesk';font-weight:600;font-size:25px;color:#9a6300}}.spx{{font-size:23px;line-height:1.4;margin-top:6px;white-space:pre-line}}
 footer{{background:#eef1fb;height:130px;padding:0 64px;display:flex;align-items:center;justify-content:space-between;gap:24px}}
-footer .f{{font-size:20px;color:#5b6472;line-height:1.45;max-width:690px}}footer .h{{font-family:'Space Grotesk';font-weight:600;font-size:30px;color:#1240e0}}{TEMI.get(spec.get("tema"), "")}</style></head><body>
+footer .f{{font-size:20px;color:#5b6472;line-height:1.45;max-width:690px}}footer .h{{font-family:'Space Grotesk';font-weight:600;font-size:30px;color:#1240e0}}{TEMI.get(spec.get("tema"), "")}{DECORAZIONI.get(spec.get("decorazioni"), {}).get("css", "")}</style></head><body>
 <header><span class="b">{html.escape(spec["testata"])}</span><span class="d">{html.escape(spec["data"])}</span></header>
-<main><h1>{html.escape(spec["titolo"])}</h1><div class="sub">{html.escape(spec.get("sottotitolo", ""))}</div>{corpo}</main>
-<footer><div class="f">Fonti: {html.escape(spec["fonti"])}. Dati ufficiali verificati. Non è consulenza finanziaria.</div><div class="h">@greghoweinforma</div></footer></body></html>'''
+<main><h1>{DECORAZIONI.get(spec.get("decorazioni"), {}).get("h1", "")}{html.escape(spec["titolo"])}</h1><div class="sub">{html.escape(spec.get("sottotitolo", ""))}</div>{corpo}</main>
+<footer><div class="f">Fonti: {html.escape(spec["fonti"])}. Dati ufficiali verificati. Non è consulenza finanziaria.</div><div class="h">{DECORAZIONI.get(spec.get("decorazioni"), {}).get("footer", "")}@greghoweinforma</div></footer></body></html>'''
     with tempfile.NamedTemporaryFile('w', suffix='.html', delete=False) as f:
         f.write(pagina)
     js = ("const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();"

@@ -1,6 +1,6 @@
 # Reel di Natale · Lezione lampo n.9: lo spread high yield · @greghoweinforma
 
-Da pubblicare il 25/12 insieme al post (bozza 1). Voce: ricavata dai post approvati (frasi corte, "tu", numeri con la data, niente consigli di acquisto). Se in camera parli diversamente, dimmelo e lo adatto.
+Facoltativo, da usare insieme al post (bozza 1) se vuoi farne anche un video. Voce: ricavata dai post approvati (frasi corte, "tu", numeri con la data, niente consigli di acquisto). Se in camera parli diversamente, dimmelo e lo adatto.
 
 ## Agganci (3 formule, punteggio 0-100)
 
@@ -60,5 +60,5 @@ REEL PRONTO
 aggancio:   n. 16 (La domanda vera), punteggio 85
 durata:     circa 41 secondi in 12 battute
 scritte:    7 cartelli
-caption:    il testo lungo della bozza 1 (versione natalizia)
+caption:    il testo lungo della bozza 1 
 ```

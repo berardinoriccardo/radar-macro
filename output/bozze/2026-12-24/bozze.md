@@ -2,9 +2,7 @@
 
 Nota interna (da non pubblicare): oggi nessuna bozza-notizia. I dati macro non sono cambiati: cicli e scenari restano uguali, e il 23/12 non sono usciti nuovi dati su inflazione, lavoro o tassi. Sui mercati: S&P 500 a 7.378,44 il 23/12 (+0,8%), la chiusura più alta dal 3/12; VIX 17,35 (22/12). I numeri dello spread sono su spread_hy_giornaliero.csv (FRED, BAMLH0A0HYM2), dati giornalieri fino al 22/12.
 
-## Bozza 1 · Lezione lampo n.9 di Natale: lo spread high yield (immagine: 2-lezione-spread-hy-natale.png; reel: reel.md)
-
-Da pubblicare il 25/12 (versione natalizia, richiesta dell'utente il 24/12).
+## Bozza 1 · Lezione lampo n.9 di Natale: lo spread high yield (immagine: 2-lezione-spread-hy.png; copione per un reel: reel.md)
 
 **Versione lunga (Instagram, LinkedIn, Facebook)**
 
