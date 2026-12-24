@@ -2,11 +2,15 @@
 
 Nota interna (da non pubblicare): oggi nessuna bozza-notizia. I dati macro non sono cambiati: cicli e scenari restano uguali, e il 23/12 non sono usciti nuovi dati su inflazione, lavoro o tassi. Sui mercati: S&P 500 a 7.378,44 il 23/12 (+0,8%), la chiusura più alta dal 3/12; VIX 17,35 (22/12). I numeri dello spread sono su spread_hy_giornaliero.csv (FRED, BAMLH0A0HYM2), dati giornalieri fino al 22/12.
 
-## Bozza 1 · Lezione lampo n.9: lo spread high yield (immagine: 2-lezione-spread-hy.png)
+## Bozza 1 · Lezione lampo n.9 di Natale: lo spread high yield (immagine: 2-lezione-spread-hy-natale.png; reel: reel.md)
+
+Da pubblicare il 25/12 (versione natalizia, richiesta dell'utente il 24/12).
 
 **Versione lunga (Instagram, LinkedIn, Facebook)**
 
-⚡ Lezione lampo: lo spread high yield, il termometro della paura sul credito.
+🎄 Lezione lampo di Natale: lo spread high yield, il termometro della paura sul credito.
+
+A Natale si fanno regali. Il mercato no: il rischio lo fa pagare.
 
 📌 Quando un'azienda poco solida chiede soldi in prestito emettendo obbligazioni (le "high yield", ad alto rendimento), deve pagare un interesse più alto dello Stato americano. La differenza tra i due interessi è lo spread: misura quanto rischio vede il mercato.
 
@@ -27,14 +31,16 @@ Gli ultimi due anni, negli Stati Uniti [ICE BofA, via FRED, dati giornalieri]:
 
 Tu guardi mai lo spread, o segui solo la Borsa? Scrivilo nei commenti 👇
 
+Buon Natale a te e alla tua famiglia 🎁
+
 Fonti: ICE BofA US High Yield Index, via FRED (Federal Reserve Bank of St. Louis). Dati ufficiali verificati.
 Contenuto informativo, non è consulenza finanziaria.
 @greghoweinforma
 
-#obbligazioni #highyield #spread #investimenti #finanzapersonale #macroeconomia
+#natale #obbligazioni #highyield #spread #investimenti #finanzapersonale #macroeconomia
 
 **Versione breve (X)**
 
-Spread high yield, il termometro della paura sul credito: 2,59 a gen 2025 (calma), 4,61 ad apr 2025 (dazi), 3,91 il 15/12. Oggi 3,58 (22/12), sopra la media dal 2024 (3,06).
-Non è consulenza finanziaria.
+🎄 A Natale si fanno regali, il mercato no. Spread high yield, termometro della paura: 2,59 a gen 2025 (calma), 4,61 ad apr 2025 (dazi), 3,91 il 15/12. Oggi 3,58 (22/12), sopra la media dal 2024 (3,06).
+Buon Natale! Non è consulenza finanziaria.
 @greghoweinforma

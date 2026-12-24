@@ -3,7 +3,7 @@
 Uso: python3 strumenti/card_linee.py spec.json uscita.png
 
 La specifica contiene: testata, data, titolo, sottotitolo, fonti, e "pannelli": una lista di
-{"titolo", "unita", "decimali", "zero" (bool), "etichette": "anno"|"mese" (trimestri)|"ogni_mese", "riferimenti": [{"valore", "testo"}], "ymax" (tetto facoltativo), "ytop" (asse più alto, per fare spazio ai fumetti), "serie": [{"nome", "colore", "dati": [[data, valore], ...]}]}.
+{"titolo", "unita", "decimali", "zero" (bool), "etichette": "anno"|"mese" (trimestri)|"ogni_mese", "riferimenti": [{"valore", "testo"}], "ymax" (tetto facoltativo), "ytop" (asse più alto, per fare spazio ai fumetti), "tema" nella specifica (es. "natale"), "serie": [{"nome", "colore", "dati": [[data, valore], ...]}]}.
 Facoltativi, per rendere la card più esplicativa:
 - nel pannello "riempi_tra": {"serie": [i, j], "sopra": colore, "sotto": colore, "etichetta_sopra", "etichetta_sotto"}
   colora lo spazio tra due linee (es. tasso BCE e inflazione: verde se il tasso è sopra, rosso se è sotto);
@@ -31,6 +31,18 @@ def num(v, dec, segno=False):
 def etichetta(data):
     p = data.split('-')
     return (f"{int(p[2])} " if len(p) == 3 else '') + f"{MESI[int(p[1]) - 1]} {p[0]}"
+
+
+# Temi stagionali facoltativi ("tema" nella specifica): cambiano solo colori e decorazioni, mai i dati.
+TEMI = {
+    'natale': """
+header{background:#0f5132;border-bottom:8px solid #c8102e;position:relative;overflow:hidden}
+header:after{content:'❄  ✦  ❄  ✦  ❄';position:absolute;right:330px;font-size:24px;color:#ffffff66;letter-spacing:6px}
+body{background:#fffdf8}
+.sp{background:#fdecee;border-left-color:#c8102e}.spt{color:#a10d25}
+footer{background:#eaf4ee;border-top:6px solid #c8102e}footer .h{color:#0f5132}
+""",
+}
 
 
 def pannello(pn, larg, alt):
@@ -157,7 +169,7 @@ h1{{font-family:'Space Grotesk';font-weight:600;font-size:56px;line-height:1.1;l
 .sp{{background:#fff7e6;border-left:8px solid #d98e04;border-radius:12px;padding:18px 24px;margin-top:10px}}
 .spt{{font-family:'Space Grotesk';font-weight:600;font-size:25px;color:#9a6300}}.spx{{font-size:23px;line-height:1.4;margin-top:6px;white-space:pre-line}}
 footer{{background:#eef1fb;height:130px;padding:0 64px;display:flex;align-items:center;justify-content:space-between;gap:24px}}
-footer .f{{font-size:20px;color:#5b6472;line-height:1.45;max-width:690px}}footer .h{{font-family:'Space Grotesk';font-weight:600;font-size:30px;color:#1240e0}}</style></head><body>
+footer .f{{font-size:20px;color:#5b6472;line-height:1.45;max-width:690px}}footer .h{{font-family:'Space Grotesk';font-weight:600;font-size:30px;color:#1240e0}}{TEMI.get(spec.get("tema"), "")}</style></head><body>
 <header><span class="b">{html.escape(spec["testata"])}</span><span class="d">{html.escape(spec["data"])}</span></header>
 <main><h1>{html.escape(spec["titolo"])}</h1><div class="sub">{html.escape(spec.get("sottotitolo", ""))}</div>{corpo}</main>
 <footer><div class="f">Fonti: {html.escape(spec["fonti"])}. Dati ufficiali verificati. Non è consulenza finanziaria.</div><div class="h">@greghoweinforma</div></footer></body></html>'''
