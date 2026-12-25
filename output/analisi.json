@@ -1,5 +1,5 @@
 {
- "generato_il": "2026-12-24T06:39:55+00:00",
+ "generato_il": "2026-12-25T06:39:52+00:00",
  "economie": {
   "US": {
    "codice": "US",
@@ -118,7 +118,7 @@
     {
      "testo": "Curva positiva (+0,18 p.p.), nessuna inversione recente",
      "serie": "us_curva",
-     "valore": 0.1794,
+     "valore": 0.18,
      "data": "2026-12",
      "tono": "pos"
     },
@@ -132,7 +132,7 @@
     {
      "testo": "Spread high yield a 3,66 p.p.: credito senza stress",
      "serie": "us_hy",
-     "valore": 3.6637,
+     "valore": 3.6571,
      "data": "2026-12",
      "tono": "pos"
     },
@@ -325,9 +325,9 @@
      "tono": "pos"
     },
     {
-     "testo": "Curva positiva (+0,25 p.p.), nessuna inversione recente",
+     "testo": "Curva positiva (+0,26 p.p.), nessuna inversione recente",
      "serie": "ea_curva",
-     "valore": 0.2544,
+     "valore": 0.2553,
      "data": "2026-12",
      "tono": "pos"
     },
@@ -362,7 +362,7 @@
       "Indicatore anticipatore OCSE a 101,0 (sopra 100) e in salita: fase di espansione",
       "Inflazione al 3,6%, sopra il target del 2% e in aumento",
       "Disoccupazione al 6,6%, stabile (+0,23 p.p. sul minimo annuo)",
-      "Curva positiva (+0,25 p.p.), nessuna inversione recente"
+      "Curva positiva (+0,26 p.p.), nessuna inversione recente"
      ]
     },
     {
@@ -398,7 +398,7 @@
      "punteggio": 0.5,
      "peso": 4,
      "motivi": [
-      "Curva positiva (+0,25 p.p.), nessuna inversione recente"
+      "Curva positiva (+0,26 p.p.), nessuna inversione recente"
      ]
     },
     {

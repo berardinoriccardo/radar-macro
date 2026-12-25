@@ -156,8 +156,8 @@ def pannello(pn, larg, alt):
                  f'<rect x="{X0 + 470}" y="{Y1 + 52}" width="22" height="22" rx="4" fill="{rt["sotto"]}" fill-opacity="0.45"/>'
                  f'<text x="{X0 + 502}" y="{Y1 + 70}" font-size="21" fill="#3a4250">{html.escape(rt["etichetta_sotto"])}</text>')
     leg = ''.join(f'<span class="k"><i style="background:{s["colore"]}"></i>{html.escape(s["nome"])}: '
-                  f'<b>{num(s["dati"][-1][1], dec)}{html.escape(pn.get("unita", ""))}</b> '
-                  f'<small>({etichetta(s["dati"][-1][0])})</small></span>' for s in pn['serie'])
+                  f'<b>{num(s["dati"][-1][1], dec)}{html.escape(pn.get("unita", ""))}</b> ' +
+                  (f'<small>({etichetta(s["dati"][-1][0])})</small>' if not s.get('fissa') else '') + '</span>' for s in pn['serie'])
     return (f'<div class="pt">{html.escape(pn.get("titolo", ""))}</div><div class="leg">{leg}</div>'
             f'<svg viewBox="0 0 {larg} {alt}" width="{larg}" height="{alt}" font-family="Inter">{"".join(g)}</svg>')
 
