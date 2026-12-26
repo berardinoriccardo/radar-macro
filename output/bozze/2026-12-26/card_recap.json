@@ -1,0 +1,50 @@
+{
+ "testata": "Radar macro · La settimana",
+ "data": "21-24 dicembre 2026",
+ "decorazioni": "natale",
+ "titolo": "La BCE alza i tassi, Wall Street ritrova la calma",
+ "sottotitolo": "Settimana corta di Natale: Borsa USA, VIX e spread fino a mercoledì 23, euro fino a giovedì 24",
+ "fonti": "BCE, S&P Dow Jones Indices, CBOE, ICE BofA (via FRED), ONS (via OCSE)",
+ "riquadri": [
+  {
+   "etichetta": "Tasso BCE sui depositi",
+   "valore": "2,75%",
+   "nota": "da 2,50% il 23/12: depositi più remunerati, mutui variabili più cari",
+   "tono": "neutro"
+  },
+  {
+   "etichetta": "S&P 500 dal massimo",
+   "valore": "−5,6%",
+   "nota": "era −11,8% il 15/12: uscito dalla correzione",
+   "tono": "buono"
+  },
+  {
+   "etichetta": "VIX, indice della paura",
+   "valore": "15,68",
+   "nota": "da 17,39: la Borsa si aspetta meno scossoni",
+   "tono": "buono"
+  },
+  {
+   "etichetta": "Spread high yield USA",
+   "valore": "3,55",
+   "nota": "da 3,65: prestare alle aziende fa meno paura",
+   "tono": "buono"
+  },
+  {
+   "etichetta": "Inflazione Regno Unito (nov)",
+   "valore": "3,6%",
+   "nota": "da 3,7%: scende, ma resta sopra il 2%",
+   "tono": "neutro"
+  },
+  {
+   "etichetta": "Euro / dollaro",
+   "valore": "1,0695",
+   "nota": "da 1,0704: quasi fermo",
+   "tono": "neutro"
+  }
+ ],
+ "spiegazione": {
+  "titolo": "In parole semplici",
+  "testo": "In settimana la paura sui mercati è scesa. Ma con la BCE al 2,75% e i prezzi al +3,6%, 1.000 € sul conto tra un anno comprano ancora quanto 992 € di oggi."
+ }
+}

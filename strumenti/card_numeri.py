@@ -3,19 +3,22 @@
 Uso: python3 strumenti/card_numeri.py spec.json uscita.png
 
 spec.json: {"testata", "data", "titolo", "sottotitolo", "fonti",
-            "riquadri": [{"etichetta", "valore", "nota", "tono"}, ...], "spiegazione": {"titolo", "testo"}}
+            "riquadri": [{"etichetta", "valore", "nota", "tono"}, ...], "spiegazione": {"titolo", "testo"}, "decorazioni"}
 "tono" (facoltativo): "buono" (verde), "cattivo" (rosso) o "neutro": colora il riquadro, così si capisce subito
 se il numero è una buona o una cattiva notizia. La "nota" deve dire cosa significa il numero, non solo da dove viene.
 "spiegazione" (facoltativo): riquadro "In parole semplici" in fondo.
 I numeri vanno presi dai dati verificati: lo script impagina e basta.
 """
 import json, sys, html, subprocess, os, tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from card_linee import DECORAZIONI   # "decorazioni": "natale" = cappello e alberello, come nelle card a linee
 
 
 def main():
     s = json.load(open(sys.argv[1]))
     e = html.escape
     sp = s.get('spiegazione')
+    dec = DECORAZIONI.get(s.get('decorazioni'), {})
     riquadri = ''.join(f'<div class="t {r.get("tono", "")}"><div class="l">{e(r["etichetta"])}</div><div class="v">{e(r["valore"])}</div>'
                        f'<div class="n">{e(r["nota"])}</div></div>' for r in s['riquadri'])
     pagina = f'''<!DOCTYPE html><html lang="it"><head><meta charset="utf-8">
@@ -35,10 +38,10 @@ h1{{font-family:'Space Grotesk';font-weight:600;font-size:58px;line-height:1.1;l
 .spt{{font-family:'Space Grotesk';font-weight:600;font-size:24px;color:#9a6300}}.spx{{font-size:22px;line-height:1.4;margin-top:4px}}
 {('.grid{margin-top:26px;gap:16px}.t{height:196px;padding:20px 26px}.v{font-size:52px;margin-top:12px}' if sp else '')}
 footer{{background:#eef1fb;height:130px;padding:0 64px;display:flex;align-items:center;justify-content:space-between;gap:24px}}
-footer .f{{font-size:20px;color:#5b6472;line-height:1.45;max-width:690px}}footer .h{{font-family:'Space Grotesk';font-weight:600;font-size:30px;color:#1240e0}}</style></head><body>
+footer .f{{font-size:20px;color:#5b6472;line-height:1.45;max-width:690px}}footer .h{{font-family:'Space Grotesk';font-weight:600;font-size:30px;color:#1240e0}}{dec.get("css", "")}</style></head><body>
 <header><span class="b">{e(s["testata"])}</span><span class="d">{e(s["data"])}</span></header>
-<main><h1>{e(s["titolo"])}</h1><div class="sub">{e(s.get("sottotitolo", ""))}</div><div class="grid">{riquadri}</div>{(f'<div class="sp"><div class="spt">{e(sp.get("titolo", "In parole semplici"))}</div><div class="spx">{e(sp["testo"])}</div></div>') if sp else ''}</main>
-<footer><div class="f">Fonti: {e(s["fonti"])}. Dati ufficiali verificati. Non è consulenza finanziaria.</div><div class="h">@greghoweinforma</div></footer></body></html>'''
+<main><h1>{dec.get("h1", "")}{e(s["titolo"])}</h1><div class="sub">{e(s.get("sottotitolo", ""))}</div><div class="grid">{riquadri}</div>{(f'<div class="sp"><div class="spt">{e(sp.get("titolo", "In parole semplici"))}</div><div class="spx">{e(sp["testo"])}</div></div>') if sp else ''}</main>
+<footer><div class="f">Fonti: {e(s["fonti"])}. Dati ufficiali verificati. Non è consulenza finanziaria.</div><div class="h">{dec.get("footer", "")}@greghoweinforma</div></footer></body></html>'''
     with tempfile.NamedTemporaryFile('w', suffix='.html', delete=False) as f:
         f.write(pagina)
     js = ("const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();"
