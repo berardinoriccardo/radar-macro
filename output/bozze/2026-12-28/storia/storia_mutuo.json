@@ -1018,10 +1018,10 @@
   },
   {
    "durata": 5,
-   "kicker": "La domanda giusta",
-   "titolo": "Fisso o variabile?",
-   "testo": "Il variabile costa meno quando i tassi scendono, ma il rischio di un rialzo lo porti tu.\n\nPrima di scegliere chiediti: il mio bilancio reggerebbe una rata più alta?",
-   "grande": "E tu?\nFisso o variabile?\n👇"
+   "kicker": "La regola d'oro",
+   "titolo": "Scegli guardando la rata peggiore, non quella di oggi",
+   "testo": "Il momento giusto per un mutuo non lo decide la BCE: è quando la rata, anche nel caso peggiore, resta sotto circa un terzo del tuo reddito netto e hai da parte un fondo per le emergenze.",
+   "grande": "Prima la rata\nche puoi reggere,\npoi il tasso."
   }
  ]
 }
