@@ -17,14 +17,13 @@ Regole:
 
 ## Da fare
 
-1. **Come i tassi della banca centrale arrivano al tuo mutuo.** Grafico: tasso_policy. Pilastro: debiti.
-2. **Il PIL: cosa misura e come si legge la crescita.** Grafico: pil.
-3. **Euro/dollaro: cosa muove il cambio e cosa cambia per chi investe in USA.** Grafico: cambio. Pilastro: investimenti.
-4. **Perché la Cina ha un'inflazione così bassa.** Deflazione e i suoi rischi. Grafico: inflazione.
-5. **La massa monetaria M3: quanta moneta gira nell'Eurozona.** Grafico: moneta.
-6. **Curva a 10 anni meno 3 mesi: la "sorella" della curva 10-2.** Grafico: curva_3m.
-7. **Inflazione e potere d'acquisto: quanto vale 1.000 € tra 10 anni.** Pilastro: pianificazione. Grafico: inflazione.
-8. **Disoccupazione e salari: perché il lavoro decide i tassi.** Grafico: disoccupazione.
+1. **Il PIL: cosa misura e come si legge la crescita.** Grafico: pil.
+2. **Euro/dollaro: cosa muove il cambio e cosa cambia per chi investe in USA.** Grafico: cambio. Pilastro: investimenti.
+3. **Perché la Cina ha un'inflazione così bassa.** Deflazione e i suoi rischi. Grafico: inflazione.
+4. **La massa monetaria M3: quanta moneta gira nell'Eurozona.** Grafico: moneta.
+5. **Curva a 10 anni meno 3 mesi: la "sorella" della curva 10-2.** Grafico: curva_3m.
+6. **Inflazione e potere d'acquisto: quanto vale 1.000 € tra 10 anni.** Pilastro: pianificazione. Grafico: inflazione.
+7. **Disoccupazione e salari: perché il lavoro decide i tassi.** Grafico: disoccupazione.
 
 ## Fatte
 
@@ -39,3 +38,4 @@ Regole:
 - 23/12/2026 · **Soft landing, hard landing, stagflazione** (output/bozze/2026-12-23, bozza 2).
 - 24/12/2026 · **Lo spread high yield: il termometro della paura sul credito** (output/bozze/2026-12-24, bozza 1).
 - 25/12/2026 · **Il VIX, "indice della paura": cosa misura e cosa no** (output/bozze/2026-12-25, bozza 1).
+- 28/12/2026 · **Come i tassi della banca centrale arrivano al tuo mutuo** (output/bozze/2026-12-28, bozza 1; dati BCE sui mutui variabili in Italia).
