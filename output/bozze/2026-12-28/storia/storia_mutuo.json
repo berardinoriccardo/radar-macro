@@ -882,14 +882,14 @@
  },
  "scene": [
   {
-   "durata": 4.5,
+   "durata": 7.57,
    "kicker": "Stesso mutuo, stessa casa",
    "titolo": "Nel 2021 pagavi 587 € al mese. Due anni dopo?",
    "testo": "Mutuo a tasso variabile da 150.000 € in 25 anni. Indovina la rata del 2023: la risposta è alla fine 👀",
    "grande": "587 €\n↓\n? €"
   },
   {
-   "durata": 4.5,
+   "durata": 4.74,
    "kicker": "Tutto parte da qui",
    "titolo": "La catena dei tassi",
    "testo": "La BCE fissa il tasso di base. Le banche si prestano soldi tra loro all'Euribor. Il tuo mutuo variabile è l'Euribor più il margine della banca.",
@@ -900,7 +900,7 @@
    ]
   },
   {
-   "durata": 4.5,
+   "durata": 6.43,
    "kicker": "Dicembre 2021",
    "titolo": "Soldi quasi gratis",
    "testo": "La BCE è sotto zero, i mutui variabili costano poco.",
@@ -923,7 +923,7 @@
    }
   },
   {
-   "durata": 5,
+   "durata": 4.93,
    "kicker": "2022-2023",
    "titolo": "I prezzi corrono, la BCE frena",
    "testo": "In meno di due anni il tasso BCE passa da −0,50% a 4%. L'Euribor lo segue, il mutuo pure.",
@@ -946,7 +946,7 @@
    }
   },
   {
-   "durata": 4.5,
+   "durata": 4.37,
    "kicker": "Novembre 2023",
    "titolo": "Ecco quanto",
    "testo": "Stesso mutuo di prima, solo il tasso è cambiato.",
@@ -971,7 +971,7 @@
    }
   },
   {
-   "durata": 4.5,
+   "durata": 5.1,
    "kicker": "2025",
    "titolo": "Poi la BCE taglia",
    "testo": "L'inflazione scende e la BCE riporta il tasso al 2% a giugno 2025. I mutui scendono.",
@@ -994,7 +994,7 @@
    }
   },
   {
-   "durata": 5,
+   "durata": 6.0,
    "kicker": "E oggi?",
    "titolo": "La BCE rialza",
    "testo": "Dal 23 dicembre il tasso BCE è al 2,75%. I mutui variabili erano già risaliti al 3,48% a ottobre.",
@@ -1017,7 +1017,7 @@
    }
   },
   {
-   "durata": 6,
+   "durata": 9.03,
    "kicker": "Quando accendere un mutuo",
    "titolo": "Quando la BCE taglia, tutta la catena scende",
    "testo": "BCE giù, Euribor giù, rata giù: è il momento in cui un mutuo costa meno. Ma solo se valgono due regole:\n① hai da parte il fondo per le emergenze;\n② la rata resta entro un terzo del reddito netto, così ti restano almeno i 2/3 per vivere.",
@@ -1028,7 +1028,7 @@
    ]
   },
   {
-   "durata": 6.5,
+   "durata": 10.57,
    "kicker": "E se hai dei risparmi in più?",
    "titolo": "Non sempre conviene usarli per abbassare il mutuo",
    "testo": "Oltre al fondo emergenze, confronta il tasso che paghi con quanto quei soldi potrebbero rendere investiti a lungo termine, per esempio in un ETF azionario globale (tutto il mondo).\n\nIn passato, su periodi lunghi, un investimento così ha spesso reso più del tasso di un mutuo come quello di oggi. Non è garantito: in alcuni anni si perde anche molto.",

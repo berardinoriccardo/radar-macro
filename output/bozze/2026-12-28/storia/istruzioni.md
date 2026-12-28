@@ -1,6 +1,6 @@
 # Storia Instagram · Lezione lampo sui mutui (28/12/2026) · @greghoweinforma
 
-File: storia.mp4 (45 secondi, 1080x1920, una sola storia). In alternativa le 9 immagini scena-01…09.png come storie in sequenza.
+File: storia_con_voce.mp4 (58 secondi, con il parlato; storia.mp4 è la stessa senza audio, 1080x1920, una sola storia). In alternativa le 9 immagini scena-01…09.png come storie in sequenza.
 Lo schema: domanda all'inizio, il grafico si disegna un pezzo alla volta, la rata del 2023 si scopre solo a metà, la regola pratica alla fine.
 
 | Tempo | Scena | Cosa si vede | Sticker da aggiungere in Instagram |
@@ -17,3 +17,21 @@ Lo schema: domanda all'inizio, il grafico si disegna un pezzo alla volta, la rat
 
 Il video non ha audio: se vuoi aggiungi una musica dalla libreria di Instagram.
 Fonti: BCE (tasso sui depositi, Euribor 3 mesi, tassi sui nuovi mutui casa a tasso variabile in Italia fino a ottobre 2026). Rate calcolate per un mutuo da 150.000 € in 25 anni. Non è consulenza finanziaria.
+
+## Parlato
+
+In storia_con_voce.mp4 c'è una voce sintetica italiana. Se vuoi registrarla tu (rende molto di più), leggi questo copione: ogni frase dura quanto la sua scena. Poi in Instagram usa "Voce fuori campo" sul video senza audio (storia.mp4), oppure mandami la registrazione e la monto io.
+
+| Tempo | Scena | Cosa dire |
+|---|---|---|
+| 0:00-0:07 | 1 | Nel duemilaventuno il tuo mutuo costava cinquecentottantasette euro al mese. Due anni dopo? Te lo dico alla fine. |
+| 0:07-0:12 | 2 | Tutto parte dalla BCE: muove l'Euribor, e l'Euribor muove il tuo mutuo. |
+| 0:12-0:18 | 3 | Dicembre duemilaventuno: BCE sotto zero, mutui all'uno virgola tre. Soldi quasi gratis. |
+| 0:18-0:23 | 4 | Poi i prezzi corrono e la BCE sale al quattro per cento. E la tua rata? |
+| 0:23-0:28 | 5 | Ottocentottantasei euro al mese. Quasi trecento euro in più. |
+| 0:28-0:33 | 6 | Nel duemilaventicinque la BCE taglia: rata a settecentodiciassette euro. |
+| 0:33-0:39 | 7 | Oggi la BCE risale. Con i tassi di ottobre, la rata è settecentoquarantanove euro. |
+| 0:39-0:48 | 8 | Il momento giusto? Quando la BCE taglia e tutta la catena scende. Ma prima: fondo per le emergenze, e rata entro un terzo del reddito. |
+| 0:48-0:58 | 9 | Hai risparmi in più? Prima di abbassare il mutuo, confronta il suo tasso con quanto potrebbero rendere investiti a lungo termine. Non è garantito, ma il conto va fatto. |
+
+Nota: i tempi della tabella in alto si riferiscono alla prima versione da 45 secondi; quelli qui sopra sono i tempi del video con la voce.
