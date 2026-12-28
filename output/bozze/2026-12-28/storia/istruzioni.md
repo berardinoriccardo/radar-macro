@@ -1,6 +1,6 @@
 # Storia Instagram · Lezione lampo sui mutui (28/12/2026) · @greghoweinforma
 
-File: storia_voce_nicola.mp4 (58 secondi, voce maschile) o storia_voce_sara.mp4 (56 secondi, voce femminile); storia.mp4 è la stessa senza audio, 1080x1920, una sola storia). In alternativa le 9 immagini scena-01…09.png come storie in sequenza.
+File: storia_voce.mp4 (59 secondi, con voce italiana); storia.mp4 è la stessa senza audio, 1080x1920, una sola storia). In alternativa le 9 immagini scena-01…09.png come storie in sequenza.
 Lo schema: domanda all'inizio, il grafico si disegna un pezzo alla volta, la rata del 2023 si scopre solo a metà, la regola pratica alla fine.
 
 | Tempo | Scena | Cosa si vede | Sticker da aggiungere in Instagram |
@@ -20,18 +20,18 @@ Fonti: BCE (tasso sui depositi, Euribor 3 mesi, tassi sui nuovi mutui casa a tas
 
 ## Parlato
 
-Voce neurale italiana (Kokoro, generata offline con strumenti/voce.py). Pronuncia controllata frase per frase con un riconoscimento vocale. Se preferisci registrarla tu, leggi questo copione su storia.mp4 con "Voce fuori campo" di Instagram, oppure mandami l'audio e lo monto io.
+Voce italiana naturale generata con Chatterbox Multilingual (Resemble AI, licenza MIT, uso commerciale consentito), a partire dal campione di voce italiana ufficiale della sua demo. Script: strumenti/voce.py. Ogni frase è controllata con un riconoscimento vocale. Se vuoi usare la TUA voce: registra 10 secondi puliti, mandameli e la voce delle storie diventa la tua.
 
-| Tempo (voce Nicola) | Scena | Cosa dire |
+| Tempo | Scena | Cosa dice |
 |---|---|---|
 | 0:00-0:07 | 1 | Nel duemilaventuno il tuo mutuo costava cinquecentottantasette euro al mese. Due anni dopo? Te lo dico alla fine. |
-| 0:07-0:12 | 2 | Tutto parte dalla BCE: muove l'Euribor, e l'Euribor muove il tuo mutuo. |
-| 0:12-0:19 | 3 | Dicembre duemilaventuno. La BCE è sotto zero, e i mutui sono all'uno virgola tre per cento. Soldi quasi gratis. |
-| 0:19-0:24 | 4 | Poi i prezzi corrono e la BCE sale al quattro per cento. E la tua rata? |
-| 0:24-0:29 | 5 | Ottocentottantasei euro al mese. Quasi trecento euro in più. |
-| 0:29-0:34 | 6 | Nel duemilaventicinque la BCE taglia: rata a settecentodiciassette euro. |
-| 0:34-0:39 | 7 | Oggi la BCE risale. Con i tassi di ottobre, la rata è settecentoquarantanove euro. |
-| 0:39-0:48 | 8 | Il momento giusto? Quando la BCE taglia e tutta la catena scende. Ma prima: fondo per le emergenze, e rata entro un terzo del reddito. |
-| 0:48-0:58 | 9 | Hai risparmi in più? Prima di abbassare il mutuo, confronta il suo tasso con quanto potrebbero rendere investiti a lungo termine. Non è garantito, ma il conto va fatto. |
+| 0:07-0:13 | 2 | Tutto parte dalla BCE: muove l'Euribor, e l'Euribor muove il tuo mutuo. |
+| 0:13-0:20 | 3 | Dicembre duemilaventuno. La BCE è sotto zero, e i mutui sono all'uno virgola tre per cento. Soldi quasi gratis. |
+| 0:20-0:25 | 4 | Poi i prezzi corrono, e la BCE sale al quattro per cento. E la tua rata? |
+| 0:25-0:29 | 5 | Ottocentottantasei euro al mese. Quasi trecento euro in più. |
+| 0:29-0:35 | 6 | Nel duemilaventicinque la BCE taglia, e la rata scende a settecentodiciassette euro. |
+| 0:35-0:41 | 7 | Oggi la BCE risale. Con i tassi di ottobre, la rata è settecentoquarantanove euro. |
+| 0:41-0:49 | 8 | Il momento giusto? Quando la BCE taglia, e tutta la catena scende. Ma prima, due regole: un fondo per le emergenze, e una rata entro un terzo del reddito. |
+| 0:49-0:58 | 9 | Hai risparmi in più? Prima di abbassare il mutuo, confronta il suo tasso con quanto potrebbero rendere investiti a lungo termine. Non è garantito, ma il conto va fatto. |
 
 Nota: i tempi della tabella in alto sono quelli della versione muta da 45 secondi.
