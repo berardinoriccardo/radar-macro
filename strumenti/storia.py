@@ -68,6 +68,7 @@ function disegna(scena, fino, valoreBox) {
   document.getElementById('h').textContent = scena.titolo || '';
   document.getElementById('t').textContent = scena.testo || '';
   document.getElementById('gr').textContent = scena.grande || '';
+  const gr = document.getElementById('gr'); gr.style.top = (scena.grande_top || 820) + 'px'; gr.style.fontSize = (scena.grande_dim || 120) + 'px';
   const g = document.getElementById('g'), leg = document.getElementById('leg'), cat = document.getElementById('cat');
   cat.innerHTML = (scena.catena || []).map((c,i)=>`<div style="background:${['#1f4fe0','#d98e04','#d1323b'][i%3]}">${esc(c)}</div>`).join('<span>↓</span>');
   if (fino == null) { g.innerHTML=''; leg.innerHTML=''; }
