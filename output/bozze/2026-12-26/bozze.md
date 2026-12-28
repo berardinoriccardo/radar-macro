@@ -1,5 +1,7 @@
 # Recap settimanale 21-24 dicembre 2026 · @greghoweinforma
 
+Stato: APPROVATA dall'utente il 28 dicembre 2026 (testo pulito in approvati.md).
+
 Nota interna (da non pubblicare): settimana corta (24 mezza giornata, 25 Borsa chiusa). Dati disponibili: S&P 500, VIX e spread high yield fino a mercoledì 23/12 (FRED); euro/dollaro e tasso BCE fino a giovedì 24/12 (BCE). Il confronto è con venerdì 18/12. Le lezioni del 24 e del 25 sono ancora in attesa di approvazione: se non le pubblichi prima del recap, toglile dall'elenco qui sotto.
 
 ## Bozza 1 · Recap della settimana (immagine: recap-settimana.png)

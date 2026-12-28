@@ -1,5 +1,7 @@
 # Bozze del 25 dicembre 2026 · @greghoweinforma
 
+Stato: APPROVATA dall'utente il 28 dicembre 2026 (testo pulito in approvati.md).
+
 Nota interna (da non pubblicare): oggi nessuna bozza-notizia. I dati macro non sono cambiati (cicli e scenari uguali, nessun nuovo dato su inflazione, lavoro o tassi); Wall Street è chiusa per Natale. I numeri del VIX sono in vix_giornaliero.csv (FRED, VIXCLS, dati giornalieri dal 1990 al 23/12); S&P 500 da FRED (SP500).
 
 ## Bozza 1 · Lezione lampo n.10: il VIX, "indice della paura" (immagine: 1-lezione-vix.png)

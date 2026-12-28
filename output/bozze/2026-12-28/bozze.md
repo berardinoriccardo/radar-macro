@@ -1,5 +1,7 @@
 # Bozze del 28 dicembre 2026 · @greghoweinforma
 
+Stato: APPROVATA dall'utente il 28 dicembre 2026 (testo pulito in approvati.md).
+
 Nota interna (da non pubblicare): oggi nessuna bozza-notizia. Cicli e scenari sono gli stessi e non ci sono nuovi dati su inflazione, lavoro o tassi. FRED non ha ancora i dati di Borsa del 24/12: l'ultimo resta il 23/12. I dati della lezione vengono dalla BCE (dati_bce.json): tasso sui depositi, Euribor 3 mesi (media mensile, fino a novembre 2026) e tasso sui nuovi mutui casa a tasso variabile in Italia (serie MIR, fino a ottobre 2026). Le rate sono calcolate con la formula classica del mutuo alla francese (150.000 €, 25 anni).
 
 ## Bozza 1 · Lezione lampo n.11: come i tassi della BCE arrivano al tuo mutuo (immagine: 1-lezione-mutuo.png)
