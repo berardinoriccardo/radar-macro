@@ -18,9 +18,10 @@ Nota interna (da non pubblicare): oggi nessuna bozza-notizia. Cicli e scenari so
 Cosa è successo dal 2021, in Italia [BCE]:
 • Dicembre 2021: tasso BCE a −0,50%, nuovi mutui variabili all'1,32%.
 • Novembre 2023: tasso BCE al 4%, nuovi mutui variabili al 5,10%, il massimo.
+• 2025: la BCE taglia i tassi dal 3% di gennaio al 2% di giugno. I mutui variabili seguono: dal 3,82% di febbraio al 3,07% di luglio, e chiudono l'anno al 3,21% (dicembre).
 • Ottobre 2026: nuovi mutui variabili al 3,48%. Dal 23 dicembre il tasso BCE è al 2,75%.
 
-💶 In parole semplici: per un mutuo variabile da 150.000 € in 25 anni, la rata sarebbe di circa 587 € al mese con il tasso di dicembre 2021, 886 € con quello di novembre 2023 e 749 € con quello di ottobre 2026. Se il tasso del mutuo salisse dello 0,25% come quello della BCE, sarebbero circa 20 € in più al mese.
+💶 In parole semplici: per un mutuo variabile da 150.000 € in 25 anni, la rata sarebbe di circa 587 € al mese con il tasso di dicembre 2021, 886 € con quello di novembre 2023, 717 € con quello di luglio 2025 e 749 € con quello di ottobre 2026. Se il tasso del mutuo salisse dello 0,25% come quello della BCE, sarebbero circa 20 € in più al mese.
 
 💡 Pilastro debiti: prima di scegliere tra fisso e variabile, chiediti quanto potrebbe salire la rata e se il tuo bilancio familiare lo reggerebbe. Il variabile costa meno quando i tassi scendono, ma il rischio di un rialzo lo porti tu.
 
@@ -35,7 +36,7 @@ Contenuto informativo, non è consulenza finanziaria.
 **Versione breve (X)**
 
 BCE → Euribor → mutuo variabile.
-Dic 2021: BCE −0,50%, mutui variabili 1,32%. Nov 2023: BCE 4%, mutui 5,10%. Ott 2026: mutui 3,48%; BCE 2,75% dal 23/12.
-150.000 € in 25 anni: da 587 a 886 €, oggi 749 € al mese.
+Dic 2021: BCE −0,50%, mutui 1,32%. Nov 2023: BCE 4%, mutui 5,10%. Lug 2025: BCE 2%, mutui 3,07%. Ott 2026: mutui 3,48%; BCE ora 2,75%.
+Rata su 150.000 €/25 anni: 587, 886, 717, oggi 749 €.
 Non è consulenza finanziaria.
 @greghoweinforma

@@ -901,7 +901,17 @@
      "testo": "Nov 2023: mutuo 5,10%\nBCE al 4%: il picco",
      "colore": "#d1323b",
      "pos": [
-      0.36,
+      0.2,
+      0.2
+     ]
+    },
+    {
+     "data": "2025-07",
+     "valore": 3.07,
+     "testo": "Lug 2025: mutuo 3,07%\nBCE taglia fino al 2%",
+     "colore": "#0f8f7e",
+     "pos": [
+      0.72,
       0.2
      ]
     },
@@ -920,6 +930,6 @@
  ],
  "spiegazione": {
   "titolo": "In parole semplici",
-  "testo": "Mutuo variabile da 150.000 € in 25 anni: rata di circa 587 € con il tasso di dicembre 2021, 886 € a novembre 2023, 749 € a ottobre 2026."
+  "testo": "Mutuo variabile da 150.000 € in 25 anni, rata al mese: 587 € (dic 2021), 886 € (nov 2023), 717 € (lug 2025), 749 € (ott 2026)."
  }
 }
