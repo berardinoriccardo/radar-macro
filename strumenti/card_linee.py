@@ -3,7 +3,7 @@
 Uso: python3 strumenti/card_linee.py spec.json uscita.png
 
 La specifica contiene: testata, data, titolo, sottotitolo, fonti, e "pannelli": una lista di
-{"titolo", "unita", "decimali", "zero" (bool), "etichette": "anno"|"mese" (trimestri)|"ogni_mese", "riferimenti": [{"valore", "testo"}], "ymax" (tetto facoltativo), "ytop" (asse più alto, per fare spazio ai fumetti), "tema" e "decorazioni" nella specifica (es. "natale": colori, cappello di Babbo Natale e alberello), "serie": [{"nome", "colore", "dati": [[data, valore], ...]}]}.
+{"titolo", "unita", "decimali", "zero" (bool), "etichette": "anno"|"mese" (trimestri)|"ogni_mese", "riferimenti": [{"valore", "testo"}], "ymax" (tetto facoltativo), "ytop" (asse più alto, per fare spazio ai fumetti), "passo_mesi" (3 per dati trimestrali: la linea non si interrompe tra un trimestre e l'altro), "tema" e "decorazioni" nella specifica (es. "natale": colori, cappello di Babbo Natale e alberello), "serie": [{"nome", "colore", "dati": [[data, valore], ...]}]}.
 Facoltativi, per rendere la card più esplicativa:
 - nel pannello "riempi_tra": {"serie": [i, j], "sopra": colore, "sotto": colore, "etichetta_sopra", "etichetta_sotto"}
   colora lo spazio tra due linee (es. tasso BCE e inflazione: verde se il tasso è sopra, rosso se è sotto);
@@ -117,7 +117,7 @@ def pannello(pn, larg, alt):
         a, b = (dict(pn['serie'][i]['dati']) for i in rt['serie'])
         comuni = [d for d in date if d in a and d in b]
         for d0, d1 in zip(comuni, comuni[1:]):
-            if idx[d1] - idx[d0] > 1:
+            if idx[d1] - idx[d0] > pn.get('passo_mesi', 1):
                 continue
             col = rt['sopra'] if (a[d0] + a[d1]) >= (b[d0] + b[d1]) else rt['sotto']
             pts = f"{x(d0):.1f},{y(a[d0]):.1f} {x(d1):.1f},{y(a[d1]):.1f} {x(d1):.1f},{y(b[d1]):.1f} {x(d0):.1f},{y(b[d0]):.1f}"
@@ -125,7 +125,7 @@ def pannello(pn, larg, alt):
     for s in pn['serie']:
         pezzi, prec = [[]], None
         for d, v in s['dati']:             # dati mensili: la linea si interrompe dove manca un mese
-            if prec and len(d) == 7 and (int(d[:4]) * 12 + int(d[5:7])) - (int(prec[:4]) * 12 + int(prec[5:7])) > 1:
+            if prec and len(d) == 7 and (int(d[:4]) * 12 + int(d[5:7])) - (int(prec[:4]) * 12 + int(prec[5:7])) > pn.get('passo_mesi', 1):
                 pezzi.append([])
             pezzi[-1].append(f"{x(d):.1f},{y(v):.1f}"); prec = d
         for pz in pezzi:
