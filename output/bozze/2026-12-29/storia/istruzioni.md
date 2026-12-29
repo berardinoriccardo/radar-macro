@@ -1,9 +1,9 @@
 # Storia Instagram · Lezione lampo sul PIL (29/12/2026) · @greghoweinforma
 
-File: storia_voce.mp4 (58 secondi, 1080x1920, con voce italiana); storia.mp4 è la stessa senza audio. In alternativa le 9 immagini scena-01…09.png come storie in sequenza.
+File: storia.mp4 (58 secondi, 1080x1920, muta: la voce la aggiungi con la sintesi vocale di Meta seguendo copione_voce.md). In alternativa le 9 immagini scena-01…09.png come storie in sequenza.
 Schema: domanda all'inizio (−7,4% nel 2020: cosa c'entra con il tuo stipendio?), il grafico del PIL USA si disegna un pezzo alla volta (2009, 2020, 2021, oggi), poi perché ti riguarda e la conclusione con i 4 pilastri.
 
-| Tempo | Scena | Titolo | Cosa dice la voce |
+| Tempo | Scena | Titolo | Cosa dice la voce (prima versione) |
 |---|---|---|---|
 | 0:00-0:07 | 1 | Nel 2020 l'economia americana si è ristretta del 7,4% | Nel duemilaventi l'economia americana si è ristretta del sette virgola quattro per cento. Cosa c'entra con il tuo stipendio? Te lo dico alla fine. |
 | 0:07-0:14 | 2 | Cos'è il PIL | Il PIL è il valore di tutto quello che un Paese produce: auto, case, perfino il caffè al bar. Già tolto l'aumento dei prezzi. |
@@ -16,5 +16,5 @@ Schema: domanda all'inizio (−7,4% nel 2020: cosa c'entra con il tuo stipendio?
 | 0:47-0:58 | 9 | Preparati quando l'economia cresce, non quando cade | Quindi preparati quando le cose vanno bene. Un fondo per le emergenze, niente rate al limite, niente vendite nel panico, e un piano a lungo termine. Il ciclo passa, il piano resta. |
 
 Sticker facoltativi in Instagram: alla scena 1 un quiz "Quanto è sceso il PIL USA nel 2020?" (−2% / −7,4% / −15%, giusta −7,4%); alla scena 9 lo sticker "Salva".
-Voce: Chatterbox Multilingual (licenza MIT) con il campione di voce italiana della sua demo, frasi controllate con un riconoscimento vocale. Quando mandi la tua registrazione, la voce diventa la tua.
+Voce: sintesi vocale di Meta nell'editor di Instagram/Facebook, frase per frase (copione_voce.md, con i tempi; parlato.srt per i sottotitoli).
 Fonti: U.S. BEA (PIL reale degli Stati Uniti), via FRED, fino a luglio-settembre 2026. Non è consulenza finanziaria.

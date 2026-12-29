@@ -1,5 +1,12 @@
 # Storie con voce (formula scelta dall'utente il 28-29/12/2026)
 
+VOCE (scelta dell'utente il 29/12): la storia si consegna MUTA (storia.mp4) con il copione per la sintesi vocale di Meta,
+che l'utente aggiunge nell'editor di Instagram/Facebook. Flusso: scrivi parlato.json (una frase per scena, numeri in cifre),
+poi python3 strumenti/copione.py spec.json parlato.json cartella --durate, poi python3 strumenti/storia.py spec.json cartella.
+Consegna: storia.mp4, copione_voce.md, parlato.srt. Le voci sintetiche open source (Chatterbox, sotto) restano solo
+come riserva o per clonare la voce dell'utente se manda una registrazione.
+
+
 Ogni lezione lampo si prepara anche come storia Instagram 1080x1920, con più scene mentre la voce spiega:
 1. aggancio: una domanda o un numero forte, la risposta "alla fine";
 2. il concetto in parole semplici (catena o testo grande);

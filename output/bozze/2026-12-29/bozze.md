@@ -4,7 +4,7 @@ Stato: in attesa di approvazione.
 
 Nota interna (da non pubblicare): oggi nessuna bozza-notizia. Cicli, scenari e tassi delle 5 economie sono gli stessi di ieri; cambiano solo di pochi centesimi la curva USA (+0,18), quella dell'Eurozona (+0,26) e lo spread high yield USA (3,65). Verifica: 34 serie OK, 4 in attenzione, 2 respinte (inflazione Giappone ed Eurozona core, dati vecchi), doppia fonte 9 su 10. Per la lezione uso solo il PIL USA (U.S. BEA via FRED, fino a luglio-settembre 2026): il PIL dell'Eurozona nella banca dati BCE si ferma a gennaio-marzo 2026 ed è in "attenzione" per freschezza, quindi lo lascio fuori.
 
-## Bozza 1 · Lezione lampo n.12: il PIL, cosa misura e come si legge la crescita (storia con voce: storia/storia_voce.mp4; immagine per il post: 1-lezione-pil.png)
+## Bozza 1 · Lezione lampo n.12: il PIL, cosa misura e come si legge la crescita (storia muta per la voce di Meta: storia/storia.mp4 + storia/copione_voce.md; immagine per il post: 1-lezione-pil.png)
 
 **Versione lunga (Instagram, LinkedIn, Facebook)**
 
