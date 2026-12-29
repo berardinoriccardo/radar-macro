@@ -12,6 +12,7 @@ Regole:
 - Immagine: segue guida_stile_immagini.md (titolo che spiega, colori verde/rosso, fumetti sui momenti chiave,
   riquadro "In parole semplici"). Di norma una card dedicata con strumenti/card_linee.py o strumenti/card_numeri.py;
   il "Grafico:" indicato per ogni argomento dice quali dati mostrare. Rileggerla sempre prima di proporla.
+- Formato storia (scelto dall'utente il 29/12/2026): la lezione si prepara ANCHE come storia con voce, più scene mentre la voce spiega e conclusione su come comportarsi secondo i 4 pilastri. Regole e comandi in strumenti/LEGGIMI_storie.md.
 - Solo numeri presenti nei dati verificati. Le spiegazioni di concetto non devono inventare cifre.
 - Dopo l'uso, l'argomento passa in "Fatte" con la data. L'utente può aggiungere, togliere o riordinare gli argomenti.
 

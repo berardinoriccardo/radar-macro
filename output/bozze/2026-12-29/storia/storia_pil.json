@@ -1,0 +1,508 @@
+{
+ "marchio": "Lezione lampo · PIL",
+ "fonti": "U.S. BEA (PIL reale degli Stati Uniti, crescita rispetto allo stesso trimestre dell'anno prima), via FRED, fino a luglio-settembre 2026",
+ "grafico": {
+  "da": "2005-01",
+  "a": "2026-12",
+  "ymin": -10,
+  "ymax": 15,
+  "unita": "%",
+  "passo": 5,
+  "passo_anni": 5,
+  "serie": [
+   {
+    "nome": "PIL reale USA, crescita in un anno",
+    "colore": "#1f4fe0",
+    "dati": [
+     [
+      "2005-01",
+      3.91
+     ],
+     [
+      "2005-04",
+      3.62
+     ],
+     [
+      "2005-07",
+      3.45
+     ],
+     [
+      "2005-10",
+      2.97
+     ],
+     [
+      "2006-01",
+      3.21
+     ],
+     [
+      "2006-04",
+      2.97
+     ],
+     [
+      "2006-07",
+      2.33
+     ],
+     [
+      "2006-10",
+      2.63
+     ],
+     [
+      "2007-01",
+      1.58
+     ],
+     [
+      "2007-04",
+      1.93
+     ],
+     [
+      "2007-07",
+      2.37
+     ],
+     [
+      "2007-10",
+      2.13
+     ],
+     [
+      "2008-01",
+      1.39
+     ],
+     [
+      "2008-04",
+      1.38
+     ],
+     [
+      "2008-07",
+      0.27
+     ],
+     [
+      "2008-10",
+      -2.54
+     ],
+     [
+      "2009-01",
+      -3.23
+     ],
+     [
+      "2009-04",
+      -3.98
+     ],
+     [
+      "2009-07",
+      -3.13
+     ],
+     [
+      "2009-10",
+      0.11
+     ],
+     [
+      "2010-01",
+      1.75
+     ],
+     [
+      "2010-04",
+      2.91
+     ],
+     [
+      "2010-07",
+      3.34
+     ],
+     [
+      "2010-10",
+      2.78
+     ],
+     [
+      "2011-01",
+      2.04
+     ],
+     [
+      "2011-04",
+      1.74
+     ],
+     [
+      "2011-07",
+      0.94
+     ],
+     [
+      "2011-10",
+      1.54
+     ],
+     [
+      "2012-01",
+      2.64
+     ],
+     [
+      "2012-04",
+      2.4
+     ],
+     [
+      "2012-07",
+      2.57
+     ],
+     [
+      "2012-10",
+      1.55
+     ],
+     [
+      "2013-01",
+      1.7
+     ],
+     [
+      "2013-04",
+      1.52
+     ],
+     [
+      "2013-07",
+      2.24
+     ],
+     [
+      "2013-10",
+      3.01
+     ],
+     [
+      "2014-01",
+      1.65
+     ],
+     [
+      "2014-04",
+      2.69
+     ],
+     [
+      "2014-07",
+      3.06
+     ],
+     [
+      "2014-10",
+      2.69
+     ],
+     [
+      "2015-01",
+      3.97
+     ],
+     [
+      "2015-04",
+      3.28
+     ],
+     [
+      "2015-07",
+      2.45
+     ],
+     [
+      "2015-10",
+      2.12
+     ],
+     [
+      "2016-01",
+      1.79
+     ],
+     [
+      "2016-04",
+      1.49
+     ],
+     [
+      "2016-07",
+      1.81
+     ],
+     [
+      "2016-10",
+      2.18
+     ],
+     [
+      "2017-01",
+      2.09
+     ],
+     [
+      "2017-04",
+      2.33
+     ],
+     [
+      "2017-07",
+      2.41
+     ],
+     [
+      "2017-10",
+      2.99
+     ],
+     [
+      "2018-01",
+      3.33
+     ],
+     [
+      "2018-04",
+      3.3
+     ],
+     [
+      "2018-07",
+      3.13
+     ],
+     [
+      "2018-10",
+      2.13
+     ],
+     [
+      "2019-01",
+      1.93
+     ],
+     [
+      "2019-04",
+      2.24
+     ],
+     [
+      "2019-07",
+      2.8
+     ],
+     [
+      "2019-10",
+      3.35
+     ],
+     [
+      "2020-01",
+      1.36
+     ],
+     [
+      "2020-04",
+      -7.4
+     ],
+     [
+      "2020-07",
+      -1.36
+     ],
+     [
+      "2020-10",
+      -0.92
+     ],
+     [
+      "2021-01",
+      1.92
+     ],
+     [
+      "2021-04",
+      12.56
+     ],
+     [
+      "2021-07",
+      5.27
+     ],
+     [
+      "2021-10",
+      5.82
+     ],
+     [
+      "2022-01",
+      3.98
+     ],
+     [
+      "2022-04",
+      2.34
+     ],
+     [
+      "2022-07",
+      2.23
+     ],
+     [
+      "2022-10",
+      1.23
+     ],
+     [
+      "2023-01",
+      2.33
+     ],
+     [
+      "2023-04",
+      2.74
+     ],
+     [
+      "2023-07",
+      3.18
+     ],
+     [
+      "2023-10",
+      3.42
+     ],
+     [
+      "2024-01",
+      2.93
+     ],
+     [
+      "2024-04",
+      3.29
+     ],
+     [
+      "2024-07",
+      2.95
+     ],
+     [
+      "2024-10",
+      2.64
+     ],
+     [
+      "2025-01",
+      2.31
+     ],
+     [
+      "2025-04",
+      2.42
+     ],
+     [
+      "2025-07",
+      2.6
+     ],
+     [
+      "2025-10",
+      2.05
+     ],
+     [
+      "2026-01",
+      2.64
+     ],
+     [
+      "2026-04",
+      2.19
+     ],
+     [
+      "2026-07",
+      2.28
+     ]
+    ]
+   }
+  ]
+ },
+ "scene": [
+  {
+   "kicker": "Il numero che decide il tuo lavoro",
+   "titolo": "Nel 2020 l'economia americana si è ristretta del 7,4%",
+   "testo": "Cosa vuol dire, e cosa c'entra con il tuo stipendio? Te lo dico alla fine 👀",
+   "grande": "−7,4%",
+   "durata": 7.56
+  },
+  {
+   "kicker": "Prima di tutto",
+   "titolo": "Cos'è il PIL",
+   "testo": "È il valore di tutto quello che un Paese produce: auto, case, perfino il caffè al bar. Si guarda già tolto l'aumento dei prezzi (PIL \"reale\").",
+   "catena": [
+    "Auto, case, servizi",
+    "Sommati in un anno",
+    "= PIL"
+   ],
+   "durata": 7.08
+  },
+  {
+   "kicker": "Come si legge",
+   "titolo": "Sopra zero si cresce, sotto ci si restringe",
+   "testo": "Si confronta con lo stesso periodo dell'anno prima. Prima del 2008, negli USA, si cresce quasi sempre.",
+   "fino": "2007-10",
+   "durata": 5.66
+  },
+  {
+   "kicker": "2009",
+   "titolo": "La crisi finanziaria",
+   "testo": "Le banche si bloccano, le aziende tagliano. Il PIL va sotto zero.",
+   "fino": "2009-04",
+   "fumetti": [
+    {
+     "data": "2009-04",
+     "valore": -3.98,
+     "testo": "Apr-giu 2009\n−4,0%",
+     "colore": "#d1323b",
+     "dx": 170,
+     "dy": -30
+    }
+   ],
+   "riquadro": {
+    "etichetta": "Crescita in un anno",
+    "valore": "−4,0%",
+    "nota": "L'economia produce meno di un anno prima.",
+    "colore": "#d1323b"
+   },
+   "durata": 4.02
+  },
+  {
+   "kicker": "2020",
+   "titolo": "Il Covid ferma tutto",
+   "testo": "Negozi chiusi, fabbriche ferme: il calo più forte degli ultimi vent'anni.",
+   "fino": "2020-04",
+   "fumetti": [
+    {
+     "data": "2020-04",
+     "valore": -7.4,
+     "testo": "Apr-giu 2020\n−7,4%",
+     "colore": "#d1323b",
+     "dx": -330,
+     "dy": -40
+    }
+   ],
+   "riquadro": {
+    "etichetta": "Crescita in un anno",
+    "valore": "−7,4%",
+    "nota": "Il crollo.",
+    "colore": "#d1323b"
+   },
+   "durata": 5.87
+  },
+  {
+   "kicker": "2021",
+   "titolo": "Il rimbalzo",
+   "testo": "Si riparte, e il confronto con il crollo di un anno prima gonfia il numero: è l'effetto base.",
+   "fino": "2021-04",
+   "fumetti": [
+    {
+     "data": "2021-04",
+     "valore": 12.56,
+     "testo": "Apr-giu 2021\n+12,6%",
+     "colore": "#0f8f7e",
+     "dx": -320,
+     "dy": -20
+    }
+   ],
+   "riquadro": {
+    "etichetta": "Crescita in un anno",
+    "valore": "+12,6%",
+    "nota": "Effetto base: si confronta con il punto più basso.",
+    "colore": "#0f8f7e"
+   },
+   "durata": 5.91
+  },
+  {
+   "kicker": "E oggi?",
+   "titolo": "Una crescita normale",
+   "testo": "Luglio-settembre 2026: +2,3%.",
+   "fino": "2026-12",
+   "fumetti": [
+    {
+     "data": "2026-07",
+     "valore": 2.28,
+     "testo": "Oggi\n+2,3%",
+     "colore": "#0f8f7e",
+     "dx": -430,
+     "dy": 50
+    }
+   ],
+   "riquadro": {
+    "etichetta": "Ogni 100 € prodotti un anno fa",
+    "valore": "102,30 € oggi",
+    "nota": "Già tolto l'aumento dei prezzi.",
+    "colore": "#0f8f7e"
+   },
+   "durata": 4.49
+  },
+  {
+   "kicker": "Perché ti riguarda",
+   "titolo": "Quando il PIL scende, il primo a soffrire è il lavoro",
+   "testo": "Le aziende vendono meno, assumono meno, a volte licenziano. Non succede spesso, ma succede all'improvviso.",
+   "catena": [
+    "PIL ↓",
+    "Vendite ↓",
+    "Posti di lavoro ↓"
+   ],
+   "durata": 7.27
+  },
+  {
+   "kicker": "Come comportarti · i 4 pilastri",
+   "titolo": "Preparati quando l'economia cresce, non quando cade",
+   "testo": "① Protezione: un fondo per le emergenze da 3 a 6 mesi di spese.\n② Debiti: niente rate al limite, il reddito può calare.\n③ Investimenti: non vendere nel panico. Dopo il 2009 e il 2020 il PIL è tornato a crescere.\n④ Pianificazione: obiettivi a lungo termine. Il ciclo passa, il piano resta.",
+   "grande": "Il ciclo passa,\nil piano resta.",
+   "grande_top": 1250,
+   "grande_dim": 96,
+   "durata": 10.62
+  }
+ ]
+}

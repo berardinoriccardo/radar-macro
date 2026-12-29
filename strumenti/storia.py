@@ -7,7 +7,7 @@ Produce nella cartella: storia.mp4 (video unico, da caricare come una storia) e 
 
 spec.json:
 {"marchio": "Lezione lampo", "fonti": "...",
- "grafico": {"da": "2021-01", "a": "2026-12", "ymin": -1, "ymax": 6, "unita": "%",
+ "grafico": {"da": "2021-01", "a": "2026-12", "ymin": -1, "ymax": 6, "unita": "%", "passo": 2 (righe orizzontali), "passo_anni": 1 (anni sull'asse),
              "serie": [{"nome", "colore", "dati": [[mese, valore], ...]}]},
  "scene": [{"durata": secondi, "kicker", "titolo", "testo",
             "fino": "AAAA-MM" (fin dove si vede il grafico; assente = niente grafico),
@@ -74,10 +74,11 @@ function disegna(scena, fino, valoreBox) {
   if (fino == null) { g.innerHTML=''; leg.innerHTML=''; }
   else {
     let s = '';
-    for (let v = Math.ceil(G.ymin/2)*2; v <= G.ymax; v += 2)
+    const P = G.passo || 2;
+    for (let v = Math.ceil(G.ymin/P)*P; v <= G.ymax; v += P)
       s += `<line x1="${X0}" x2="${X1}" y1="${y(v)}" y2="${y(v)}" stroke="${v==0?'#11151c':'#e5e7eb'}" stroke-width="${v==0?2:1.5}"/>`
          + `<text x="${X1+14}" y="${y(v)+9}" font-size="26" fill="#5b6472">${v}${G.unita}</text>`;
-    for (const m of mesi) if (m.endsWith('-01')) s += `<text x="${x(ix(m))}" y="${H-4}" font-size="26" fill="#5b6472" text-anchor="${ix(m)==0?'start':'middle'}">${m.slice(0,4)}</text>`;
+    for (const m of mesi) if (m.endsWith('-01') && (+m.slice(0,4) - +mesi[0].slice(0,4)) % (G.passo_anni || 1) == 0) s += `<text x="${x(ix(m))}" y="${H-4}" font-size="26" fill="#5b6472" text-anchor="${ix(m)==0?'start':'middle'}">${m.slice(0,4)}</text>`;
     let legenda = '';
     for (const se of G.serie) {
       const pts = se.dati.filter(d => ix(d[0]) >= 0 && ix(d[0]) <= fino);
