@@ -1,6 +1,6 @@
 # Bozze del 30 dicembre 2026 · @greghoweinforma
 
-Stato: in attesa di approvazione.
+Stato: APPROVATA dall'utente il 30 dicembre 2026 (testo pulito in approvati.md). Voce e stile della storia rifatti dall'utente con Muse di Meta.
 
 Nota interna (da non pubblicare): oggi nessuna bozza-notizia. Cicli, scenari e tassi delle 5 economie sono uguali a ieri; si muovono di poco la curva USA (+0,18), quella dell'Eurozona (+0,26), lo spread high yield USA (3,64) e il bilancio BCE (−3,4% in 12 mesi, da −4,2%). Verifica: 34 serie OK, 4 in attenzione, 2 respinte (inflazione del Giappone e inflazione core dell'Eurozona, dati vecchi), doppia fonte 9 su 10. Cambio: medie mensili BCE dal 2005; ultimo dato giornaliero 29/12/2026 a 1,0662. Esempio: 10.000 € × 1,1824 (media di febbraio 2026) = 11.824 $; 11.824 $ ÷ 1,0662 = 11.089,85 € (circa 11.090 €), senza costi e con l'investimento fermo.
 
