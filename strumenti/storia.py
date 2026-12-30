@@ -7,12 +7,12 @@ Produce nella cartella: storia.mp4 (video unico, da caricare come una storia) e 
 
 spec.json:
 {"marchio": "Lezione lampo", "fonti": "...",
- "grafico": {"da": "2021-01", "a": "2026-12", "ymin": -1, "ymax": 6, "unita": "%", "passo": 2 (righe orizzontali), "passo_anni": 1 (anni sull'asse),
+ "grafico": {"da": "2021-01", "a": "2026-12", "ymin": -1, "ymax": 6, "unita": "%", "passo": 2 (righe orizzontali), "decimali": 0 (sull'asse), "passo_anni": 1 (anni sull'asse), "riferimenti": [{"valore", "testo"}] (linee tratteggiate),
              "serie": [{"nome", "colore", "dati": [[mese, valore], ...]}]},
  "scene": [{"durata": secondi, "kicker", "titolo", "testo",
             "fino": "AAAA-MM" (fin dove si vede il grafico; assente = niente grafico),
             "fumetti": [{"data", "valore", "testo" (righe con \\n), "colore", "dx", "dy"}],
-            "riquadro": {"etichetta", "valore", "nota", "colore", "conta_da": numero (il valore sale contando)},
+            "riquadro": {"etichetta", "valore", "nota", "colore", "conta_da": numero (il valore sale contando fino a "valore_num"), "suffisso": testo dopo il numero (predefinito " € al mese")},
             "catena": ["BCE", "Euribor", "Mutuo"] (facoltativo, al posto del grafico),
             "grande": testo gigante al centro, es. "587 €\n↓\n? €" (facoltativo, al posto del grafico)}]}
 Passando da una scena all'altra il grafico si allunga in 1,2 secondi, così chi guarda vede la storia succedere.
@@ -75,9 +75,10 @@ function disegna(scena, fino, valoreBox) {
   else {
     let s = '';
     const P = G.passo || 2;
-    for (let v = Math.ceil(G.ymin/P)*P; v <= G.ymax; v += P)
+    for (let v = Math.ceil(G.ymin/P - 1e-9)*P; v <= G.ymax + 1e-9; v = Math.round((v + P)*1e6)/1e6)
       s += `<line x1="${X0}" x2="${X1}" y1="${y(v)}" y2="${y(v)}" stroke="${v==0?'#11151c':'#e5e7eb'}" stroke-width="${v==0?2:1.5}"/>`
-         + `<text x="${X1+14}" y="${y(v)+9}" font-size="26" fill="#5b6472">${v}${G.unita}</text>`;
+         + `<text x="${X1+14}" y="${y(v)+9}" font-size="26" fill="#5b6472">${v.toFixed(G.decimali||0).replace('.',',')}${G.unita}</text>`;
+    for (const r of (G.riferimenti||[])) s += `<line x1="${X0}" x2="${X1}" y1="${y(r.valore)}" y2="${y(r.valore)}" stroke="#5b6472" stroke-width="2.5" stroke-dasharray="10 8"/><text x="${X0+8}" y="${y(r.valore)-12}" font-size="26" fill="#3a4250">${r.testo}</text>`;
     for (const m of mesi) if (m.endsWith('-01') && (+m.slice(0,4) - +mesi[0].slice(0,4)) % (G.passo_anni || 1) == 0) s += `<text x="${x(ix(m))}" y="${H-4}" font-size="26" fill="#5b6472" text-anchor="${ix(m)==0?'start':'middle'}">${m.slice(0,4)}</text>`;
     let legenda = '';
     for (const se of G.serie) {
@@ -103,7 +104,7 @@ function disegna(scena, fino, valoreBox) {
   if (b) {
     box.style.borderLeftColor = b.colore || '#1240e0';
     document.getElementById('be').textContent = b.etichetta || '';
-    document.getElementById('bv').textContent = valoreBox != null ? Math.round(valoreBox) + ' € al mese' : b.valore;
+    document.getElementById('bv').textContent = valoreBox != null ? Math.round(valoreBox).toLocaleString('it-IT') + (b.suffisso ?? ' € al mese') : b.valore;
     document.getElementById('bv').style.color = b.colore || '#11151c';
     document.getElementById('bn').textContent = b.nota || '';
   }

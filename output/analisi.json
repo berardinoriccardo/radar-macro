@@ -1,5 +1,5 @@
 {
- "generato_il": "2026-12-29T06:38:58+00:00",
+ "generato_il": "2026-12-30T06:38:50+00:00",
  "economie": {
   "US": {
    "codice": "US",
@@ -118,7 +118,7 @@
     {
      "testo": "Curva positiva (+0,18 p.p.), nessuna inversione recente",
      "serie": "us_curva",
-     "valore": 0.1805,
+     "valore": 0.1825,
      "data": "2026-12",
      "tono": "pos"
     },
@@ -130,9 +130,9 @@
      "tono": "pos"
     },
     {
-     "testo": "Spread high yield a 3,65 p.p.: credito senza stress",
+     "testo": "Spread high yield a 3,64 p.p.: credito senza stress",
      "serie": "us_hy",
-     "valore": 3.65,
+     "valore": 3.6432,
      "data": "2026-12",
      "tono": "pos"
     },
@@ -161,7 +161,7 @@
       "Disoccupazione al 4,0%, stabile (-0,03 p.p. sul minimo annuo)",
       "Curva positiva (+0,18 p.p.), nessuna inversione recente",
       "PIL in crescita del 2,3% a/a",
-      "Spread high yield a 3,65 p.p.: credito senza stress"
+      "Spread high yield a 3,64 p.p.: credito senza stress"
      ]
     },
     {
@@ -173,7 +173,7 @@
       "Inflazione al 3,7%, ancora sopra il target del 2% (in calo)",
       "Disoccupazione al 4,0%, stabile (-0,03 p.p. sul minimo annuo)",
       "PIL in crescita del 2,3% a/a",
-      "Spread high yield a 3,65 p.p.: credito senza stress"
+      "Spread high yield a 3,64 p.p.: credito senza stress"
      ]
     },
     {
@@ -295,11 +295,11 @@
    },
    "bilancio": {
     "stato": "QT · bilancio in riduzione",
-    "var6m_pct": -3.45,
-    "var12m_pct": -4.18,
+    "var6m_pct": -2.71,
+    "var12m_pct": -3.45,
     "data": "2026-12",
     "serie": "ea_bilancio",
-    "valore": 5905921.0
+    "valore": 5951359.0
    },
    "sahm": 0.23,
    "segnali": [
@@ -327,7 +327,7 @@
     {
      "testo": "Curva positiva (+0,26 p.p.), nessuna inversione recente",
      "serie": "ea_curva",
-     "valore": 0.2565,
+     "valore": 0.259,
      "data": "2026-12",
      "tono": "pos"
     },
@@ -346,9 +346,9 @@
      "tono": "neg"
     },
     {
-     "testo": "Bilancio BCE: -4,2% in 12 mesi (QT)",
+     "testo": "Bilancio BCE: -3,4% in 12 mesi (QT)",
      "serie": "ea_bilancio",
-     "valore": -4.18,
+     "valore": -3.45,
      "data": "2026-12",
      "tono": "neu"
     }
