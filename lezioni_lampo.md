@@ -18,11 +18,10 @@ Regole:
 
 ## Da fare
 
-1. **Perché la Cina ha un'inflazione così bassa.** Deflazione e i suoi rischi. Grafico: inflazione.
-2. **La massa monetaria M3: quanta moneta gira nell'Eurozona.** Grafico: moneta.
-3. **Curva a 10 anni meno 3 mesi: la "sorella" della curva 10-2.** Grafico: curva_3m.
-4. **Inflazione e potere d'acquisto: quanto vale 1.000 € tra 10 anni.** Pilastro: pianificazione. Grafico: inflazione.
-5. **Disoccupazione e salari: perché il lavoro decide i tassi.** Grafico: disoccupazione.
+1. **La massa monetaria M3: quanta moneta gira nell'Eurozona.** Grafico: moneta.
+2. **Curva a 10 anni meno 3 mesi: la "sorella" della curva 10-2.** Grafico: curva_3m.
+3. **Inflazione e potere d'acquisto: quanto vale 1.000 € tra 10 anni.** Pilastro: pianificazione. Grafico: inflazione.
+4. **Disoccupazione e salari: perché il lavoro decide i tassi.** Grafico: disoccupazione.
 
 ## Fatte
 
@@ -40,3 +39,4 @@ Regole:
 - 28/12/2026 · **Come i tassi della banca centrale arrivano al tuo mutuo** (output/bozze/2026-12-28, bozza 1; dati BCE sui mutui variabili in Italia).
 - 29/12/2026 · **Il PIL: cosa misura e come si legge la crescita** (output/bozze/2026-12-29, bozza 1; PIL reale USA dal 2005; card_linee.py con "passo_mesi": 3 per i dati trimestrali).
 - 30/12/2026 · **Euro/dollaro: cosa muove il cambio e cosa cambia per chi investe in USA** (output/bozze/2026-12-30, bozza 1; storia muta con copione per la voce di Meta).
+- 31/12/2026 · **Perché la Cina ha un'inflazione così bassa** (output/bozze/2026-12-31, bozza 1; storia muta con copione per la voce di Meta).
