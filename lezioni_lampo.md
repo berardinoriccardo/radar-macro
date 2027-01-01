@@ -18,10 +18,9 @@ Regole:
 
 ## Da fare
 
-1. **La massa monetaria M3: quanta moneta gira nell'Eurozona.** Grafico: moneta.
-2. **Curva a 10 anni meno 3 mesi: la "sorella" della curva 10-2.** Grafico: curva_3m.
-3. **Inflazione e potere d'acquisto: quanto vale 1.000 € tra 10 anni.** Pilastro: pianificazione. Grafico: inflazione.
-4. **Disoccupazione e salari: perché il lavoro decide i tassi.** Grafico: disoccupazione.
+1. **Curva a 10 anni meno 3 mesi: la "sorella" della curva 10-2.** Grafico: curva_3m.
+2. **Inflazione e potere d'acquisto: quanto vale 1.000 € tra 10 anni.** Pilastro: pianificazione. Grafico: inflazione.
+3. **Disoccupazione e salari: perché il lavoro decide i tassi.** Grafico: disoccupazione.
 
 ## Fatte
 
@@ -40,3 +39,4 @@ Regole:
 - 29/12/2026 · **Il PIL: cosa misura e come si legge la crescita** (output/bozze/2026-12-29, bozza 1; PIL reale USA dal 2005; card_linee.py con "passo_mesi": 3 per i dati trimestrali).
 - 30/12/2026 · **Euro/dollaro: cosa muove il cambio e cosa cambia per chi investe in USA** (output/bozze/2026-12-30, bozza 1; storia muta con copione per la voce di Meta).
 - 31/12/2026 · **Perché la Cina ha un'inflazione così bassa** (output/bozze/2026-12-31, bozza 1; storia muta con copione per la voce di Meta).
+- 01/01/2027 · **La massa monetaria M3** (output/bozze/2027-01-01, bozza 1; card M3 e inflazione; storia muta con copione per la voce di Meta).
