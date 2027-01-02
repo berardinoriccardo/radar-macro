@@ -1,0 +1,19 @@
+{
+ "testata": "Radar macro · La settimana",
+ "data": "28-31 dicembre 2026",
+ "titolo": "Ultima settimana dell'anno: euro più debole, Borsa USA in leggero calo",
+ "sottotitolo": "Settimana corta: Borsa USA, VIX e spread fino a mercoledì 30, curve ed euro fino a giovedì 31. Confronto con giovedì 24",
+ "fonti": "S&P Dow Jones Indices, CBOE, ICE BofA, Federal Reserve (via FRED), BCE, Eurostat",
+ "riquadri": [
+  {"etichetta": "Euro / dollaro", "valore": "1,0585", "nota": "da 1,0695: minimo da marzo 2025, i viaggi in USA costano di più", "tono": "cattivo"},
+  {"etichetta": "S&P 500", "valore": "−1,3%", "nota": "7.331 punti il 30/12, −6,2% dal massimo di ottobre", "tono": "cattivo"},
+  {"etichetta": "VIX, indice della paura", "valore": "16,82", "nota": "da 14,82: un po' più di nervosismo, ma resta basso", "tono": "neutro"},
+  {"etichetta": "Spread high yield USA", "valore": "3,56", "nota": "da 3,53: quasi fermo, credito senza stress", "tono": "neutro"},
+  {"etichetta": "Curva USA 10 anni − 2 anni", "valore": "+0,23", "nota": "da +0,19: positiva, nessun segnale di recessione", "tono": "buono"},
+  {"etichetta": "Tasso reale BCE", "valore": "−0,9", "nota": "tasso 2,75% meno inflazione 3,6%: i risparmi fermi perdono", "tono": "cattivo"}
+ ],
+ "spiegazione": {
+  "titolo": "In parole semplici",
+  "testo": "Con l'euro più debole, un acquisto da 100 $ costa 94,47 € invece di 93,50 €. E 1.000 € fermi sul conto tra un anno comprano ancora quanto 992 € di oggi."
+ }
+}
